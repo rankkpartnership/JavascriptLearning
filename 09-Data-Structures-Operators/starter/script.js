@@ -96,6 +96,52 @@ console.log(plane.length);
 console.log('B737'.length);
 console.log(airline.indexOf('ki'));
 
+const names = 'abHISHEK Prasd';
+console.log(names.toLocaleUpperCase);
+console.log(names.toLocaleUpperCase);
+
+const name2 = 'Parrot is green bhosIDIke';
+console.log(name2.slice(-1));
+console.log(name2.slice(4));
+console.log(name2.slice(0, 6));
+
+const emailCheck = '    abhisHEK@viVo.io';
+const emailCheck1 = 'abhishek@vivo.io';
+console.log(emailCheck.toLowerCase().trim());
+console.log(emailCheck.toLowerCase().trim() === emailCheck1);
+console.log(emailCheck1.replace('vivo', 'software'));
+// but this will repalce only 1st occurance
+
+console.log(emailCheck.startsWith('s'));
+console.log(emailCheck.endsWith('o'));
+console.log(emailCheck1.startsWith('abhi'));
+console.log(emailCheck1.includes('Abhi'));
+console.log(emailCheck1.includes('abh'));
+
+const announcement = 'Hello Gandu, kaisa hai';
+const [firstName, lastName] = 'abhishek prasad'.split(' ');
+console.log(firstName, lastName);
+const announcement1 = 'Saste+Nashe+nahi+karne+chahiye';
+console.log(announcement1.split('+'));
+const newName = ['Mr.', firstName, lastName].join(' ');
+console.log(newName);
+console.log(firstName.slice(0, 1).toLocaleUpperCase() + firstName.slice(1));
+
+const capitalizedName = function (name1) {
+  const name3 = name1.split(' ');
+  const namesUpper = [];
+
+  for (const n of name3) {
+    namesUpper.push(n[0].toUpperCase() + n.slice(1));
+  }
+  console.log(namesUpper.join(' '));
+};
+capitalizedName('anna poppy smokes gets high');
+capitalizedName('abhishek prasad');
+capitalizedName('vivek kumar bodh');
+capitalizedName('jaleswar majih');
+capitalizedName('family hai to sab sahi hai');
+
 //
 //
 //
