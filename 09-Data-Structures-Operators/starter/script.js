@@ -84,6 +84,18 @@ restaurant.orderDelivery({
   starterIndex: 1,
 });
 const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
+const airline = 'India ki Jai';
+const plane = 'A320';
+console.log(plane[0]);
+console.log(plane[3]);
+console.log(plane[2]);
+console.log('B737'[0]);
+console.log(airline.length);
+console.log(plane.length);
+console.log('B737'.length);
+console.log(airline.indexOf('ki'));
+
 //
 //
 //
