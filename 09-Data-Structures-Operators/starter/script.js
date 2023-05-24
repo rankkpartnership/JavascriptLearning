@@ -85,62 +85,133 @@ restaurant.orderDelivery({
 });
 const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
-const airline = 'India ki Jai';
-const plane = 'A320';
-console.log(plane[0]);
-console.log(plane[3]);
-console.log(plane[2]);
-console.log('B737'[0]);
-console.log(airline.length);
-console.log(plane.length);
-console.log('B737'.length);
-console.log(airline.indexOf('ki'));
+////////////////////////////// working with strings
+//
+//
+//
+//
+//
+//
+//
+//
 
-const names = 'abHISHEK Prasd';
-console.log(names.toLocaleUpperCase);
-console.log(names.toLocaleUpperCase);
+// const airline = 'India ki Jai';
+// const plane = 'A320';
+// console.log(plane[0]);
+// console.log(plane[3]);
+// console.log(plane[2]);
+// console.log('B737'[0]);
+// console.log(airline.length);
+// console.log(plane.length);
+// console.log('B737'.length);
+// console.log(airline.indexOf('ki'));
 
-const name2 = 'Parrot is green bhosIDIke';
-console.log(name2.slice(-1));
-console.log(name2.slice(4));
-console.log(name2.slice(0, 6));
+// const names = 'abHISHEK Prasd';
+// console.log(names.toLocaleUpperCase);
+// console.log(names.toLocaleUpperCase);
 
-const emailCheck = '    abhisHEK@viVo.io';
-const emailCheck1 = 'abhishek@vivo.io';
-console.log(emailCheck.toLowerCase().trim());
-console.log(emailCheck.toLowerCase().trim() === emailCheck1);
-console.log(emailCheck1.replace('vivo', 'software'));
-// but this will repalce only 1st occurance
+// const name2 = 'Parrot is green bhosIDIke';
+// console.log(name2.slice(-1));
+// console.log(name2.slice(4));
+// console.log(name2.slice(0, 6));
 
-console.log(emailCheck.startsWith('s'));
-console.log(emailCheck.endsWith('o'));
-console.log(emailCheck1.startsWith('abhi'));
-console.log(emailCheck1.includes('Abhi'));
-console.log(emailCheck1.includes('abh'));
+// const emailCheck = '    abhisHEK@viVo.io';
+// const emailCheck1 = 'abhishek@vivo.io';
+// console.log(emailCheck.toLowerCase().trim());
+// console.log(emailCheck.toLowerCase().trim() === emailCheck1);
+// console.log(emailCheck1.replace('vivo', 'software'));
+// // but this will repalce only 1st occurance
 
-const announcement = 'Hello Gandu, kaisa hai';
-const [firstName, lastName] = 'abhishek prasad'.split(' ');
-console.log(firstName, lastName);
-const announcement1 = 'Saste+Nashe+nahi+karne+chahiye';
-console.log(announcement1.split('+'));
-const newName = ['Mr.', firstName, lastName].join(' ');
-console.log(newName);
-console.log(firstName.slice(0, 1).toLocaleUpperCase() + firstName.slice(1));
+// console.log(emailCheck.startsWith('s'));
+// console.log(emailCheck.endsWith('o'));
+// console.log(emailCheck1.startsWith('abhi'));
+// console.log(emailCheck1.includes('Abhi'));
+// console.log(emailCheck1.includes('abh'));
 
-const capitalizedName = function (name1) {
-  const name3 = name1.split(' ');
-  const namesUpper = [];
+// const announcement = 'Hello Gandu, kaisa hai';
+// const [firstName, lastName] = 'abhishek prasad'.split(' ');
+// console.log(firstName, lastName);
+// const announcement1 = 'Saste+Nashe+nahi+karne+chahiye';
+// console.log(announcement1.split('+'));
+// const newName = ['Mr.', firstName, lastName].join(' ');
+// console.log(newName);
+// console.log(firstName.slice(0, 1).toLocaleUpperCase() + firstName.slice(1));
 
-  for (const n of name3) {
-    namesUpper.push(n[0].toUpperCase() + n.slice(1));
+// const capitalizedName = function (name1) {
+//   const name3 = name1.split(' ');
+//   const namesUpper = [];
+
+//   for (const n of name3) {
+//     namesUpper.push(n[0].toUpperCase() + n.slice(1));
+//   }
+//   console.log(namesUpper.join(' '));
+// };
+// capitalizedName('anna poppy smokes gets high');
+// capitalizedName('abhishek prasad');
+// capitalizedName('vivek kumar bodh');
+// capitalizedName('jaleswar majih');
+// capitalizedName('family hai to sab sahi hai');
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+
+////////////////////// Coding Challenege ---- lecture 124
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+document.body.append(document.createElement('textarea'));
+document.body.append(document.createElement('button'));
+
+document.querySelector('button').addEventListener('click', function () {
+  const underscoreCase = document.querySelector('textarea').value;
+  const underscoreCaseToLowerCase = [];
+  const camelCase = [];
+  const inputs1 = underscoreCase.split('\n');
+  //console.log(inputs1);
+  for (const n of inputs1) {
+    underscoreCaseToLowerCase.push(n.trim().toLowerCase());
   }
-  console.log(namesUpper.join(' '));
+  //console.log(underscoreCaseToLowerCase);
+  for (const i of underscoreCaseToLowerCase) {
+    camelCase.push(
+      i[0] +
+        i.slice(1, i.indexOf('_')) +
+        i[i.indexOf('_') + 1].toUpperCase() +
+        i.slice(i.indexOf('_') + 2)
+    );
+    //console.log(camelCase);
+  }
+  console.log(camelCase);
+  printStr(camelCase);
+  return camelCase;
+});
+const printStr = function (array) {
+  let finalStr = '';
+  let apple = '✅';
+  for (let [a, i] of array.entries()) {
+    finalStr = `${i}`;
+    console.log(`${finalStr.padEnd(30, ' ')}` + `${apple.repeat(a + 1)}`);
+  }
 };
-capitalizedName('anna poppy smokes gets high');
-capitalizedName('abhishek prasad');
-capitalizedName('vivek kumar bodh');
-capitalizedName('jaleswar majih');
-capitalizedName('family hai to sab sahi hai');
+
+// camelCase('i_have_so_maNy_things_to_do');
+// camelCase('gandu_behenchod_bhosidike_bc_mc');
 
 //
 //
