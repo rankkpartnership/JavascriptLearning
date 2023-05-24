@@ -85,6 +85,131 @@ restaurant.orderDelivery({
 });
 const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+// ////////////////////// Practise with String Methods --- Lecture 125
+
+const flights =
+  '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
+
+const flightsArrays = flights.split('+');
+
+//console.log(flightsArrays);
+for (const [i, flightArrayDetails] of flightsArrays.entries()) {
+  const [status, leavingFrom, arrivingAt, flightDuration] =
+    flightArrayDetails.split(';');
+  // console.log(
+  //   `${status} ,'\n' ${leavingFrom},'\n' ${arrivingAt},'\n' ${flightDuration}`
+  // );
+  console.log(
+    `${status}`.startsWith('_Delayed') ? '🔴' : '',
+    `${status}`.replaceAll('_', ' '),
+    'from',
+    `${leavingFrom}`.slice(0, 3).toUpperCase(),
+    'to',
+    `${arrivingAt}`.slice(0, 3).toUpperCase(),
+    `${flightDuration}`.replace(':', 'h')
+  );
+  //  console.log(i, flightArrayDetails);
+}
+
+// 🔴 Delayed Departure from FAO to TXL (11h25)
+//              Arrival from BRU to FAO (11h45)
+//   🔴 Delayed Arrival from HEL to FAO (12h05)
+//            Departure from FAO to LIS (12h30)
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+////////////////////// Coding Challenege ---- lecture 124
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+// document.body.append(document.createElement('textarea'));
+// document.body.append(document.createElement('button'));
+
+// document.querySelector('button').addEventListener('click', function () {
+//   const underscoreCase = document.querySelector('textarea').value;
+//   const underscoreCaseToLowerCase = [];
+//   const camelCase = [];
+//   const inputs1 = underscoreCase.split('\n');
+//   //console.log(inputs1);
+//   for (const n of inputs1) {
+//     underscoreCaseToLowerCase.push(n.trim().toLowerCase());
+//   }
+//   //console.log(underscoreCaseToLowerCase);
+//   for (const i of underscoreCaseToLowerCase) {
+//     camelCase.push(
+//       i[0] +
+//         i.slice(1, i.indexOf('_')) +
+//         i[i.indexOf('_') + 1].toUpperCase() +
+//         i.slice(i.indexOf('_') + 2)
+//     );
+//     //console.log(camelCase);
+//   }
+//   console.log(camelCase);
+//   printStr(camelCase);
+//   return camelCase;
+// });
+// const printStr = function (array) {
+//   let finalStr = '';
+//   let apple = '✅';
+//   for (let [a, i] of array.entries()) {
+//     finalStr = `${i}`;
+//     console.log(`${finalStr.padEnd(30, ' ')}` + `${apple.repeat(a + 1)}`);
+//   }
+// };
+
+// camelCase('i_have_so_maNy_things_to_do');
+// camelCase('gandu_behenchod_bhosidike_bc_mc');
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 ////////////////////////////// working with strings
 //
 //
@@ -162,73 +287,6 @@ const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 // //
 // //
 
-////////////////////// Coding Challenege ---- lecture 124
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-document.body.append(document.createElement('textarea'));
-document.body.append(document.createElement('button'));
-
-document.querySelector('button').addEventListener('click', function () {
-  const underscoreCase = document.querySelector('textarea').value;
-  const underscoreCaseToLowerCase = [];
-  const camelCase = [];
-  const inputs1 = underscoreCase.split('\n');
-  //console.log(inputs1);
-  for (const n of inputs1) {
-    underscoreCaseToLowerCase.push(n.trim().toLowerCase());
-  }
-  //console.log(underscoreCaseToLowerCase);
-  for (const i of underscoreCaseToLowerCase) {
-    camelCase.push(
-      i[0] +
-        i.slice(1, i.indexOf('_')) +
-        i[i.indexOf('_') + 1].toUpperCase() +
-        i.slice(i.indexOf('_') + 2)
-    );
-    //console.log(camelCase);
-  }
-  console.log(camelCase);
-  printStr(camelCase);
-  return camelCase;
-});
-const printStr = function (array) {
-  let finalStr = '';
-  let apple = '✅';
-  for (let [a, i] of array.entries()) {
-    finalStr = `${i}`;
-    console.log(`${finalStr.padEnd(30, ' ')}` + `${apple.repeat(a + 1)}`);
-  }
-};
-
-// camelCase('i_have_so_maNy_things_to_do');
-// camelCase('gandu_behenchod_bhosidike_bc_mc');
-
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 // // LECTURE 122 STRINGS PART 2
 // //
 // //
