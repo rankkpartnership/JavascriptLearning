@@ -6,57 +6,51 @@
 //
 //
 //
-//
-/////////////////////       Lecture 129 ------ Functions ------  How passing arguements works - values vs references
-const flight = 'BOEING737';
-const abhishekPrasad = {
-  name: 'Abhishek Prasad',
-  passportNumber: 111777,
-};
-const checkIn = function (flightNum, passenger) {
-  flightNum = 'boeing777';
-  passenger.name = 'Mr.' + passenger.name;
+/////////////////////       Lecture 131 ------ Functions ------  Functions ACCEPTING CALLBACK FUNCTIONS
 
-  if (passenger.passportNumber === 111777) {
-    alert('Check In Confirmed');
-  } else {
-    alert('Nakli passport hai bhosidike');
-  }
-  //console.log(flight, passenger);
+const oneWord = function (str) {
+  return str.replaceAll(' ', '').toLowerCase();
+  //console.log(str);
 };
-checkIn(flight, abhishekPrasad);
-console.log(flight);
-console.log(abhishekPrasad);
-// when you run this code, you will notice that flight is a primitive STRING so when we try to reassign it inside the function
-// a copy is created with a different name ie flightNum but the original primitive is not changed
+oneWord('gandu mujhe sikhyega');
 //
-// however when we pass an oject into the function
-// essentially the this is a REFERENCE, so in the memory heap, only the reference is changed, and both references point to the same object
-// so when we use PASSENGER.NAME to modify values of the object abhishekPrasad then the CHANGE IS SUCCESSFUL because the refernce in pointint to the original object
 //
-// to demonstrate lets create a function which changes the passport number
-const newPassport = function (person) {
-  person.passportNumber = Math.trunc(Math.random() * 1000000);
+const upperFirstWord = function (str) {
+  const [firstWord, ...others] = str.split(' ');
+  return [firstWord.toUpperCase(), ...others].join(' ');
 };
-newPassport(abhishekPrasad);
-console.log(abhishekPrasad);
-checkIn(flight, abhishekPrasad);
-newPassport(abhishekPrasad);
-console.log(abhishekPrasad);
 //
 //
-// IT IS IMPORTANT TO UNDERSTAND THAT JAVASCRIPT DOES NOT HAVE PASSING BY REFERNEC
-// IN JAVASCRIPT WHEN IT COMES TO FUNCTIONS WE CAN ONLY BY VALUE
-// so like in the object, we arent really passing a reference, the reference holds the value which shows where in the memory heap the object is therefore we are still passing a value into the function and NOT A REFERENCE
+//HIGHER ORDER FUNCTION
+const transformer = function (str, fn) {
+  // you can see in the arguements, the second argument is a function
+  // our transformer function doesnt care about how the string is transformed, becasue that is in someway delegated to another function
+  // so our transformer function is using ABSTRACTION
+  console.log(str);
+  console.log(`this is the original string bhosidiwale : ${str}`);
+  console.log(`The string has been transformed madarchod : ye le : ${fn(str)}`);
+  console.log(`this was transformed by ${fn.name}`);
+  // if you can see above, fn.name - WE said the functions are like objects so .name is one of the methods that can be applied to FUNCTIONS
+};
+transformer('gandu timepass nahi karne ka bhosidike', upperFirstWord);
+// when we want to call a function in then we ONLY write the name of the function we DO NOT call it
 
+transformer('mc bc saari gaaliya yaad hai', oneWord);
+// another example is using addEvenetListener when we use it, we cal pass a function to what we want it to do
+const high5 = function () {
+  console.log('🖕🏿');
+};
+document.body.addEventListener('click', high5);
 //
 //
+// like using high order functions and call back functions
+// we can do similar things on arrays too
+['abhishek', 'prasad', 'table'].forEach(high5);
+//we will learn about the forEach method later
 //
 //
-//
-//
-//
-//
+// JAVASCRIPT USES CALL BACK FUNCTIONS ALLLLLL THE TIME
+// IN JAVASCRIPT WE USE ABSTRACTION, THIS BASICALLY MEANS USING CALL BACK FUNCTIONS WE HIDE THE CODE WHICH WE ARE NOT SERIOUS ABOUT USING FUNCTIONS AND PROBLEM SOLVE ON A HIGHER LEVEL
 
 //
 //
@@ -66,6 +60,89 @@ console.log(abhishekPrasad);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////       Lecture 130 ------ Functions ------  First class and high order functions
+// javascript treats functions like FIRST CLASS CITIZENS, simply put javasript treats functions like simple VALUES, functions are just another "TYPE" of object
+//since functions are basically values hence we can store them in VARIABLES and also as OBJECT PROPERTIES
+//
+// we can also pass functions as ARGUEMENTS to other FUNCTIONS
+// also understand that we can RETURN a function from a FUNCTION
+// so since basiclaly functions are type of objects, and like in arrays we can call methods on an object,, the same way their are FUNCTION METHODS TOO
+//
+// since javascript treats functions like basically an object
+// this enables us to write HIGH ORDER FUNCTIONS - which basically means that it is a type of functions - where a functions is passed as arguements into a function OR a function is returned as the output of a function
+// example ADDEVENTLISTENING function is a HIGH order FUNCTION because it can receive a functions as an INPUT
+//
+// the terminology is that the functions being passed as arguements into another function is called a CALLBACK FUNCTION
+// the CALLBACK FUNCTION will be called later by the HIGH ORDER FUNCTION
+// a first class function basically means that ALL FUNCTIONS ARE VALUES
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+// /////////////////////       Lecture 129 ------ Functions ------  How passing arguements works - values vs references
+// const flight = 'BOEING737';
+// const abhishekPrasad = {
+//   name: 'Abhishek Prasad',
+//   passportNumber: 111777,
+// };
+// const checkIn = function (flightNum, passenger) {
+//   flightNum = 'boeing777';
+//   passenger.name = 'Mr.' + passenger.name;
+
+//   if (passenger.passportNumber === 111777) {
+//     alert('Check In Confirmed');
+//   } else {
+//     alert('Nakli passport hai bhosidike');
+//   }
+//   //console.log(flight, passenger);
+// };
+// checkIn(flight, abhishekPrasad);
+// console.log(flight);
+// console.log(abhishekPrasad);
+// // when you run this code, you will notice that flight is a primitive STRING so when we try to reassign it inside the function
+// // a copy is created with a different name ie flightNum but the original primitive is not changed
+// //
+// // however when we pass an oject into the function
+// // essentially the this is a REFERENCE, so in the memory heap, only the reference is changed, and both references point to the same object
+// // so when we use PASSENGER.NAME to modify values of the object abhishekPrasad then the CHANGE IS SUCCESSFUL because the refernce in pointint to the original object
+// //
+// // to demonstrate lets create a function which changes the passport number
+// const newPassport = function (person) {
+//   person.passportNumber = Math.trunc(Math.random() * 1000000);
+// };
+// newPassport(abhishekPrasad);
+// console.log(abhishekPrasad);
+// checkIn(flight, abhishekPrasad);
+// newPassport(abhishekPrasad);
+// console.log(abhishekPrasad);
+// //
+// //
+// // IT IS IMPORTANT TO UNDERSTAND THAT JAVASCRIPT DOES NOT HAVE PASSING BY REFERNEC
+// // IN JAVASCRIPT WHEN IT COMES TO FUNCTIONS WE CAN ONLY BY VALUE
+// // so like in the object, we arent really passing a reference, the reference holds the value which shows where in the memory heap the object is therefore we are still passing a value into the function and NOT A REFERENCE
+
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 
 // /////////////////////       Lecture 128 ------ Functions ------  Default Parameters
 // //
