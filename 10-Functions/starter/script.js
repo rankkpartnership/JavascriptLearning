@@ -6,62 +6,206 @@
 //
 //
 //
-/////////////////////       Lecture 131 ------ Functions ------  Functions ACCEPTING CALLBACK FUNCTIONS
+//
+/////////////////////       Lecture 133 ------ Functions ------  Functions - the CALL and APPLY method
+// we will learn about this. keyword and how to use it
+// and how we can set how we want to use this. keyword
 
-const oneWord = function (str) {
-  return str.replaceAll(' ', '').toLowerCase();
-  //console.log(str);
+const abhiAirways = {
+  flightName: 'abhiAirways',
+  flightCode: 'FU',
+  flightNumber: 'airbusFuckYou',
+  bookings: [],
+  // old syntax to write a function as one of the properties of the object
+  // earlier we used to do this
+  // book: function(){}
+  book(passengerName, flightCode) {
+    //this is the new syntax in ES6
+    console.log(
+      `${passengerName} has booking a flight on ${flightCode} with this airline: ${this.flightName}`
+      // here you can see this. method  sooooo this. method here will refer to abhiAirwats object because
+      // book method was called on the abhiAirwats object
+    );
+    this.bookings.push({
+      flightDetails: ` ${flightCode} with this airline: ${this.flightName}`,
+      passengerName,
+    });
+  },
 };
-oneWord('gandu mujhe sikhyega');
+abhiAirways.book('funkyMaster', 'coolSHIT');
+console.log(abhiAirways.bookings);
+abhiAirways.book('poppyFizz', 'coolAir');
+console.log(abhiAirways);
 //
+// so since javascript has higher order functions we can store the book method into a variable
+// and then we can call that function in all our flight object
+const book = abhiAirways.book;
 //
-const upperFirstWord = function (str) {
-  const [firstWord, ...others] = str.split(' ');
-  return [firstWord.toUpperCase(), ...others].join(' ');
+const abhiHawai = {
+  flightName: 'abhiHawai',
+  flightCode: 'FutreFU',
+  flightNumber: '666',
+  bookings: [],
+  book,
 };
+abhiHawai.book('funk', 'theSHIT');
+// here book is just a regular function call
+// hence the bydefault the THIS keyword points at UNDEFINED
+// therefore we have to specify the object we want to do the function call on
+console.log(abhiHawai.bookings);
+abhiHawai.book('prop', 'jhakaasAir');
+console.log(abhiAirways, abhiHawai);
 //
 //
-//HIGHER ORDER FUNCTION
-const transformer = function (str, fn) {
-  // you can see in the arguements, the second argument is a function
-  // our transformer function doesnt care about how the string is transformed, becasue that is in someway delegated to another function
-  // so our transformer function is using ABSTRACTION
-  console.log(str);
-  console.log(`this is the original string bhosidiwale : ${str}`);
-  console.log(`The string has been transformed madarchod : ye le : ${fn(str)}`);
-  console.log(`this was transformed by ${fn.name}`);
-  // if you can see above, fn.name - WE said the functions are like objects so .name is one of the methods that can be applied to FUNCTIONS
+const abhiUdan = {
+  flightName: 'abhiUdan',
+  flightCode: 'JaaNaaBae',
+  flightNumber: '777',
+  bookings: [],
 };
-transformer('gandu timepass nahi karne ka bhosidike', upperFirstWord);
-// when we want to call a function in then we ONLY write the name of the function we DO NOT call it
+// but how can we call the book method on abhiUdan airlines?
+//does not work
+// book('prop', 'jhakaasAir');
+//
+//
+//
+// --------- USINGN THE CALL METHOD ON FUNCTION
+//
+//
+// FUNCTIONS ARE OBJECTS AND WE CAN CALL METHODS ON IT
+// so for the function book, to be used on abhiUdan airline
+// we can use the METHOD .call(objectOnWhichFunctionToBeCalled, arguementToPass)
+book.call(abhiUdan, 'loduChands', 'timepass1');
+// we called the CALL method which then calls the book function on the abhiUdan OBJECT
+console.log(abhiUdan);
+book.call(abhiHawai, 'badaLowda', 'chotuPlan');
+console.log(abhiHawai);
+//
+//
+// -------- USING THE APPLY METHOD
+// the APPLY method does the same thing as CALL method
+// but the APPLY method DOES NOT take any arguements, it ONLY takes an ARRAY which then it uses as arguements
+// example
+const flightData = ['naya Naam', 'badalandabad'];
+book.apply(abhiUdan, flightData);
+console.log(abhiUdan);
+// but the apply method is not used that much
+// because we can use the CALL method and just use the spread operator ... to open the array and pass the data of the array as arguements
+book.call(abhiHawai, ...flightData);
+console.log(abhiHawai);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
-transformer('mc bc saari gaaliya yaad hai', oneWord);
-// another example is using addEvenetListener when we use it, we cal pass a function to what we want it to do
-const high5 = function () {
-  console.log('🖕🏿');
-};
-document.body.addEventListener('click', high5);
-//
-//
-// like using high order functions and call back functions
-// we can do similar things on arrays too
-['abhishek', 'prasad', 'table'].forEach(high5);
-//we will learn about the forEach method later
-//
-//
-// JAVASCRIPT USES CALL BACK FUNCTIONS ALLLLLL THE TIME
-// IN JAVASCRIPT WE USE ABSTRACTION, THIS BASICALLY MEANS USING CALL BACK FUNCTIONS WE HIDE THE CODE WHICH WE ARE NOT SERIOUS ABOUT USING FUNCTIONS AND PROBLEM SOLVE ON A HIGHER LEVEL
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// /////////////////////       Lecture 132 ------ Functions ------  Functions ACCEPTING CALLBACK FUNCTIONS
+// //
+// const greet = function (greeting) {
+//   //so  the greet function does nothing other than pass the arguements and call another function
+//   return function (name) {
+//     console.log(`${greeting} ${name}`);
+//   };
+// };
+// const greeterHey = greet('haan bhotnike');
+// // here since greet functions returns a function call, we can store it in a variable
+// // so we store it in a variable called greeterHey
+// greeterHey('Abhishek');
+// // we can as you can see greeterHey looks like a variable but can be used as a function
+// greeterHey('prasad');
+// //
+// greet('bhosidike')('kambhaktISQ');
+// // here you can see greet('bhosidike') is itself a function so we can call it and place the arguement for that function
+// // so ('khambhaktISQ') is the arguement for the function which does the final console log
+// //
+// // there is a type of programming called FUNCTIONAL PARADIGM
+// // SO USING FUNCTIONS WHICH RETURN FUNCTIONS ARE A WAY OF USING THAT KIND OF PROGRAMMING
+// //
+// // chllenge to write the above function as an ARROW function
+// const greetArr = greetings => name1 => console.log(`${greetings}${name1}`);
+// // arrow function syntax  ----- const nameOfVariable = (parameter 1 , parameter 2 ) =>  parameter1*parameter2 ;
+// greetArr('asd')('poloroid');
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// //
+// //
+// //
+// //
+// //
+// //
+// /////////////////////       Lecture 131 ------ Functions ------  Functions ACCEPTING CALLBACK FUNCTIONS
+
+// const oneWord = function (str) {
+//   return str.replaceAll(' ', '').toLowerCase();
+//   //console.log(str);
+// };
+// oneWord('gandu mujhe sikhyega');
+// //
+// //
+// const upperFirstWord = function (str) {
+//   const [firstWord, ...others] = str.split(' ');
+//   return [firstWord.toUpperCase(), ...others].join(' ');
+// };
+// //
+// //
+// //HIGHER ORDER FUNCTION
+// const transformer = function (str, fn) {
+//   // you can see in the arguements, the second argument is a function
+//   // our transformer function doesnt care about how the string is transformed, becasue that is in someway delegated to another function
+//   // so our transformer function is using ABSTRACTION
+//   console.log(str);
+//   console.log(`this is the original string bhosidiwale : ${str}`);
+//   console.log(`The string has been transformed madarchod : ye le : ${fn(str)}`);
+//   console.log(`this was transformed by ${fn.name}`);
+//   // if you can see above, fn.name - WE said the functions are like objects so .name is one of the methods that can be applied to FUNCTIONS
+// };
+// transformer('gandu timepass nahi karne ka bhosidike', upperFirstWord);
+// // when we want to call a function in then we ONLY write the name of the function we DO NOT call it
+
+// transformer('mc bc saari gaaliya yaad hai', oneWord);
+// // another example is using addEvenetListener when we use it, we cal pass a function to what we want it to do
+// const high5 = function () {
+//   console.log('🖕🏿');
+// };
+// document.body.addEventListener('click', high5);
+// //
+// //
+// // like using high order functions and call back functions
+// // we can do similar things on arrays too
+// ['abhishek', 'prasad', 'table'].forEach(high5);
+// //we will learn about the forEach method later
+// //
+// //
+// // JAVASCRIPT USES CALL BACK FUNCTIONS ALLLLLL THE TIME
+// // IN JAVASCRIPT WE USE ABSTRACTION, THIS BASICALLY MEANS USING CALL BACK FUNCTIONS WE HIDE THE CODE WHICH WE ARE NOT SERIOUS ABOUT USING FUNCTIONS AND PROBLEM SOLVE ON A HIGHER LEVEL
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+
 //
 //
 //
