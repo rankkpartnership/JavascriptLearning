@@ -7,10 +7,10 @@
 //
 //
 //
-/////////////////////       Lecture 133 ------ Functions ------  Functions - the CALL and APPLY method
-// we will learn about this. keyword and how to use it
-// and how we can set how we want to use this. keyword
-
+/////////////////////       Lecture 134 ------ Functions ------  Functions - BIND METHOD
+// just like the CALL method , the BIND method also allows us to set the THIS keyword for ANY function call
+// now the difference between BIND and CALL is that , BIND does not immediately call the function
+// instead it calls a NEW FUNCTION  in which the THIS keyword is BOUND, so its set to whatever value we set into BIND
 const abhiAirways = {
   flightName: 'abhiAirways',
   flightCode: 'FU',
@@ -37,65 +37,75 @@ console.log(abhiAirways.bookings);
 abhiAirways.book('poppyFizz', 'coolAir');
 console.log(abhiAirways);
 //
-// so since javascript has higher order functions we can store the book method into a variable
-// and then we can call that function in all our flight object
-const book = abhiAirways.book;
-//
-const abhiHawai = {
-  flightName: 'abhiHawai',
-  flightCode: 'FutreFU',
-  flightNumber: '666',
-  bookings: [],
-  book,
-};
-abhiHawai.book('funk', 'theSHIT');
-// here book is just a regular function call
-// hence the bydefault the THIS keyword points at UNDEFINED
-// therefore we have to specify the object we want to do the function call on
-console.log(abhiHawai.bookings);
-abhiHawai.book('prop', 'jhakaasAir');
-console.log(abhiAirways, abhiHawai);
-//
-//
 const abhiUdan = {
   flightName: 'abhiUdan',
   flightCode: 'JaaNaaBae',
   flightNumber: '777',
   bookings: [],
 };
-// but how can we call the book method on abhiUdan airlines?
-//does not work
-// book('prop', 'jhakaasAir');
-//
-//
-//
-// --------- USINGN THE CALL METHOD ON FUNCTION
-//
-//
-// FUNCTIONS ARE OBJECTS AND WE CAN CALL METHODS ON IT
-// so for the function book, to be used on abhiUdan airline
-// we can use the METHOD .call(objectOnWhichFunctionToBeCalled, arguementToPass)
-book.call(abhiUdan, 'loduChands', 'timepass1');
-// we called the CALL method which then calls the book function on the abhiUdan OBJECT
+
+// BIND METHOD
+abhiAirways.book('funkyMaster', 'coolSHIT');
+const abhiUdanBK = abhiAirways.book.bind(abhiUdan);
+abhiUdanBK('Lalu PARSAAAD', 'TATTU767');
 console.log(abhiUdan);
-book.call(abhiHawai, 'badaLowda', 'chotuPlan');
-console.log(abhiHawai);
-//
-//
-// -------- USING THE APPLY METHOD
-// the APPLY method does the same thing as CALL method
-// but the APPLY method DOES NOT take any arguements, it ONLY takes an ARRAY which then it uses as arguements
-// example
-const flightData = ['naya Naam', 'badalandabad'];
-book.apply(abhiUdan, flightData);
-console.log(abhiUdan);
-// but the apply method is not used that much
-// because we can use the CALL method and just use the spread operator ... to open the array and pass the data of the array as arguements
-book.call(abhiHawai, ...flightData);
-console.log(abhiHawai);
+// so in CALL method we can pass multiple arguements when calling a function
+// we can do the same thing in BIND method
+// we can chose very particularly which off the arguement should be passed into he function
+const abhiUdanBK666 = abhiAirways.book.bind(abhiUdan, 'ma ka ladla', 23);
+abhiUdanBK666();
+//console.log(abhiUdan);
 //
 //
 //
+// another good place to use BIND method is when we use objects with EVENT LISTENERS
+abhiAirways.planes = 300;
+abhiAirways.buyPlane = function () {
+  console.log(this);
+  abhiAirways.planes++;
+  console.log(this.planes);
+};
+console.log(abhiAirways);
+abhiAirways.buyPlane();
+console.log(abhiAirways);
+// now we add eVENT LISTENER to the button on the HTML
+// we see the class of the button
+// in an event handler function, the THIS keyword always points to the handler function
+document
+  .querySelector('.buy')
+  .addEventListener('click', abhiAirways.buyPlane.bind(abhiAirways));
+//
+//
+//
+// so bind method is called PARTIAL APPLICATION
+// what happens using the bind method is that, we partially have applied some values into the function before calling it
+// PARTIAL APPLICATION MEANS WE CAN PRESET PARAMETERS
+const addTax = (rate, value) => value + value * rate;
+const addVAT = addTax.bind(null, 0.23);
+// in the above line of code the first parameter is set to null because we do not have a THIS keyword in the function anyway
+console.log(addVAT(23));
+//
+//
+//
+//old method to call function from another function
+const addTax1 = function (rate1, value1) {
+  const ans = value1 + value1 * rate1;
+  console.log(ans);
+};
+const addVat1 = function (value2) {
+  addTax1(0.23, value2);
+};
+addVat1(10);
+//
+//
+// using function to return functions
+const addTax2 = function (rate3) {
+  return function (value3) {
+    return value3 + value3 * rate3;
+  };
+};
+const addVat2 = addTax2(0.23);
+console.log(addVat2(10));
 //
 //
 //
@@ -103,6 +113,114 @@ console.log(abhiHawai);
 //
 //
 //
+//
+//
+
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// /////////////////////       Lecture 133 ------ Functions ------  Functions - the CALL and APPLY method
+// // we will learn about this. keyword and how to use it
+// // and how we can set how we want to use this. keyword
+
+// const abhiAirways = {
+//   flightName: 'abhiAirways',
+//   flightCode: 'FU',
+//   flightNumber: 'airbusFuckYou',
+//   bookings: [],
+//   // old syntax to write a function as one of the properties of the object
+//   // earlier we used to do this
+//   // book: function(){}
+//   book(passengerName, flightCode) {
+//     //this is the new syntax in ES6
+//     console.log(
+//       `${passengerName} has booking a flight on ${flightCode} with this airline: ${this.flightName}`
+//       // here you can see this. method  sooooo this. method here will refer to abhiAirwats object because
+//       // book method was called on the abhiAirwats object
+//     );
+//     this.bookings.push({
+//       flightDetails: ` ${flightCode} with this airline: ${this.flightName}`,
+//       passengerName,
+//     });
+//   },
+// };
+// abhiAirways.book('funkyMaster', 'coolSHIT');
+// console.log(abhiAirways.bookings);
+// abhiAirways.book('poppyFizz', 'coolAir');
+// console.log(abhiAirways);
+// //
+// // so since javascript has higher order functions we can store the book method into a variable
+// // and then we can call that function in all our flight object
+// const book = abhiAirways.book;
+// //
+// const abhiHawai = {
+//   flightName: 'abhiHawai',
+//   flightCode: 'FutreFU',
+//   flightNumber: '666',
+//   bookings: [],
+//   book,
+// };
+// abhiHawai.book('funk', 'theSHIT');
+// // here book is just a regular function call
+// // hence the bydefault the THIS keyword points at UNDEFINED
+// // therefore we have to specify the object we want to do the function call on
+// console.log(abhiHawai.bookings);
+// abhiHawai.book('prop', 'jhakaasAir');
+// console.log(abhiAirways, abhiHawai);
+// //
+// //
+// const abhiUdan = {
+//   flightName: 'abhiUdan',
+//   flightCode: 'JaaNaaBae',
+//   flightNumber: '777',
+//   bookings: [],
+// };
+// // but how can we call the book method on abhiUdan airlines?
+// //does not work
+// // book('prop', 'jhakaasAir');
+// //
+// //
+// //
+// // --------- USINGN THE CALL METHOD ON FUNCTION
+// //
+// //
+// // FUNCTIONS ARE OBJECTS AND WE CAN CALL METHODS ON IT
+// // so for the function book, to be used on abhiUdan airline
+// // we can use the METHOD .call(objectOnWhichFunctionToBeCalled, arguementToPass)
+// book.call(abhiUdan, 'loduChands', 'timepass1');
+// // we called the CALL method which then calls the book function on the abhiUdan OBJECT
+// console.log(abhiUdan);
+// book.call(abhiHawai, 'badaLowda', 'chotuPlan');
+// console.log(abhiHawai);
+// //
+// //
+// // -------- USING THE APPLY METHOD
+// // the APPLY method does the same thing as CALL method
+// // but the APPLY method DOES NOT take any arguements, it ONLY takes an ARRAY which then it uses as arguements
+// // example
+// const flightData = ['naya Naam', 'badalandabad'];
+// book.apply(abhiUdan, flightData);
+// console.log(abhiUdan);
+// // but the apply method is not used that much
+// // because we can use the CALL method and just use the spread operator ... to open the array and pass the data of the array as arguements
+// book.call(abhiHawai, ...flightData);
+// console.log(abhiHawai);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 
 // //
 // //
