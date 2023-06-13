@@ -57,7 +57,45 @@ const poll = {
   options: ['0: JavaScript', '1: Python', '2: Rust', '3: C++'],
   // This generates [0, 0, 0, 0]. More in the next section 😃
   answers: new Array(4).fill(0),
+  displayNewResults() {
+    const potty = 'asd';
+    console.log(potty);
+    const type = prompt('What TYPE of answer do you want? \n STRING \n ARRAY');
+    if (type.toUpperCase() === 'STRING') {
+      console.log(
+        `Poll results are ${poll.answers[0]},${poll.answers[1]},${poll.answers[2]}, ${poll.answers[3]}`
+      );
+    } else if (type.toUpperCase() === 'ARRAY') {
+      console.log(poll.answers);
+    } else {
+      console.log('INCORRECT INPUT hence DEFAULT is array');
+      console.log(poll.answers);
+    }
+  },
+  registerNewAnswer() {
+    const userAnswer = Number(
+      prompt(
+        'What is your favourite programming language?\n0: JavaScript\n1: Python\n2: Rust\n3: C++\n(Write option number)'
+      )
+    );
+    if (userAnswer < 4) {
+      this.answers[userAnswer] = this.answers[userAnswer] + 1;
+      console.log('answer is manageable');
+    } else {
+      console.log('gandu galat hai');
+    }
+    //console.log(typeof userAnswer);
+
+    console.log(userAnswer);
+    poll.displayNewResults();
+    //console.log(this.answers);
+  },
 };
+//
+//
+//
+const buttonBinding = poll.registerNewAnswer.bind(poll);
+document.querySelector('.poll').addEventListener('click', buttonBinding);
 
 //
 //
