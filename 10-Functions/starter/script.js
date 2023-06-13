@@ -58,18 +58,16 @@ const poll = {
   // This generates [0, 0, 0, 0]. More in the next section 😃
   answers: new Array(4).fill(0),
   displayNewResults() {
-    const potty = 'asd';
-    console.log(potty);
     const type = prompt('What TYPE of answer do you want? \n STRING \n ARRAY');
     if (type.toUpperCase() === 'STRING') {
       console.log(
-        `Poll results are ${poll.answers[0]},${poll.answers[1]},${poll.answers[2]}, ${poll.answers[3]}`
+        `Poll results are ${this.answers[0]},${this.answers[1]},${this.answers[2]}, ${this.answers[3]}`
       );
     } else if (type.toUpperCase() === 'ARRAY') {
-      console.log(poll.answers);
+      console.log(this.answers);
     } else {
       console.log('INCORRECT INPUT hence DEFAULT is array');
-      console.log(poll.answers);
+      console.log(this.answers);
     }
   },
   registerNewAnswer() {
@@ -96,6 +94,10 @@ const poll = {
 //
 const buttonBinding = poll.registerNewAnswer.bind(poll);
 document.querySelector('.poll').addEventListener('click', buttonBinding);
+//
+//
+//BONUS
+const bonus = poll.displayNewResults.bind();
 
 //
 //
