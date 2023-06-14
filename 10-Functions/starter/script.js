@@ -60,9 +60,7 @@ const poll = {
   displayNewResults() {
     const type = prompt('What TYPE of answer do you want? \n STRING \n ARRAY');
     if (type.toUpperCase() === 'STRING') {
-      console.log(
-        `Poll results are ${this.answers[0]},${this.answers[1]},${this.answers[2]}, ${this.answers[3]}`
-      );
+      console.log(`Poll results are ${this.answers.join(', ')}`);
     } else if (type.toUpperCase() === 'ARRAY') {
       console.log(this.answers);
     } else {
@@ -73,10 +71,10 @@ const poll = {
   registerNewAnswer() {
     const userAnswer = Number(
       prompt(
-        'What is your favourite programming language?\n0: JavaScript\n1: Python\n2: Rust\n3: C++\n(Write option number)'
+        `${this.question}\n ${this.options.join('\n')}\n(Write option number)`
       )
     );
-    if (userAnswer < 4) {
+    if (userAnswer < this.answers.length) {
       this.answers[userAnswer] = this.answers[userAnswer] + 1;
       console.log('answer is manageable');
     } else {
@@ -97,8 +95,7 @@ document.querySelector('.poll').addEventListener('click', buttonBinding);
 //
 //
 //BONUS
-const bonus = poll.displayNewResults.bind();
-
+const bonuss = poll.displayNewResults.call({ answers: [5, 2, 3] });
 //
 //
 //
