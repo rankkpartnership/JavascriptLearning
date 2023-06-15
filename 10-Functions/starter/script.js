@@ -6,6 +6,53 @@
 //
 //
 //
+// /////////////////////       Lecture 137 ------ Closures
+//
+//
+//
+//
+//
+//
+//
+//
+const passengerCount = 10;
+// this above line makes this variable present in GLOBAL SCOPE
+const secureBooking = function () {
+  let passengerCount = 0;
+  // this function after returning a function is REMOVED from the execution stack
+  return function () {
+    passengerCount++;
+    console.log(`No of passengers is ${passengerCount}`);
+  };
+};
+const booker = secureBooking();
+// as you can see booker is also a function but it does not have any variables inside
+booker();
+// so when this function is called, how will it get access to the variables it needs
+// the booker function has access to this variable because of CLOSURE
+// you can see that passenger count is present in the GLOBAL scope as 10, but when booker is RUN, the CLOSURE SCOPE gets PRIORITY over it
+// and therefore the passenger count is increased from 0 to 1, and the global scopre variable where passengerCount is 10, is left completely untouched
+booker();
+// definition of CLOSURE - a closure is the closed over variable enivronment of the execution context in which a function was created, even after that execution context is gone
+// definition of CLOSURE -a closure gives a function access to all the variables of its parent function, even after that parent function has returned. The function keeps a reference to its outer scope, which preserves the scope chain throughout time
+// definition of CLOSURE -a closure makes sure that  a function doesnt loose connection to variables that existed at the functions birth place
+console.dir(booker);
+// this is the only way we can see the cloure variables
+// without this function, we cannot even access the variable
+//console.log(passengerCount);
+// if there was NO passengerCount variable in the global scope then this line would give an error saying passengerCount is not defined
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 // /////////////////////       Lecture 136 ------ Immediately invoked function expressions
 //
 //
@@ -13,52 +60,52 @@
 //
 //
 //
-// SOMETIMES IN JAVA SCRIPT WE NEED TO WRITE A FUNCTION WHICH GETS CALLED ONLY ONCE
-// and then NEVER gets called again
-//
-//
-//
-//
-//
-const runOnce = function () {
-  console.log(' this function will never run again!!');
-};
-runOnce();
-/*
-function(){
-  console.log(' this function will never run again!!');
-}
-*/
-// to make the above error function working, we trick javascript to thinking it is an expression by wrapping it in (),
-// and then after the expression we add () to basically call the function
-// IIFE
-(function () {
-  console.log(' this function will never run again!!');
-})();
-// the above concept will also work for arrow functions
-(() => console.log(' this function will ALSO never run again!!'))();
-// one important thing to remember is that the variables declared inside the scope of the function are NOT accessible by the GLOBAL scope
-// hence we use it for data privacy
-// hence scooping is important
-// we also know that CONST also creates its own scope
-// but VAR even when used inside a block scope IS accessible by GLOBAL scope
-{
-  const isPrivate = 23;
-  var notPrivate = 46;
-}
-console.log(notPrivate);
-console.log(isPrivate);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// // SOMETIMES IN JAVA SCRIPT WE NEED TO WRITE A FUNCTION WHICH GETS CALLED ONLY ONCE
+// // and then NEVER gets called again
+// //
+// //
+// //
+// //
+// //
+// const runOnce = function () {
+//   console.log(' this function will never run again!!');
+// };
+// runOnce();
+// /*
+// function(){
+//   console.log(' this function will never run again!!');
+// }
+// */
+// // to make the above error function working, we trick javascript to thinking it is an expression by wrapping it in (),
+// // and then after the expression we add () to basically call the function
+// // IIFE
+// (function () {
+//   console.log(' this function will never run again!!');
+// })();
+// // the above concept will also work for arrow functions
+// (() => console.log(' this function will ALSO never run again!!'))();
+// // one important thing to remember is that the variables declared inside the scope of the function are NOT accessible by the GLOBAL scope
+// // hence we use it for data privacy
+// // hence scooping is important
+// // we also know that CONST also creates its own scope
+// // but VAR even when used inside a block scope IS accessible by GLOBAL scope
+// {
+//   const isPrivate = 23;
+//   var notPrivate = 46;
+// }
+// console.log(notPrivate);
+// console.log(isPrivate);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 
 //
 //
