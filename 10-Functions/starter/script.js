@@ -6,7 +6,7 @@
 //
 //
 //
-// /////////////////////       Lecture 137 ------ Closures
+// /////////////////////       Lecture 138 ------ Examples with closure
 //
 //
 //
@@ -15,38 +15,72 @@
 //
 //
 //
-const passengerCount = 10;
-// this above line makes this variable present in GLOBAL SCOPE
-const secureBooking = function () {
-  let passengerCount = 0;
-  // this function after returning a function is REMOVED from the execution stack
-  return function () {
-    passengerCount++;
-    console.log(`No of passengers is ${passengerCount}`);
-  };
-};
-const booker = secureBooking();
-// as you can see booker is also a function but it does not have any variables inside
-booker();
-// so when this function is called, how will it get access to the variables it needs
-// the booker function has access to this variable because of CLOSURE
-// you can see that passenger count is present in the GLOBAL scope as 10, but when booker is RUN, the CLOSURE SCOPE gets PRIORITY over it
-// and therefore the passenger count is increased from 0 to 1, and the global scopre variable where passengerCount is 10, is left completely untouched
-booker();
-// definition of CLOSURE - a closure is the closed over variable enivronment of the execution context in which a function was created, even after that execution context is gone
-// definition of CLOSURE -a closure gives a function access to all the variables of its parent function, even after that parent function has returned. The function keeps a reference to its outer scope, which preserves the scope chain throughout time
-// definition of CLOSURE -a closure makes sure that  a function doesnt loose connection to variables that existed at the functions birth place
-console.dir(booker);
-// this is the only way we can see the cloure variables
-// without this function, we cannot even access the variable
-//console.log(passengerCount);
-// if there was NO passengerCount variable in the global scope then this line would give an error saying passengerCount is not defined
+
 //
 //
 //
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // /////////////////////       Lecture 137 ------ Closures
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// const passengerCount = 10;
+// // this above line makes this variable present in GLOBAL SCOPE
+// const secureBooking = function () {
+//   let passengerCount = 0;
+//   // this function after returning a function is REMOVED from the execution stack
+//   return function () {
+//     passengerCount++;
+//     console.log(`No of passengers is ${passengerCount}`);
+//   };
+// };
+// const booker = secureBooking();
+// // as you can see booker is also a function but it does not have any variables inside
+// booker();
+// // so when this function is called, how will it get access to the variables it needs
+// // the booker function has access to this variable because of CLOSURE
+// // you can see that passenger count is present in the GLOBAL scope as 10, but when booker is RUN, the CLOSURE SCOPE gets PRIORITY over it
+// // and therefore the passenger count is increased from 0 to 1, and the global scopre variable where passengerCount is 10, is left completely untouched
+// booker();
+// // definition of CLOSURE - a closure is the closed over variable enivronment of the execution context in which a function was created, even after that execution context is gone
+// // definition of CLOSURE -a closure gives a function access to all the variables of its parent function, even after that parent function has returned. The function keeps a reference to its outer scope, which preserves the scope chain throughout time
+// // definition of CLOSURE -a closure makes sure that  a function doesnt loose connection to variables that existed at the functions birth place
+// console.dir(booker);
+// // this is the only way we can see the cloure variables
+// // without this function, we cannot even access the variable
+// //console.log(passengerCount);
+// // if there was NO passengerCount variable in the global scope then this line would give an error saying passengerCount is not defined
+// //
+// //
+// //
+// //
+// //
+// //
 //
 //
 //
