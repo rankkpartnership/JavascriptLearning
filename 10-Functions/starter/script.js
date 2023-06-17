@@ -15,9 +15,68 @@
 //
 //
 //
-
+// we need to understand that we do not need to return a function from a function to CREATE A CLOSURE
+let f;
+// we declare a variable f,
+const g = function () {
+  const a = 23;
+  f = function () {
+    // here the the variable is re-assigned to become a function
+    console.log(a * 2);
+  };
+};
+g();
+// when this function is called, the reassigning of f happens,
+f();
+console.dir(f);
+// but when this function is called, you can see that function g has already finished execution,
+// and hence it is no longer in the execution stack
+// but the function f still has access to the variable a because of closure
+// as we know the function has access to all its parents scope at the time of the function's birth
+// we can see that the console logg shows = a * 2 = 23 * 2 = 46
+const h = function () {
+  const b = 10;
+  f = function () {
+    // here the the variable is re-assigned to become a function
+    console.log(b * 2);
+  };
+};
+g();
+f();
+h();
+f();
+console.dir(f);
 //
 //
+// example2
+// we SHOULD remember that CLOSURE also includes the arguements of the parent function, which is retained by the child function, even after
+// the parent function has exited from the execution stack
+const boardPassengers = function (n, wait) {
+  const perGroup = n / 3;
+  setTimeout(function () {
+    // this is a new function, which basically sets a timer, and is executed when the timer is completed
+    // syntax of timer function
+    // setTimeout((function to be called), (after this amount of time is completed in miliseconds))
+    console.log(
+      `We request all the ${n} passengers, to start moving towards boardings`
+    );
+    console.log(
+      `We will start boarding in total 3, groups of ${perGroup} passngers`
+    );
+  }, wait * 1000);
+  console.log(`We  will start boarding in ${wait} seconds`);
+};
+boardPassengers(180, 10);
+const perGroup = 2000;
+// this line of code is to SHOW PRIORITY of CLOSURE over the scope chain
+// as you can see in the console, this value of 2000 remains completely unused and untouched
+// because closure has priority over the scope chain
+setTimeout(function () {
+  console.dir(boardPassengers);
+}, 15000);
+setTimeout(function () {
+  console.log(setTimeout);
+}, 20000);
 //
 //
 //
