@@ -182,6 +182,64 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 // //
 // //
 // //
+// /////////////////////////////////////////////////
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // /////////////////////       Lecture 143 ------ Array - the new AT method
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// const arr = [23, 11, 7];
+// console.log(arr[0]);
+// // here we can see which element is present at the 0 index of the array ARR
+// console.log(arr.at(0));
+// // the AT method does the same thing and we can extract an element of the array at a particular position
+// // AT SYNTAX
+// // nameOfArray.at(positionOfArrayWhichIsToBeExtracted
+// //
+// // to get the last element of an array
+// console.log(arr[arr.length - 1]);
+// console.log(arr.slice(-1)[0]);
+// // but now using AT method we can do this more easily
+// console.log(arr.at(-1));
+// // so in using the method AT, we can use negative values to start counting from behind
+// // the reason we use the AT method, is because we can do METHOD CHAINING
+// //
+// // VERY IMPORTANT - the AT method also works on STRINGS
+// const stringTest = 'abcdefg';
+// console.log(stringTest.at(2));
+// console.log(stringTest.at(4));
+// console.log(stringTest.at(-1));
+// console.log('iski ma ka bhosada'.at(-1));
+// console.log('iski ma ka bhosada'.at(2));
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 /////////////////////////////////////////////////
 //
 //
@@ -190,7 +248,7 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 //
 //
 //
-// /////////////////////       Lecture 143 ------ Array - the new AT method
+// /////////////////////       Lecture 144 ------ Looping Arrays - For Each method
 //
 //
 //
@@ -201,29 +259,7 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 //
 //
 //
-const arr = [23, 11, 7];
-console.log(arr[0]);
-// here we can see which element is present at the 0 index of the array ARR
-console.log(arr.at(0));
-// the AT method does the same thing and we can extract an element of the array at a particular position
-// AT SYNTAX
-// nameOfArray.at(positionOfArrayWhichIsToBeExtracted
-//
-// to get the last element of an array
-console.log(arr[arr.length - 1]);
-console.log(arr.slice(-1)[0]);
-// but now using AT method we can do this more easily
-console.log(arr.at(-1));
-// so in using the method AT, we can use negative values to start counting from behind
-// the reason we use the AT method, is because we can do METHOD CHAINING
-//
-// VERY IMPORTANT - the AT method also works on STRINGS
-const stringTest = 'abcdefg';
-console.log(stringTest.at(2));
-console.log(stringTest.at(4));
-console.log(stringTest.at(-1));
-console.log('iski ma ka bhosada'.at(-1));
-console.log('iski ma ka bhosada'.at(2));
+// //
 //
 //
 //
