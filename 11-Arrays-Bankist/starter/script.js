@@ -73,115 +73,115 @@ const currencies = new Map([
 
 const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
-/////////////////////////////////////////////////
-//
-//
-//
-//
-//
-//
-//
-// /////////////////////       Lecture 142 ------ Simple Array Methods
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-// arrays are objects and we can call methods on them
-// methods are like functions which are called on objects
-//
-//
-//
-//
-let arr = ['a', 'b', 'c', 'd', 'e'];
-//
-//
-//  SLICE METHOD
-// using the slice method, we can take part of the array out, without affecting the ORIGINAL array
-// syntax for slice = nameOfArray.slice(indexNumber of the array at which slice should START , indexNumber of the array at which SLICE should STOP)
-// if we use the begin parameter with a negative sign, it will start slicing the arry from the end
-// so remember if the beign parameter is -1, this means the last element of ANY array
-// the slice method DOES NOT mutate the original array and it returns a NEW array
-console.log(arr.slice(2));
-console.log(arr);
-console.log(arr.slice(2, 4));
-console.log(arr.slice(-2));
-console.log(arr.slice(-1));
-console.log(arr.slice(1, -2));
-// in the above line, the extraction starts from index 1, but the end parameter is negative, so this means it extracts everything from the array except the last 2 elements
-console.log(arr.slice(1, -1));
-// the end parameter being -1 means it will extract everything except the last element in the array
-//
-// a KEY thing to remember is that we can use the slice method to create a SHALLOW copy of any array
-// what is a  SHALLOW copy?
-console.log(arr.slice());
-// we can also do this using the spread operator
-console.log([...arr]);
-//
-//
-// SPLICE METHOD
-//
-// splice is smiilar to slice method BUT splice MUTATES THE ORIGINAL ARRAY
-console.log(arr.splice(2));
-console.log(arr);
-// as you can see splice method is basically used to delete things from an array
-// splice method is used a lot to REMOVE THE LAST ENTRY OF AN ARRY
-console.log(arr.splice(-1));
-console.log(arr);
-// SPICE METHOD SYNTAX
-// nameOfArray.splice(indexNumberFromWhereToStartSplice, NumberOfElementsToBeCutFromTheArray);
-// nameOfArray.splice(start, deleteCount);
-//
-//
-// REVERSE METHOD
-arr = ['a', 'b', 'c', 'd', 'e'];
-const arr2 = ['j', 'i', 'h', 'g', 'f'];
-console.log(arr.reverse());
-console.log(arr2.reverse());
-// it is very IMPORTANT to remember that reverse method DOES MUTATE the original ARRAY
-console.log(arr);
-console.log(arr2);
-// we logg the original ARRAYS here and see that the original ARRAYS have been mutated
-//
-//
-// CONCAT method
-// this method is used to basically join two seperate arrays
-const concatDemo = arr.concat(arr2);
-console.log(concatDemo);
-// CONCAT method DOES NOT mutate any of the original arrays
-// we can also join two arrays using the spread operator
-// joining two arrays using spread operator
-console.log([...arr, ...arr2]);
-// using the spread operator, also does not MUTATE any of the original arrays
-//
-//
-// JOIN method
-console.log(concatDemo.join(' - '));
-// join mehtod returns a STRING
-// join method syntax
-// nameOfArray.join ('what you want to seperate each of the elements of the array')
-// remember this method RETURNS A STRING
-//
-//
-//
-//
-//
-//
-//
-///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
-//
-//
-//
-//
-//
-//
-//
-//
+// /////////////////////////////////////////////////
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // /////////////////////       Lecture 142 ------ Simple Array Methods
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // arrays are objects and we can call methods on them
+// // methods are like functions which are called on objects
+// //
+// //
+// //
+// //
+// let arr = ['a', 'b', 'c', 'd', 'e'];
+// //
+// //
+// //  SLICE METHOD
+// // using the slice method, we can take part of the array out, without affecting the ORIGINAL array
+// // syntax for slice = nameOfArray.slice(indexNumber of the array at which slice should START , indexNumber of the array at which SLICE should STOP)
+// // if we use the begin parameter with a negative sign, it will start slicing the arry from the end
+// // so remember if the beign parameter is -1, this means the last element of ANY array
+// // the slice method DOES NOT mutate the original array and it returns a NEW array
+// console.log(arr.slice(2));
+// console.log(arr);
+// console.log(arr.slice(2, 4));
+// console.log(arr.slice(-2));
+// console.log(arr.slice(-1));
+// console.log(arr.slice(1, -2));
+// // in the above line, the extraction starts from index 1, but the end parameter is negative, so this means it extracts everything from the array except the last 2 elements
+// console.log(arr.slice(1, -1));
+// // the end parameter being -1 means it will extract everything except the last element in the array
+// //
+// // a KEY thing to remember is that we can use the slice method to create a SHALLOW copy of any array
+// // what is a  SHALLOW copy?
+// console.log(arr.slice());
+// // we can also do this using the spread operator
+// console.log([...arr]);
+// //
+// //
+// // SPLICE METHOD
+// //
+// // splice is smiilar to slice method BUT splice MUTATES THE ORIGINAL ARRAY
+// console.log(arr.splice(2));
+// console.log(arr);
+// // as you can see splice method is basically used to delete things from an array
+// // splice method is used a lot to REMOVE THE LAST ENTRY OF AN ARRY
+// console.log(arr.splice(-1));
+// console.log(arr);
+// // SPICE METHOD SYNTAX
+// // nameOfArray.splice(indexNumberFromWhereToStartSplice, NumberOfElementsToBeCutFromTheArray);
+// // nameOfArray.splice(start, deleteCount);
+// //
+// //
+// // REVERSE METHOD
+// arr = ['a', 'b', 'c', 'd', 'e'];
+// const arr2 = ['j', 'i', 'h', 'g', 'f'];
+// console.log(arr.reverse());
+// console.log(arr2.reverse());
+// // it is very IMPORTANT to remember that reverse method DOES MUTATE the original ARRAY
+// console.log(arr);
+// console.log(arr2);
+// // we logg the original ARRAYS here and see that the original ARRAYS have been mutated
+// //
+// //
+// // CONCAT method
+// // this method is used to basically join two seperate arrays
+// const concatDemo = arr.concat(arr2);
+// console.log(concatDemo);
+// // CONCAT method DOES NOT mutate any of the original arrays
+// // we can also join two arrays using the spread operator
+// // joining two arrays using spread operator
+// console.log([...arr, ...arr2]);
+// // using the spread operator, also does not MUTATE any of the original arrays
+// //
+// //
+// // JOIN method
+// console.log(concatDemo.join(' - '));
+// // join mehtod returns a STRING
+// // join method syntax
+// // nameOfArray.join ('what you want to seperate each of the elements of the array')
+// // remember this method RETURNS A STRING
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 /////////////////////////////////////////////////
 //
 //
