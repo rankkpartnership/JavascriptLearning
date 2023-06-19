@@ -85,6 +85,13 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 // arrays are objects and we can call methods on them
 // methods are like functions which are called on objects
 //
@@ -167,6 +174,25 @@ console.log(concatDemo.join(' - '));
 //
 //
 ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+// /////////////////////       Lecture 143 ------ Array - the new AT method
+//
+//
 //
 //
 //
