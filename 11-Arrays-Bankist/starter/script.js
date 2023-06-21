@@ -71,7 +71,7 @@ const currencies = new Map([
   ['GBP', 'Pound sterling'],
 ]);
 
-//const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
 // /////////////////////////////////////////////////
 // //
@@ -241,83 +241,102 @@ const currencies = new Map([
 // //
 // //
 /////////////////////////////////////////////////
-//
-//
-//
-//
-//
-//
-//
-// /////////////////////       Lecture 144 ------ Looping Arrays - For Each method
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-// we have earlier learnt how to LOOP over arrays using the FOR OF way
-// but the FOR EACH way is fundamentally different
-const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
-//
-// reminder what .entries method does
-const entriesTest = [123, 12, 34, 12, 45, 23, 89, 424, 24];
-const entriesLog = entriesTest.entries();
-console.log(entriesLog);
-//
-// the FOR OF way is shown in an example below
-// REMEMBER that in the FOR OF looping way, we can use CONTINUE or BREAK to breakout of the loop
-// lets loop over using the FOR OF way
-//for (const movement of movements) {
-for (const [i, movement] of movements.entries()) {
-  // in the FOR OF way, we could also use a counter of each iteration by using the .entries method
-  if (movement > 0) {
-    console.log(`the client depositted ${movement} money , iteration ${i + 1}`);
-  } else {
-    console.log(
-      `the client withdrew ${Math.abs(movement)} money, iteration ${i + 1}`
-    );
-    // Math.abs() - this basically takes the absolute value and removes the positive or negative sign of the number
-  }
-}
-console.log('for of loop ending');
-console.log('--------forEach looping starts---------');
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // /////////////////////       Lecture 144 ------ Looping Arrays - For Each method
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // we have earlier learnt how to LOOP over arrays using the FOR OF way
+// // but the FOR EACH way is fundamentally different
+// const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// //
+// // reminder what .entries method does
+// const entriesTest = [123, 12, 34, 12, 45, 23, 89, 424, 24];
+// const entriesLog = entriesTest.entries();
+// console.log(entriesLog);
+// //
+// // the FOR OF way is shown in an example below
+// // REMEMBER that in the FOR OF looping way, we can use CONTINUE or BREAK to breakout of the loop
+// // lets loop over using the FOR OF way
+// //for (const movement of movements) {
+// for (const [i, movement] of movements.entries()) {
+//   // in the FOR OF way, we could also use a counter of each iteration by using the .entries method
+//   if (movement > 0) {
+//     console.log(`the client depositted ${movement} money , iteration ${i + 1}`);
+//   } else {
+//     console.log(
+//       `the client withdrew ${Math.abs(movement)} money, iteration ${i + 1}`
+//     );
+//     // Math.abs() - this basically takes the absolute value and removes the positive or negative sign of the number
+//   }
+// }
+// console.log('for of loop ending');
+// console.log('--------forEach looping starts---------');
 
-// forEach method - loops over the array
-// forEach SYNTAX
-// nameOfArray.forEach(function(currentElementOfTheArray){})
-// the forEach method calls back the call back function over EACH ITERATION that the loop runs over the ARRAY
-// the forEach method loops over the ARRAY
-// in the call back function the forEach method - the CURRENT ELEMENT of the array will be passed as ARGUMENTS in the callback function
-// REMEMBER in the forEach method, we cannot break out of the method using CONTINUE or BREAK keywords
-//
-//
-// as you can see the method forEach is basically a HIGHER ORDER FUNCTION
-movements.forEach(function (movement, index, array) {
-  // we know that forEach method calls the callback function on each iteration and passes the current element of the iteration into the function as arguements
-  // BUT BUT BUT the forEach method also passes into the function - the current element + the index number of the element + the entire array
-  // so forEach the SYNTAX -
-  // nameOfArray.forEach(function(currentElementOfIteration, indexNumberOfCurrentElement, entireArray))
-  // the name of each of the above is NOT IMPORTANT which are passed as arguements
-  // BUT the order in which they are passed as arguements IS VERY IMPORTANT
-  if (movement > 0) {
-    console.log(
-      `the client depositted ${movement} money, current index ${
-        index + 1
-      } & the full arrays is ${array}`
-    );
-  } else {
-    console.log(
-      `the client withdrew ${Math.abs(movement)} money, current index ${
-        index + 1
-      } & the full arrays is ${array}`
-    );
-  }
-});
+// // forEach method - loops over the array
+// // forEach SYNTAX
+// // nameOfArray.forEach(function(currentElementOfTheArray){})
+// // the forEach method calls back the call back function over EACH ITERATION that the loop runs over the ARRAY
+// // the forEach method loops over the ARRAY
+// // in the call back function the forEach method - the CURRENT ELEMENT of the array will be passed as ARGUMENTS in the callback function
+// // REMEMBER in the forEach method, we cannot break out of the method using CONTINUE or BREAK keywords
+// //
+// //
+// // as you can see the method forEach is basically a HIGHER ORDER FUNCTION
+// movements.forEach(function (movement, index, array) {
+//   // we know that forEach method calls the callback function on each iteration and passes the current element of the iteration into the function as arguements
+//   // BUT BUT BUT the forEach method also passes into the function - the current element + the index number of the element + the entire array
+//   // so forEach the SYNTAX -
+//   // nameOfArray.forEach(function(currentElementOfIteration, indexNumberOfCurrentElement, entireArray))
+//   // the name of each of the above is NOT IMPORTANT which are passed as arguements
+//   // BUT the order in which they are passed as arguements IS VERY IMPORTANT
+//   if (movement > 0) {
+//     console.log(
+//       `the client depositted ${movement} money, current index ${
+//         index + 1
+//       } & the full arrays is ${array}`
+//     );
+//   } else {
+//     console.log(
+//       `the client withdrew ${Math.abs(movement)} money, current index ${
+//         index + 1
+//       } & the full arrays is ${array}`
+//     );
+//   }
+// });
 
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+/////////////////////////////////////////////////
 //
 //
 //
@@ -325,8 +344,9 @@ movements.forEach(function (movement, index, array) {
 //
 //
 //
+// /////////////////////       Lecture 145 ------ forEach method - for MAPS AND SETS
 //
-///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
 //
 //
 //
