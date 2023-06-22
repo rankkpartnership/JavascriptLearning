@@ -65,6 +65,12 @@ const inputClosePin = document.querySelector('.form__input--pin');
 /////////////////////////////////////////////////
 // LECTURES
 
+const currencies = new Map([
+  ['USD', 'United States dollar'],
+  ['EUR', 'Euro'],
+  ['GBP', 'Pound sterling'],
+]);
+
 const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
 // /////////////////////////////////////////////////
@@ -331,78 +337,117 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 // //
 // //
 /////////////////////////////////////////////////
-//
-//
-//
-//
-//
-//
-//
-// /////////////////////       Lecture 145 ------ forEach method - for MAPS AND SETS
-//
-//
-//
-//
-//
-//
-//
-//
-//
-// forEach method can also be applied to MAPS and SETS
-//
-// forEach method syntax and operation on MAPS
-//
-const currencies = new Map([
-  ['USD', 'United States dollar'],
-  ['EUR', 'Euro'],
-  ['GBP', 'Pound sterling'],
-]);
-// so you can see the above is a MAP
-// a may is an object which holds and array of arrays
-// the first element in position zero of the MAP, is the KEY, and the second element is the VALUE
-// example - USD is the KEY, United States dollar is the VALUE
-// so we can also call the forEach method on the MAP
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // /////////////////////       Lecture 145 ------ forEach method - for MAPS AND SETS
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // forEach method can also be applied to MAPS and SETS
+// //
+// // forEach method syntax and operation on MAPS
+// //
+// const currencies = new Map([
+//   ['USD', 'United States dollar'],
+//   ['EUR', 'Euro'],
+//   ['GBP', 'Pound sterling'],
+// ]);
+// // so you can see the above is a MAP
+// // a may is an object which holds and array of arrays
+// // the first element in position zero of the MAP, is the KEY, and the second element is the VALUE
+// // example - USD is the KEY, United States dollar is the VALUE
+// // so we can also call the forEach method on the MAP
 
-// currencies.forEach(function () {});
-// forEach syntax for MAPS -
-// currencies.forEach(callBackFunction(arguement1 - is the current VALUE of the interation, arguement 2 - is the KEY of the map, arguement3 - is the entire MAP){})
-currencies.forEach(function (value, key, entireMap) {
-  console.log(`key is: ${key} ,and value is: ${value} `);
-});
+// // currencies.forEach(function () {});
+// // forEach syntax for MAPS -
+// // currencies.forEach(callBackFunction(arguement1 - is the current VALUE of the interation, arguement 2 - is the KEY of the map, arguement3 - is the entire MAP){})
+// currencies.forEach(function (value, key, entireMap) {
+//   console.log(`key is: ${key} ,and value is: ${value} `);
+// });
+// //
+// // forEach method syntax and operation on SETS
+// //
+// // the IMPORTANT THING about a SET is that, it STORES ONLY UNIQUE VALUES
+// // a SET does not have a key for its elements
+// // a SET does not have indexes of its elements
+// // SET SYNTAX
+// // const nameOfSet = new Set([anything here which is an iterable - hence an ARRAY , STRING, anything which can be iterated on])
+// //
+// //
+// const currenciesUnique = new Set([
+//   'USD',
+//   'GBR',
+//   'RUPEE',
+//   'USD',
+//   'RUB',
+//   'EUR',
+//   'POU',
+// ]);
+// console.log(currenciesUnique);
+// currenciesUnique.forEach(function (value, key, entireMap) {
+//   console.log(`key is: ${key} ,and value is: ${value} `);
+//   // as you can see in the output of this CL
+//   // the SET does not have any KEY
+//   // the SET does not have any indexes for its elements
+// });
+// // it is important to understand the forEach when used on SETS, it does not have a KEY or an INDEX
+// // BUTTTTTT it is still passed into the arguements because the METHOD wanted to be kept standard
+// // so the forEach SYNTAX in the same when used in MAPS, ARRAYS or even SETS
+// // The same 3 arguements are always passed into the call back function whenever the forEach method calls it
+// //
+// //
+// // using an underscore in JAVASCRIPT means a THROWAWAY variable
+// // so instead of using KEY, we cam just WRITE _ in the arguements
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+/////////////////////////////////////////////////
 //
-// forEach method syntax and operation on SETS
-//
-// the IMPORTANT THING about a SET is that, it STORES ONLY UNIQUE VALUES
-// a SET does not have a key for its elements
-// a SET does not have indexes of its elements
-// SET SYNTAX
-// const nameOfSet = new Set([anything here which is an iterable - hence an ARRAY , STRING, anything which can be iterated on])
 //
 //
-const currenciesUnique = new Set([
-  'USD',
-  'GBR',
-  'RUPEE',
-  'USD',
-  'RUB',
-  'EUR',
-  'POU',
-]);
-console.log(currenciesUnique);
-currenciesUnique.forEach(function (value, key, entireMap) {
-  console.log(`key is: ${key} ,and value is: ${value} `);
-  // as you can see in the output of this CL
-  // the SET does not have any KEY
-  // the SET does not have any indexes for its elements
-});
-// it is important to understand the forEach when used on SETS, it does not have a KEY or an INDEX
-// BUTTTTTT it is still passed into the arguements because the METHOD wanted to be kept standard
-// so the forEach SYNTAX in the same when used in MAPS, ARRAYS or even SETS
-// The same 3 arguements are always passed into the call back function whenever the forEach method calls it
 //
 //
-// using an underscore in JAVASCRIPT means a THROWAWAY variable
-// so instead of using KEY, we cam just WRITE _ in the arguements
+//
+//
+// /////////////////////       Lecture 146 ------ PROJECT BANKIST APP
+//
+//
+//
+//
+//
+//
+//
+//
+//
+////
 //
 //
 //
