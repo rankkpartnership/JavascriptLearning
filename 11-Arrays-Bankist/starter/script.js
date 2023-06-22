@@ -447,9 +447,16 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 //
 //
 //
-////
+// why are we using Objects for the accounts and NOT MAPS
+// mostly we  want to think we are receiving this data from WEB-APIs
+// and most of the time when we receive data from WEB-API , it is generally in the FORM of OBJECTs
+// hence we wanted to resemble most real life situations
 //
-//
+// the Bankist app -
+// there are so many files involved a project
+// you have logo and icon files which will probably get re - used
+// in the script file, we have already selected a lot of the elements
+// and you should also go through the index.html and the style.css file
 //
 //
 //
