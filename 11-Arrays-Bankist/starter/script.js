@@ -727,7 +727,40 @@ console.log(containerMovements.innerHTML);
 //
 //
 //
-////
+// there are 3 methods which are used in array which we use to transform that data we receive from 1 array
+// so basically these are methods we use to create new arrays by transforming other arrays
+//
+//
+
+// MAPS -
+//
+// in maps its another method which we can use to loop over arrays
+// the main difference is that it creates a new array as it loops over the array
+// so like forEach the MAP method loops over the array BUT it stores the result of the operation performed on each iteration into a new array
+// HENCE the name MAP - as it maps each iteration after being transformed into a new ARRAY
+// an example would be, to loop over an array and in each iteration, it multiplies the element by 2
+// the result is then stored into a new array
+//
+// the forEach method just allows us to do some work with each element of the array
+// but MAP method builds us a new array and stores the result of performing an operation on each element
+//
+//
+//
+// FILTER
+//
+// so filter also loops over the array and then it checks for a particular conidition
+// then if the condition is satisfied, it stores the result into a new ARRAY
+// it filters the elements of the original array, and stores all the elements which the condition is true, is included in the new array
+// example
+// filter all elements of an array which is greater than 2
+//
+//
+//
+// REDUCE
+// this reduces the array
+// example - add all values of the array
+// and store the result into one array
+// this is like a snowball effect, so what happens is that it creates an accumulator variable and keeps adding all the elemtns of the array into that new variable and then store that into an array
 //
 //
 //
