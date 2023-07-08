@@ -795,4 +795,86 @@ console.log(containerMovements.innerHTML);
 //
 //
 //
+// map method returns a new array and hence it should be stored in a variable
+// the MAP METHOD returns a new array and DOES NOT mutate the original array
+const movemento = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const euroToUsd = 1.1;
+// syntax of MAP METHOD is a lot like forEach
+// the map method, calls a function and the current iteration is passed into the function as arguements
+const movementoUSD = movemento.map(function (movo) {
+  return movo * euroToUsd;
+  // the above line of code can also be written using an ARROW FUNCTION
+  // why? BECAUSE its ONE line of code
+  // so arrow function line would be like
+  // const movementoUSD = movemento.map(movo=> movo*euroToUsd);
+});
+console.log(movemento);
+console.log(movementoUSD);
 //
+// the above example can also be done using a For OF loop
+// but that will mean we are creating the array on our own, in each iteration
+// the above method using call back function and makes it create the array
+const movementos = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const movementosUSD = [];
+for (const movo2 of movementos) movementosUSD.push(movo2 * euroToUsd);
+console.log(movementos);
+console.log(movementosUSD);
+//const movementosUSDeg = for ( movementos of (movo2){ movo2*euroToUsd})
+//
+//
+//
+//
+//
+const movementoss = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const movementoUSD2 = movemento.map(movo3 => {
+  if (movo3 >= 0) {
+    return `you Depositted ${Math.trunc(movo3 * euroToUsd)} in EUROS\n`;
+  } else {
+    return `you Withdrew ${Math.trunc(Math.abs(movo3 * euroToUsd))} in EUROS\n`;
+  }
+  // THIS IS IMPORTANT
+  // we should remember that we can have more than 2 RETURN statements inside 1 function
+});
+console.log(movementoss);
+movementoUSD2.forEach(function (movo4, i) {
+  console.log(`${i + 1} : ${movo4} \n`);
+});
+console.log(' chal gandu1');
+//
+//
+//
+// BAND CHOD AUR BHI SIMPLE KAR SAKTE HAI ABOVE CODE KO
+// USING a ternary operator
+// so we build the string using only one line
+//
+//
+const movementoss2 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const movementoUSD4 = movementoss2.map(
+  (movo5, i) =>
+    `${i + 1} : you ${
+      movo5 >= 0 ? 'depositted' : 'withdrew'
+    } in EURPS ${Math.trunc(Math.abs(movo5))} `
+);
+console.log(movementoUSD4);
+movementoUSD4.forEach(function (movo5, i) {
+  console.log(`${movo5} \n`);
+});
+console.log(' chal gandu2');
+//
+//
+//
+//
+//
+//
+//
+///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////////////////////////////////
