@@ -877,15 +877,6 @@
 //
 //
 //
-/////////////////////////////////////////////////
-//
-//
-//
-//
-//
-//
-//
-//
 //
 /////////////////////////////////////////////////
 //
@@ -1039,6 +1030,32 @@ displayMovements(account1.movements);
 //we  can use console.log to see what all is present inside the document
 console.log(containerMovements.innerHTML);
 // so above here, we are just READING the .innerHTML and logging it to the console
+//
+//
+const createUserName = function (accs) {
+  accs.forEach(function (user) {
+    user.userName = user.owner
+      .toLowerCase()
+      .split(' ')
+      .map(word => word.at(0))
+      .join('');
+  });
+};
+//const user = 'Steven Thomas Williams';
+createUserName(accounts);
+console.log(accounts);
+
+//
+//
+//
+//
+//
+//
+//
+///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
 //
 //
 //
