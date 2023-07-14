@@ -968,7 +968,7 @@ const currencies = new Map([
   ['GBP', 'Pound sterling'],
 ]);
 
-const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
 // so we can write our code in the GLOBAL SCOPE or CONTEXT but that is BAD coding practise
 // so the best approach is to write a function, and let it do all the work
@@ -1082,7 +1082,39 @@ console.log(accounts);
 //
 //
 //
-
+// the filter method also returns a new array when a certain condition is satisfied
+// how do we know that a certain condition is satisfied, we use a call back functino
+// we will use our movements array here
+const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// we want to write a function that can list only the deposits
+// PLEASE UNDERSTAND THAT the condition that is being checked should return a BOOLEAN
+// if the BOOLEAN is true then you can plan to what you want to do with the data after that
+// understand that if the condition is false, then the current iteration is NOT included in the new array being formed
+// the filter method also passes the index in the arguements BUT IT IS RARELY USED
+const deposit = movements.filter(function (mov, i) {
+  return mov > 0;
+});
+//
+console.log(movements);
+console.log(deposit);
+//
+//
+// using the FOR OF loop to do the same thing
+const deposits1 = [];
+for (const mov of movements) {
+  if (mov > 0) {
+    deposits1.push(mov);
+  }
+}
+console.log(deposits1);
+//
+// the reason we try to use methods rather than the FOR OF loop
+// is because then we can CHAIN methods on ARRAYS thereby making cleaner code
+//
+//
+//
+const withdrawls = movements.filter(mov => mov < 0);
+console.log(withdrawls);
 //
 //
 //
@@ -1095,4 +1127,4 @@ console.log(accounts);
 //
 //
 //
-///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+///////////////////////////////////////////////// FINISH ////////////////////////////////////////////
