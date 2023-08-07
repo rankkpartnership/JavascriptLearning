@@ -1032,6 +1032,18 @@ console.log(containerMovements.innerHTML);
 // so above here, we are just READING the .innerHTML and logging it to the console
 //
 //
+const calcDisplayBalance = function (movements) {
+  const balance = movements.reduce(function (acc, curr) {
+    //console.log(acc);
+    return (acc += curr);
+  }, 0);
+  labelBalance.textContent = `${balance} EUR`;
+  // THE LINe above basically sets the value value to the RESULT of the calculation
+  // in HTML we use label wherever we need to use TEXT to display something
+};
+calcDisplayBalance(account1.movements);
+//
+//
 const createUserName = function (accs) {
   accs.forEach(function (user) {
     user.userName = user.owner
@@ -1044,6 +1056,8 @@ const createUserName = function (accs) {
 //const user = 'Steven Thomas Williams';
 createUserName(accounts);
 console.log(accounts);
+//
+//
 
 //
 //
@@ -1072,6 +1086,76 @@ console.log(accounts);
 //
 //
 // /////////////////////       Lecture 152 ------ the FILTER method
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // the filter method also returns a new array when a certain condition is satisfied
+// // how do we know that a certain condition is satisfied, we use a call back functino
+// // we will use our movements array here
+// const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// // we want to write a function that can list only the deposits
+// // PLEASE UNDERSTAND THAT the condition that is being checked should return a BOOLEAN
+// // if the BOOLEAN is true then you can plan to what you want to do with the data after that
+// // understand that if the condition is false, then the current iteration is NOT included in the new array being formed
+// // the filter method also passes the index in the arguements BUT IT IS RARELY USED
+// const deposit = movements.filter(function (mov, i) {
+//   return mov > 0;
+// });
+// //
+// console.log(movements);
+// console.log(deposit);
+// //
+// //
+// // using the FOR OF loop to do the same thing
+// const deposits1 = [];
+// for (const mov of movements) {
+//   if (mov > 0) {
+//     deposits1.push(mov);
+//   }
+// }
+// console.log(deposits1);
+// //
+// // the reason we try to use methods rather than the FOR OF loop
+// // is because then we can CHAIN methods on ARRAYS thereby making cleaner code
+// //
+// //
+// //
+// const withdrawls = movements.filter(mov => mov < 0);
+// console.log(withdrawls);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+/////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+// /////////////////////       Lecture 153 ------ the REDUCE method
 //
 //
 //
@@ -1082,39 +1166,59 @@ console.log(accounts);
 //
 //
 //
-// the filter method also returns a new array when a certain condition is satisfied
-// how do we know that a certain condition is satisfied, we use a call back functino
-// we will use our movements array here
-const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
-// we want to write a function that can list only the deposits
-// PLEASE UNDERSTAND THAT the condition that is being checked should return a BOOLEAN
-// if the BOOLEAN is true then you can plan to what you want to do with the data after that
-// understand that if the condition is false, then the current iteration is NOT included in the new array being formed
-// the filter method also passes the index in the arguements BUT IT IS RARELY USED
-const deposit = movements.filter(function (mov, i) {
-  return mov > 0;
-});
-//
-console.log(movements);
-console.log(deposit);
+const movements1 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// the reduce method basically performs an operation on the entire array and returns a single value
+// the reduce method syntax is slightly different from the ones used in forEach and Map method
+// this is because you need an ACCUMULATOR variable to store all the results of the operation
+// reduce method syntax
+// .reduce(function(accumulator, current , index number of the array, entire array) {return *** this is the function blocl, which you write the logic } , ACCUMULATOR VALUE WHEN ITS THE FIRST ITERATION )
+const balance = movements1.reduce(function (acc, curr, i, arr) {
+  console.log(`iteration number = ${i}, accumulator value ${acc}`);
+  return acc + curr;
+}, 0);
+console.log(balance);
 //
 //
-// using the FOR OF loop to do the same thing
-const deposits1 = [];
-for (const mov of movements) {
-  if (mov > 0) {
-    deposits1.push(mov);
-  }
+// DOING THE ABOVE USING AN ARROW FUNCTION
+//
+//
+const movements3 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const balance3 = movements3.reduce((acc, curr) => (acc += curr), 50000);
+console.log(balance3);
+//
+//
+// WE CAN USE REDUCE METHOD for things other than just adding up values
+// another example is to find out the maximum value in an arry
+// so lets do that on our movements array
+const movements4 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const calcMaximumTransaction = function (movement) {
+  const finalANSWER = movement.reduce(function (acc, curr, i) {
+    if (acc > curr) {
+      return acc;
+    } else {
+      return (acc = curr);
+    }
+  }, movement[0]);
+  console.log(finalANSWER);
+};
+calcMaximumTransaction(account1.movements);
+
+//
+//
+//
+//
+// doing the same thing using a FOR OF LOOP
+let sum = 0;
+const movements2 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+for (const mov of movements2) {
+  sum += mov;
+  console.log(sum);
 }
-console.log(deposits1);
-//
-// the reason we try to use methods rather than the FOR OF loop
-// is because then we can CHAIN methods on ARRAYS thereby making cleaner code
+console.log(sum);
 //
 //
-//
-const withdrawls = movements.filter(mov => mov < 0);
-console.log(withdrawls);
+// AS YOU CAN SEE USING THESE METHODS WE COMPLETELY AVOID CREATING A NEW VARIABLE
+// HENCE THIER IMPORTANCE BSDK
 //
 //
 //
@@ -1125,6 +1229,14 @@ console.log(withdrawls);
 //
 //
 //
+///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
-///////////////////////////////////////////////// FINISH ////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
