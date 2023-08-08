@@ -1275,3 +1275,65 @@ TEST DATA 2: [16, 6, 10, 5, 6, 1, 4]
 GOOD LUCK 😀
 */
 //
+const juliaDogs = [5, 2, 4, 1, 15, 8, 3];
+const calcAverageHumanAge = function (dogs) {
+  const dogAgeInHuman = dogs.map(function (curr, i) {
+    if (curr <= 2) {
+      return 2 * curr;
+    } else {
+      return 16 + curr * 4;
+    }
+  });
+  console.log(dogAgeInHuman);
+  const only18YearOldDogs = dogAgeInHuman.filter((curr, i) => curr > 18);
+  console.log(only18YearOldDogs);
+  const calAverageKuttaAge =
+    only18YearOldDogs.reduce(function (acc, curr, i) {
+      return (acc += curr);
+    }, 0) / only18YearOldDogs.length;
+  console.log(calAverageKuttaAge);
+};
+
+calcAverageHumanAge(juliaDogs);
+//
+//
+// GOOD SHIZZZ
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+
+//
+//
+//
+//
+//
+//
+//
+// /////////////////////       Lecture 155 ------ Coding Challenege2
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
