@@ -1028,7 +1028,7 @@ displayMovements(account1.movements);
 // we called the above function, and pass the data of a particular account into it
 //
 //we  can use console.log to see what all is present inside the document
-console.log(containerMovements.innerHTML);
+//console.log(containerMovements.innerHTML);
 // so above here, we are just READING the .innerHTML and logging it to the console
 //
 //
@@ -1037,11 +1037,33 @@ const calcDisplayBalance = function (movements) {
     //console.log(acc);
     return (acc += curr);
   }, 0);
-  labelBalance.textContent = `${balance} EUR`;
+  labelBalance.textContent = `${balance} €`;
   // THE LINe above basically sets the value value to the RESULT of the calculation
   // in HTML we use label wherever we need to use TEXT to display something
 };
 calcDisplayBalance(account1.movements);
+//
+//
+//
+// DISPLAYING SUMMARY FUNCTION
+const displaySummary = function (movements) {
+  const income = movements
+    .filter(curr => curr > 0)
+    .reduce((acc, deposits) => (acc = acc + deposits));
+  labelSumIn.textContent = `${income} €`;
+  const out = movements
+    .filter(curr => curr < 0)
+    .reduce((acc, curr) => (acc = acc + curr), 0);
+  labelSumOut.textContent = `${Math.abs(out)} €`;
+  const interest = movements
+    .filter(curr => curr > 0)
+    .map(curr => curr * 0.012)
+    .filter(curr => curr >= 1)
+    .reduce((acc, curr) => (acc = acc + curr), 0);
+  labelSumInterest.textContent = `${interest} €`;
+};
+displaySummary(account1.movements);
+//
 //
 //
 const createUserName = function (accs) {
@@ -1055,7 +1077,7 @@ const createUserName = function (accs) {
 };
 //const user = 'Steven Thomas Williams';
 createUserName(accounts);
-console.log(accounts);
+//console.log(accounts);
 //
 //
 
@@ -1156,79 +1178,79 @@ console.log(accounts);
 //
 //
 // /////////////////////       Lecture 153 ------ the REDUCE method
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-const movements1 = [200, 450, -400, 3000, -650, -130, 70, 1300];
-// the reduce method basically performs an operation on the entire array and returns a single value
-// the reduce method syntax is slightly different from the ones used in forEach and Map method
-// this is because you need an ACCUMULATOR variable to store all the results of the operation
-// reduce method syntax
-// .reduce(function(accumulator, current , index number of the array, entire array) {return *** this is the function blocl, which you write the logic } , ACCUMULATOR VALUE WHEN ITS THE FIRST ITERATION )
-const balance = movements1.reduce(function (acc, curr, i, arr) {
-  console.log(`iteration number = ${i}, accumulator value ${acc}`);
-  return acc + curr;
-}, 0);
-console.log(balance);
-//
-//
-// DOING THE ABOVE USING AN ARROW FUNCTION
-//
-//
-const movements3 = [200, 450, -400, 3000, -650, -130, 70, 1300];
-const balance3 = movements3.reduce((acc, curr) => (acc += curr), 50000);
-console.log(balance3);
-//
-//
-// WE CAN USE REDUCE METHOD for things other than just adding up values
-// another example is to find out the maximum value in an arry
-// so lets do that on our movements array
-const movements4 = [200, 450, -400, 3000, -650, -130, 70, 1300];
-const calcMaximumTransaction = function (movement) {
-  const finalANSWER = movement.reduce(function (acc, curr, i) {
-    if (acc > curr) {
-      return acc;
-    } else {
-      return (acc = curr);
-    }
-  }, movement[0]);
-  console.log(finalANSWER);
-};
-calcMaximumTransaction(account1.movements);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// const movements1 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// // the reduce method basically performs an operation on the entire array and returns a single value
+// // the reduce method syntax is slightly different from the ones used in forEach and Map method
+// // this is because you need an ACCUMULATOR variable to store all the results of the operation
+// // reduce method syntax
+// // .reduce(function(accumulator, current , index number of the array, entire array) {return *** this is the function blocl, which you write the logic } , ACCUMULATOR VALUE WHEN ITS THE FIRST ITERATION )
+// const balance = movements1.reduce(function (acc, curr, i, arr) {
+//   console.log(`iteration number = ${i}, accumulator value ${acc}`);
+//   return acc + curr;
+// }, 0);
+// console.log(balance);
+// //
+// //
+// // DOING THE ABOVE USING AN ARROW FUNCTION
+// //
+// //
+// const movements3 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// const balance3 = movements3.reduce((acc, curr) => (acc += curr), 50000);
+// console.log(balance3);
+// //
+// //
+// // WE CAN USE REDUCE METHOD for things other than just adding up values
+// // another example is to find out the maximum value in an arry
+// // so lets do that on our movements array
+// const movements4 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// const calcMaximumTransaction = function (movement) {
+//   const finalANSWER = movement.reduce(function (acc, curr, i) {
+//     if (acc > curr) {
+//       return acc;
+//     } else {
+//       return (acc = curr);
+//     }
+//   }, movement[0]);
+//   console.log(finalANSWER);
+// };
+// calcMaximumTransaction(account1.movements);
 
-//
-//
-//
-//
-// doing the same thing using a FOR OF LOOP
-let sum = 0;
-const movements2 = [200, 450, -400, 3000, -650, -130, 70, 1300];
-for (const mov of movements2) {
-  sum += mov;
-  console.log(sum);
-}
-console.log(sum);
-//
-//
-// AS YOU CAN SEE USING THESE METHODS WE COMPLETELY AVOID CREATING A NEW VARIABLE
-// HENCE THIER IMPORTANCE BSDK
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// //
+// //
+// //
+// //
+// // doing the same thing using a FOR OF LOOP
+// let sum = 0;
+// const movements2 = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// for (const mov of movements2) {
+//   sum += mov;
+//   console.log(sum);
+// }
+// console.log(sum);
+// //
+// //
+// // AS YOU CAN SEE USING THESE METHODS WE COMPLETELY AVOID CREATING A NEW VARIABLE
+// // HENCE THIER IMPORTANCE BSDK
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
@@ -1327,8 +1349,60 @@ console.log(sum);
 //
 //
 // /////////////////////       Lecture 155 ------ Magic of CHAINING methods
-//
-//
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // const account1 = {
+// //   owner: 'Jonas Schmedtmann',
+// //   movements: [200, 450, -400, 3000, -650, -130, 70, 1300],
+// //   interestRate: 1.2, // %
+// //   pin: 1111,
+// // };
+// //
+// //
+// const calcSummary = function (user) {
+//   user.totalDeposits = user.movements
+//     .map(curr => curr)
+//     .filter((curr, i, arr) => curr > 0)
+//     .reduce((acc, curr) => (acc += curr), 0);
+//   labelSumIn.textContent = `${user.totalDeposits} €`;
+//   user.totalWithdrawls = user.movements
+//     .map(curr => curr)
+//     .filter((curr, i) => curr < 0)
+//     .reduce((acc, curr) => acc + curr, 0);
+//   labelSumOut.textContent = `${Math.abs(user.totalWithdrawls)} €`;
+//   user.totalInterest = user.movements
+//     .filter((curr, i) => curr > 0)
+//     .map(curr => {
+//       return curr * 0.012;
+//     })
+//     .filter((curr, i) => curr >= 1)
+//     .reduce((acc, curr) => {
+//       return (acc = acc + curr);
+//     }, 0);
+//   labelSumInterest.textContent = `${Math.abs(user.totalInterest)} €`;
+// };
+// calcSummary(account1);
+// console.log(account1);
+// //console.log(typeof account1.totalDeposits);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
 //
