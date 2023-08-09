@@ -1561,7 +1561,7 @@ createUserName(accounts);
 //
 //
 //
-// /////////////////////       Lecture 158 ------ FIND method
+// /////////////////////       Lecture 158 ------ Implementing LOGIN
 //
 //
 //
