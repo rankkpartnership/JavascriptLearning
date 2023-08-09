@@ -1024,7 +1024,8 @@ const displayMovements = function (movements) {
     // so the new data will be the latest addition and the other children will be pushed lower
   });
 };
-displayMovements(account1.movements);
+//displayMovements(account1.movements);
+
 // we called the above function, and pass the data of a particular account into it
 //
 //we  can use console.log to see what all is present inside the document
@@ -1041,28 +1042,30 @@ const calcDisplayBalance = function (movements) {
   // THE LINe above basically sets the value value to the RESULT of the calculation
   // in HTML we use label wherever we need to use TEXT to display something
 };
-calcDisplayBalance(account1.movements);
+//
+//calcDisplayBalance(account1.movements);
 //
 //
 //
 // DISPLAYING SUMMARY FUNCTION
-const displaySummary = function (movements) {
-  const income = movements
+const displaySummary = function (account) {
+  const income = account.movements
     .filter(curr => curr > 0)
     .reduce((acc, deposits) => (acc = acc + deposits));
   labelSumIn.textContent = `${income} €`;
-  const out = movements
+  const out = account.movements
     .filter(curr => curr < 0)
     .reduce((acc, curr) => (acc = acc + curr), 0);
   labelSumOut.textContent = `${Math.abs(out)} €`;
-  const interest = movements
+  const interest = account.movements
     .filter(curr => curr > 0)
-    .map(curr => curr * 0.012)
+    .map(curr => (curr * account.interestRate) / 100)
     .filter(curr => curr >= 1)
     .reduce((acc, curr) => (acc = acc + curr), 0);
   labelSumInterest.textContent = `${interest} €`;
 };
-displaySummary(account1.movements);
+//
+//displaySummary(account1.movements);
 //
 //
 //
@@ -1080,6 +1083,36 @@ createUserName(accounts);
 //console.log(accounts);
 //
 //
+
+let currentAccount;
+btnLogin.addEventListener('click', function (e) {
+  // the below function PREVENTS THE FORM FROM SUBMITTING
+  e.preventDefault();
+  currentAccount = accounts.find(
+    acc => acc.userName === inputLoginUsername.value
+  );
+  if (currentAccount?.pin === Number(inputLoginPin.value)) {
+    console.log(currentAccount);
+    console.log('JS HAI BSDK');
+    // IF LOGIN CREDENTIALS ARE CORRECT THEN EXECUTE THE FOLLLOWING-
+    // 1 - display UI and welcome message
+    labelWelcome.textContent = `Welcome back Chommu ${
+      currentAccount.owner.split(' ')[0]
+    }`;
+    containerApp.style.opacity = 100;
+    //
+    //
+    //Clearing the input fields
+    inputLoginUsername.value = inputLoginPin.value = ' ';
+    inputLoginPin.blur();
+    // 2 - calculate balance & display balance
+    calcDisplayBalance(currentAccount.movements);
+    // 3 - calculate summary & display summary
+    displaySummary(currentAccount);
+    // 4 - display movements
+    displayMovements(currentAccount.movements);
+  }
+});
 
 //
 //
@@ -1562,26 +1595,56 @@ createUserName(accounts);
 //
 //
 // /////////////////////       Lecture 158 ------ Implementing LOGIN
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+
+// let currentAccount;
+// btnLogin.addEventListener('click', function (e) {
+//   // the below function PREVENTS THE FORM FROM SUBMITTING
+//   e.preventDefault();
+//   currentAccount = accounts.find(
+//     acc => acc.userName === inputLoginUsername.value
+//   );
+//   if (currentAccount?.pin === Number(inputLoginPin.value)) {
+//     console.log(currentAccount);
+//     console.log('JS HAI BSDK');
+//     // IF LOGIN CREDENTIALS ARE CORRECT THEN EXECUTE THE FOLLLOWING-
+//     // 1 - display UI and welcome message
+//     labelWelcome.textContent = `Welcome back Chommu ${
+//       currentAccount.owner.split(' ')[0]
+//     }`;
+//     containerApp.style.opacity = 100;
+//     //
+//     //
+//     //Clearing the input fields
+//     inputLoginUsername.value = inputLoginPin.value = ' ';
+//     inputLoginPin.blur();
+//     // 2 - calculate balance & display balance
+//     calcDisplayBalance(currentAccount.movements);
+//     // 3 - calculate summary & display summary
+//     displaySummary(currentAccount);
+//     // 4 - display movements
+//     displayMovements(currentAccount.movements);
+//   }
+// });
+
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
