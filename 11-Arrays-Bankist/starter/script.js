@@ -1495,4 +1495,46 @@ createUserName(accounts);
 //
 //
 //
-// so like the other array methods, another
+// so like the other array methods, another method is FIND method
+// so the find method basically loops over the array
+// AND it calls a call back function
+// this call back function checks if the current particular element in the array satisfies the specified condition behenchod
+// and it RETURN the FIRSTTTT ELEMENT which satisfies the condition
+const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const firstWithdrwal = movements.find(curr => curr < 0);
+console.log(movements);
+console.log(firstWithdrwal);
+//
+//
+// it is IMPORTANT to know the when the FIND method when it checks if any element in the array satisfies the cuondition
+// THIS RETURNS A BOOLEAN VALUE
+// The element is then returned
+/////// KEYYYY DIFFERENCE
+// other array methods such as maps, filter, THEY ALSO return the ANSWeR in the form of an ELEMENT and NOTTTTT an arry
+//
+//
+// doig the same thing using a for of loop
+let withdrawl = [];
+for (const cur of movements) {
+  if (cur < 0) {
+    withdrawl.push(cur);
+  }
+}
+console.log(withdrawl[0]);
+//
+//
+// SMARTER FOR OF LOOP
+let withdrawal2 = [];
+for (const curr of movements) {
+  curr < 0 ? withdrawal2.push(curr) : withdrawal2.push('NA');
+}
+console.log(withdrawal2);
+//
+//
+
+const account = accounts.find(
+  ownerNameCheck => ownerNameCheck.owner === 'Jessica Davis'
+);
+console.log(account);
+//
+//
