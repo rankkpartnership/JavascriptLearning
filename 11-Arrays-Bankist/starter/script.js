@@ -1033,12 +1033,12 @@ const displayMovements = function (movements) {
 // so above here, we are just READING the .innerHTML and logging it to the console
 //
 //
-const calcDisplayBalance = function (movements) {
-  const balance = movements.reduce(function (acc, curr) {
+const calcDisplayBalance = function (acc) {
+  acc.balance = acc.movements.reduce(function (acc, curr) {
     //console.log(acc);
     return (acc += curr);
   }, 0);
-  labelBalance.textContent = `${balance} €`;
+  labelBalance.textContent = `${acc.balance} €`;
   // THE LINe above basically sets the value value to the RESULT of the calculation
   // in HTML we use label wherever we need to use TEXT to display something
 };
@@ -1082,8 +1082,24 @@ const createUserName = function (accs) {
 createUserName(accounts);
 //console.log(accounts);
 //
-//
 
+// UPDATE UI FUNCTION
+//
+const updateUI = function (acc) {
+  // 2 - calculate balance & display balance
+  calcDisplayBalance(acc);
+  // 3 - calculate summary & display summary
+  displaySummary(acc);
+  // 4 - display movements
+  displayMovements(acc.movements);
+};
+//
+//
+//
+//
+//
+// - LOGIN FUNCTION
+//
 let currentAccount;
 btnLogin.addEventListener('click', function (e) {
   // the below function PREVENTS THE FORM FROM SUBMITTING
@@ -1105,12 +1121,43 @@ btnLogin.addEventListener('click', function (e) {
     //Clearing the input fields
     inputLoginUsername.value = inputLoginPin.value = ' ';
     inputLoginPin.blur();
-    // 2 - calculate balance & display balance
-    calcDisplayBalance(currentAccount.movements);
-    // 3 - calculate summary & display summary
-    displaySummary(currentAccount);
-    // 4 - display movements
-    displayMovements(currentAccount.movements);
+    // FUNCTION UPDATE UI
+    updateUI(currentAccount);
+  }
+});
+//
+//
+//
+
+// TRANSFER FUNCTION
+//
+//
+btnTransfer.addEventListener('click', function (e) {
+  e.preventDefault();
+  const amount = Number(inputTransferAmount.value);
+  const receiverAccount = accounts.find(
+    acc => acc.userName === inputTransferTo.value
+  );
+  // doing the transfer
+  receiverAccount?.movements.push(amount);
+  currentAccount.movements.push(Number(-amount));
+
+  console.log(amount);
+  console.log(currentAccount);
+  console.log(receiverAccount);
+  //Clearing the input fields
+  inputTransferAmount.value = inputTransferTo.value = '';
+  if (
+    amount > 0 &&
+    receiverAccount &&
+    currentAccount.balance >= amount &&
+    currentAccount?.userName !== receiverAccount.userName
+  ) {
+    //UPDATE UI
+    console.log('transfer valid');
+    updateUI(currentAccount);
+  } else {
+    prompt('abbey chutiye awkaad mai reh');
   }
 });
 
@@ -1673,4 +1720,49 @@ btnLogin.addEventListener('click', function (e) {
 //
 btnTransfer.addEventListener('click', function (e) {
   e.preventDefault();
+  const amount = Number(inputTransferAmount.value);
+  const receiverAccount = accounts.find(
+    acc => acc.userName === inputTransferTo.value
+  );
+  // doing the transfer
+  receiverAccount?.movements.push(amount);
+  currentAccount.movements.push(Number(-amount));
+
+  console.log(amount);
+  console.log(currentAccount);
+  console.log(receiverAccount);
+  //Clearing the input fields
+  inputTransferAmount.value = inputTransferTo.value = '';
+  if (
+    amount > 0 &&
+    receiverAccount &&
+    currentAccount.balance >= amount &&
+    currentAccount?.userName !== receiverAccount.userName
+  ) {
+    //UPDATE UI
+    console.log('transfer valid');
+    updateUI(currentAccount);
+  } else {
+    prompt('abbey chutiye awkaad mai reh');
+  }
 });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+//
