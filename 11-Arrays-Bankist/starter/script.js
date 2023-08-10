@@ -1108,8 +1108,8 @@ btnLogin.addEventListener('click', function (e) {
     acc => acc.userName === inputLoginUsername.value
   );
   if (currentAccount?.pin === Number(inputLoginPin.value)) {
-    console.log(currentAccount);
-    console.log('JS HAI BSDK');
+    //console.log(currentAccount);
+    //console.log('JS HAI BSDK');
     // IF LOGIN CREDENTIALS ARE CORRECT THEN EXECUTE THE FOLLLOWING-
     // 1 - display UI and welcome message
     labelWelcome.textContent = `Welcome back Chommu ${
@@ -1119,10 +1119,12 @@ btnLogin.addEventListener('click', function (e) {
     //
     //
     //Clearing the input fields
-    inputLoginUsername.value = inputLoginPin.value = ' ';
+    inputLoginUsername.value = inputLoginPin.value = '';
     inputLoginPin.blur();
     // FUNCTION UPDATE UI
     updateUI(currentAccount);
+  } else {
+    console.log('No USER like this exists');
   }
 });
 //
@@ -1160,6 +1162,35 @@ btnTransfer.addEventListener('click', function (e) {
     prompt('abbey chutiye awkaad mai reh');
   }
 });
+//
+//
+// CLOSE ACCOUNT
+//
+btnClose.addEventListener('click', function (e) {
+  e.preventDefault();
+  console.log('delete bhosidike');
+  if (
+    inputCloseUsername.value === currentAccount.userName &&
+    Number(inputClosePin.value) === currentAccount.pin
+  ) {
+    const index = accounts.findIndex(
+      acc => acc.userName === currentAccount.userName
+    );
+    console.log(index);
+    // DELETING THE ACCOUNT
+    accounts.splice(`${index}`, `${index + 1}`);
+    console.log(accounts);
+    console.log('potty ho gaya');
+    // HIDING THE UI
+    containerApp.style.opacity = 0;
+  } else {
+    //prompt('Tatty aadmi ho');
+  }
+  // CLEARING THE INPUT FIELDS
+  inputClosePin.value = inputCloseUsername.value = '';
+});
+//
+//
 
 //
 //
@@ -1585,6 +1616,9 @@ btnTransfer.addEventListener('click', function (e) {
 // console.log(movements);
 // console.log(firstWithdrwal);
 // //
+// // object.find(function(currentElement,indexOfCurrentElement, entireArray){Condition which is checked in each iteration, and the FIRST ELEMENT which satisfied the condition is RETURNED})
+// //
+
 // //
 // // it is IMPORTANT to know the when the FIND method when it checks if any element in the array satisfies the cuondition
 // // THIS RETURNS A BOOLEAN VALUE
@@ -1768,7 +1802,69 @@ btnTransfer.addEventListener('click', function (e) {
 //
 //
 // /////////////////////       Lecture 160 ------ the FIND INDEX method
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // the find index method
+// // syntax =
+// // nameOfObject.findIndex(function (objectOverWhichThisMethodWillLoop){Here a condition is written which will give a Boolean ANSWER - TRUE OR FALSE, when condition is true, then the INDEX number of that ELEMENT is RETURNED}
+// //
+// // as you can see the above is a call back function, which we can always convert it into an ARROW function
+// // object.findIndex(function (currentElement,indexOfCurrentElement,entireArray) {Logic which need to be checked to return the indexNumber of the FIRST element which satisfies the condition})
+// //
+// //
+// btnClose.addEventListener('click', function (e) {
+//   e.preventDefault();
+//   console.log('delete bhosidike');
+//   if (
+//     inputCloseUsername.value === currentAccount.userName &&
+//     Number(inputClosePin.value) === currentAccount.pin
+//   ) {
+//     const index = accounts.findIndex(
+//       acc => acc.userName === currentAccount.userName
+//     );
+//     console.log(index);
+//     // DELETING THE ACCOUNT
+//     accounts.splice(`${index}`, `${index + 1}`);
+//     console.log(accounts);
+//     console.log('potty ho gaya');
+//     // HIDING THE UI
+//     containerApp.style.opacity = 0;
+//   } else {
+//     //prompt('Tatty aadmi ho');
+//   }
+//   // CLEARING THE INPUT FIELDS
+//   inputClosePin.value = inputCloseUsername.value = '';
+// });
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+// /////////////////////       Lecture 16
 //
 //
 //
