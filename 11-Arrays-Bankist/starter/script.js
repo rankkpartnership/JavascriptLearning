@@ -1709,54 +1709,65 @@ btnTransfer.addEventListener('click', function (e) {
 //
 //
 // /////////////////////       Lecture 159 ------ Implementing TRANSFERS BETWEEN ACCOUNTS
-//
-//
-//
-//
-//
-//
-//
-//
-//
-btnTransfer.addEventListener('click', function (e) {
-  e.preventDefault();
-  const amount = Number(inputTransferAmount.value);
-  const receiverAccount = accounts.find(
-    acc => acc.userName === inputTransferTo.value
-  );
-  // doing the transfer
-  receiverAccount?.movements.push(amount);
-  currentAccount.movements.push(Number(-amount));
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// btnTransfer.addEventListener('click', function (e) {
+//   e.preventDefault();
+//   const amount = Number(inputTransferAmount.value);
+//   const receiverAccount = accounts.find(
+//     acc => acc.userName === inputTransferTo.value
+//   );
+//   // doing the transfer
+//   receiverAccount?.movements.push(amount);
+//   currentAccount.movements.push(Number(-amount));
 
-  console.log(amount);
-  console.log(currentAccount);
-  console.log(receiverAccount);
-  //Clearing the input fields
-  inputTransferAmount.value = inputTransferTo.value = '';
-  if (
-    amount > 0 &&
-    receiverAccount &&
-    currentAccount.balance >= amount &&
-    currentAccount?.userName !== receiverAccount.userName
-  ) {
-    //UPDATE UI
-    console.log('transfer valid');
-    updateUI(currentAccount);
-  } else {
-    prompt('abbey chutiye awkaad mai reh');
-  }
-});
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+//   console.log(amount);
+//   console.log(currentAccount);
+//   console.log(receiverAccount);
+//   //Clearing the input fields
+//   inputTransferAmount.value = inputTransferTo.value = '';
+//   if (
+//     amount > 0 &&
+//     receiverAccount &&
+//     currentAccount.balance >= amount &&
+//     currentAccount?.userName !== receiverAccount.userName
+//   ) {
+//     //UPDATE UI
+//     console.log('transfer valid');
+//     updateUI(currentAccount);
+//   } else {
+//     prompt('abbey chutiye awkaad mai reh');
+//   }
+// });
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 ///////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+// /////////////////////       Lecture 160 ------ the FIND INDEX method
 //
 //
 //
