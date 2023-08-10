@@ -1164,7 +1164,7 @@ btnTransfer.addEventListener('click', function (e) {
 });
 //
 //
-// CLOSE ACCOUNT
+// CLOSE ACCOUNT FUNCTION
 //
 btnClose.addEventListener('click', function (e) {
   e.preventDefault();
@@ -1864,7 +1864,7 @@ btnClose.addEventListener('click', function (e) {
 //
 //
 //
-// /////////////////////       Lecture 16
+// /////////////////////       Lecture 161 - SUM AND EVERY - still working with arrays benchod
 //
 //
 //
