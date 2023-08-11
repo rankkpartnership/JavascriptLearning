@@ -1990,7 +1990,67 @@ console.log(everyTest7);
 //
 //
 //
-// /////////////////////       Lecture 162
+// /////////////////////       Lecture 162 - the FLAT and FLAT and FLAT MAP METHOD
+//
+//
+//
+//
+//
+//
+// these methods are also used on arrays
+// so when we  have a NESTED array then we can use the flat method to extract the elements from the inner array out to the MAIN array
+// the flat method works on the level of depth that you want to do the extraction
+// so if you have an array INSIDE and array INSIDE an array then you can use FLAT method which shoud go 2 levels deep
+// SYNTAX
+// nameOfArray.flat(number - which should tell us how deep the extraction should be done)
+//
+//
+const arr = [1, 2, [3, 4, 5], 6, 7, [8, 9, 11, 12], 13];
+console.log(arr.flat());
+const arrDeep = [1, 2, [3, 4, [5]], 6, 7, [[8], [9, 11], 12], 13];
+console.log(arrDeep.flat());
+console.log(arrDeep.flat(2));
+
+//
+// but what happens in you run it 3 levels deep and you actually only have 2 levels
+const arrDeep3 = [1, 2, [3, 4, [5]], 6, 7, [[8], [9, 11], 12], 13];
+console.log(arrDeep3.flat());
+console.log(arrDeep3.flat(2));
+console.log(arrDeep3.flat(3));
+//
+//
+// in the BANKIST APP application of FLAT can be used in this way
+// we as the BANK want to TOTAL what is all the amount of money present in ALL the accounts
+//
+console.log(accounts);
+const allMovements = accounts.map(mov => mov.movements);
+console.log(allMovements);
+const allMovementsFlat = allMovements.flat();
+console.log(allMovementsFlat);
+const allMovementsFlatBalance = allMovementsFlat.reduce(
+  (acc, curr) => (acc = acc + curr),
+  0
+);
+console.log(allMovementsFlatBalance, 'purana method');
+//
+// if you can see the above BULLSHIT, we can condense it using CHAINING
+const totalBalanceInBank = accounts
+  .map(mov => mov.movements)
+  .flat()
+  .reduce((acc, curr) => (acc = acc + curr), 0);
+console.log(totalBalanceInBank, 'chaining method');
+//
+//
+// as you can see the combination of MAP method and FLAT method
+// this is used AAAAA LLLLOOTTTTTTT
+// hence they came up with a method called FLATMAP which is a combination of both
+// since the method also acts like the MAP method - the call back function in the method must be used like the MAP method
+// and the FLAT functionality in the FLATMAP method ONLY goes 1 level deep, so if you have NESTED arrays it will not FLATTEN that so you will have to use FLAT method with specifing the depth parameter
+//
+const totalBalanceInBank2 = accounts
+  .flatMap(mov => mov.movements)
+  .reduce((acc, curr) => acc + curr, 0);
+console.log(totalBalanceInBank2, 'FLATMAP method');
 //
 //
 //
@@ -1998,3 +2058,24 @@ console.log(everyTest7);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+/////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////       Lecture 162 - the FLAT and FLAT and FLAT MAP METHOD
