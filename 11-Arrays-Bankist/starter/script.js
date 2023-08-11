@@ -973,11 +973,20 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 // so we can write our code in the GLOBAL SCOPE or CONTEXT but that is BAD coding practise
 // so the best approach is to write a function, and let it do all the work
 // so we wrire a function which we make it work to DISPLAY all the movements
-
-const displayMovements = function (movements) {
+//
+//
+//
+//
+//
+// DISPLAY MOVEMENTS FUNCTION
+//
+const displayMovements = function (movements, sorted = false) {
   // it is always better to pass the required data into a function,
   // rather than let the execution happen in the global context using GLOBAL variables
   //
+  const movs = sorted
+    ? currentAccount.movements.slice().sort((a, b) => a - b)
+    : currentAccount.movements;
   // we want to empty all the previous data that is present in the movements container
   containerMovements.innerHTML = '';
   //
@@ -986,7 +995,7 @@ const displayMovements = function (movements) {
   // earlier we used to use .textContent
   // .innerHTML = what is does is, it basically retains all the REQUIRED HTML tags
   // .innerHTML = is also used to basically read the data there and then take some action
-  movements.forEach(function (mov, index) {
+  movs.forEach(function (mov, index) {
     // forEach SYNTAX
     // nameOfArray.forEach(function (currentIterationElement, indexOfTheCurrent Iteration)){}
     //
@@ -1033,6 +1042,12 @@ const displayMovements = function (movements) {
 // so above here, we are just READING the .innerHTML and logging it to the console
 //
 //
+//
+//
+//
+//
+// DISPLAY BALANCE FUNCTION
+//
 const calcDisplayBalance = function (acc) {
   acc.balance = acc.movements.reduce(function (acc, curr) {
     //console.log(acc);
@@ -1047,7 +1062,9 @@ const calcDisplayBalance = function (acc) {
 //
 //
 //
+//
 // DISPLAYING SUMMARY FUNCTION
+//
 const displaySummary = function (account) {
   const income = account.movements
     .filter(curr => curr > 0)
@@ -1082,7 +1099,13 @@ const createUserName = function (accs) {
 createUserName(accounts);
 //console.log(accounts);
 //
+//
+//
+//
+//
+//
 
+//
 // UPDATE UI FUNCTION
 //
 const updateUI = function (acc) {
@@ -1208,6 +1231,19 @@ btnClose.addEventListener('click', function (e) {
 });
 //
 //
+//
+//
+// SORT BUTTON FUNCTIONALITY
+//
+//
+// to be able to sort and unsort the movements, we need to use a variable outside the scope of this button functinoality, as this function is ONLY called on click
+// we can use to flip this variable to tell the page, whether the movements are sorted or not
+let sorted = false;
+btnSort.addEventListener('click', function (e) {
+  e.preventDefault();
+  displayMovements(currentAccount, !sorted);
+  sorted = !sorted;
+});
 
 //
 //
@@ -2082,6 +2118,129 @@ btnClose.addEventListener('click', function (e) {
 //
 //
 //
+// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+//
+//
+//
+//
+// THE LOGIC BEHIND SORTING IS EASY
+// THE UNDERSTANDING WHICH IS REQUIRED, IS THAT FIRST HOW TO SORT WITHOUT MUTATING THE ORIGINAL ARRAY
+// ALSO MOST FUNCTIONALITY IS DEFINED IN FUNCTIONS, SO YOU NEED TO USE A GLOBAL VARIABLE AND FLIP IT EVERYTIME YOU SORT
+// IN THIS WAY YOU DO NOT MUTATE THE ORIGINAL ARRAY
+//
+//
+//
+//
+// so SORT method - can be used in different ways
+//
+// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+//
+// can be used on strings
+// can be used on NUMBERS
+//
+// when used on strings, it sorts the array ALPHABETICALLY
+// when you use it on NUMBERS - it tries to sort numbers ALPHABETICALLY too
+// hence when using SORT method on numbers, you need to use a callback COMPARE FUNCTION
+//
+//
+//
+//
+// SORTING STRINGS USING SORT METHOD
+//
+const owner = [
+  'alpha',
+  'beta',
+  'bhosidike',
+  'chor',
+  'zebra',
+  'parrot',
+  'apple',
+  'fed',
+  'ronaldo',
+];
+console.log(owner);
+console.log('\n original array \n');
+const ownerSorted = owner.sort();
+console.log(ownerSorted);
+console.log('\n new variable which stored sorted array \n');
+console.log(owner.sort());
+console.log('\n console logg of original array when sort applied \n');
+//
+//
+//
+//
+//
+//
+// SORTING NUMBERS USING SORT METHOD
+//
+//// so you can see below, the SORT method attempts to SORT the array ALPHABETICALLY
+const owner2 = [
+  1, 12, 31, 42, 76, 123, 132, 165, 542, 87, 87, 34, 876, 23, 76, 12, 764, 23,
+  86, 9678, 23234, 332, 32, 32, 342, 45, 3254, 3423, 32,
+];
+console.log(owner2);
+console.log('original array');
+const ownerSorted2 = owner2.sort();
+console.log(ownerSorted2);
+console.log(' new variable which stored sorted array ');
+console.log(owner2.sort());
+console.log('console logg of original array when sort applied ');
+//
+//
+// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //
+// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //
+//
+// SYNTAX to SORT numbers
+// nameOfArray.sort(function (variable1 , variable2) {** conside the two variables as 2 consecutive elements in the arrray** so if this condition TEST returns a POSITIVE value, then Variable 1 is SORTED before Variable2 *** and if this condition TEST returns a NEGATIVE value, then Variable 2 is SORTED before Variable 1 })
+//
+//
+//  EXAMPLE - sorting in ascending order
+console.log(movements);
+movements.sort(function (a, b) {
+  if (a > b) {
+    return 1;
+  }
+  if (b > a) {
+    return -1;
+  }
+});
+console.log(movements, 'basic ascending');
+//
+//
+//  EXAMPLE - sorting in descending order
+console.log(movements);
+movements.sort(function (a, b) {
+  if (a > b) {
+    return -1;
+  }
+  if (b > a) {
+    return 1;
+  }
+});
+console.log(movements, 'basic descending');
+// now pay attention to this, if a>b, THEN it WILL return a positive value, and if it isnt, then it WILL return a negative value
+// so lets update the code accordingly
+//
+//
+//
+//
+// SORTING IN ASCENDING ORDER
+//
+console.log(movements);
+movements.sort((a, b) => a - b);
+console.log(movements, 'shortening the code - ascending');
+//
+//
+// SORTING IN DESCENDING ORDER
+//
+console.log(movements);
+movements.sort((a, b) => b - a);
+console.log(movements, 'shortening the code - descending');
 //
 //
 //
@@ -2095,3 +2254,21 @@ btnClose.addEventListener('click', function (e) {
 //
 //
 //
+//
+//
+//
+//
+/////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////       Lecture 164
