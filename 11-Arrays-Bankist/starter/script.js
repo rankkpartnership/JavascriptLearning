@@ -1882,104 +1882,104 @@ btnClose.addEventListener('click', function (e) {
 //
 //
 // /////////////////////       Lecture 161 - SOME AND EVERY - still working with arrays benchod
-//
-//
-//
-//
-//
-//
-//
-// EQUALITY CHECK LOGIC
-//
-//
-//
-// so we learnt earlier about this method called INCLUDES which we can use on arrays to find if a value is present in the array
-// when this method is called, it returns TRUE or false
-// we can also say it does and EQUALITY check
-console.log(movements);
-const includesTest = movements.includes(-130);
-console.log(includesTest);
-const includesTest2 = movements.includes(-13);
-console.log(includesTest2);
-//
-//
-// CONDITION CHECKING LOGIC
-//
-//
-// so we have another method called SOME
-// this method can check for a condition when it loops over the array
-// this method RETURNS only TRUE or FALSE
-// // SYNTAX
-// arrayOnWhichMethodIsCalled.some((callBackFunction (parameterPassed) {return - Logic to be tested, when result is positive, it returns TRUE or FALSE}))
-// can also be written like an arrow function
-// arrayOnWhichMethodIsCalled.some((nameOfCurrentIteration)=> {Logic to be tested, when result is positive, it returns TRUE or FALSE})
-// you can also store this in a variable
-//
-//
-console.log(movements);
-const someTest1 = movements.some(function (mov) {
-  return mov > 10;
-});
-console.log(someTest1);
-//
-console.log(movements);
-const someTest2 = movements.some(function (mov) {
-  return mov > 5000;
-});
-console.log(someTest2);
-//
-//
-//
-// same thing again in arrow function SYNTAX
-//
-console.log(movements);
-const sumTest3 = movements.some(curr => curr > 1);
-console.log(sumTest3);
-//
-console.log(movements);
-const sumTest4 = movements.some(curr => curr > 5000);
-console.log(sumTest4);
-//
-// using SOME method we can also check for EQUALITY like this
-console.log(movements);
-const sumTest5 = movements.some(curr => curr === -130);
-console.log(sumTest5);
-//
-//
-//
-//
-//
-//
-//
-// // - The EVERY METHOD
-// the EVERY method is A LOTTTT like the SOME method
-// the SOME method checks an array for ONE PARTICUKAR  CONDITION, and as the FIRST iteration which matches/satisfies the condition, then the call back function RETURNS TRUE
-//
-//
-//
-//
-console.log(movements);
-const everyTest6 = account1.movements.every(curr => curr > 0);
-console.log(everyTest6);
-//
-//
-console.log(accounts);
-const everyTest7 = account4.movements.every(curr => curr > 0);
-console.log(everyTest7);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // EQUALITY CHECK LOGIC
+// //
+// //
+// //
+// // so we learnt earlier about this method called INCLUDES which we can use on arrays to find if a value is present in the array
+// // when this method is called, it returns TRUE or false
+// // we can also say it does and EQUALITY check
+// console.log(movements);
+// const includesTest = movements.includes(-130);
+// console.log(includesTest);
+// const includesTest2 = movements.includes(-13);
+// console.log(includesTest2);
+// //
+// //
+// // CONDITION CHECKING LOGIC
+// //
+// //
+// // so we have another method called SOME
+// // this method can check for a condition when it loops over the array
+// // this method RETURNS only TRUE or FALSE
+// // // SYNTAX
+// // arrayOnWhichMethodIsCalled.some((callBackFunction (parameterPassed) {return - Logic to be tested, when result is positive, it returns TRUE or FALSE}))
+// // can also be written like an arrow function
+// // arrayOnWhichMethodIsCalled.some((nameOfCurrentIteration)=> {Logic to be tested, when result is positive, it returns TRUE or FALSE})
+// // you can also store this in a variable
+// //
+// //
+// console.log(movements);
+// const someTest1 = movements.some(function (mov) {
+//   return mov > 10;
+// });
+// console.log(someTest1);
+// //
+// console.log(movements);
+// const someTest2 = movements.some(function (mov) {
+//   return mov > 5000;
+// });
+// console.log(someTest2);
+// //
+// //
+// //
+// // same thing again in arrow function SYNTAX
+// //
+// console.log(movements);
+// const sumTest3 = movements.some(curr => curr > 1);
+// console.log(sumTest3);
+// //
+// console.log(movements);
+// const sumTest4 = movements.some(curr => curr > 5000);
+// console.log(sumTest4);
+// //
+// // using SOME method we can also check for EQUALITY like this
+// console.log(movements);
+// const sumTest5 = movements.some(curr => curr === -130);
+// console.log(sumTest5);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // // - The EVERY METHOD
+// // the EVERY method is A LOTTTT like the SOME method
+// // the SOME method checks an array for ONE PARTICUKAR  CONDITION, and as the FIRST iteration which matches/satisfies the condition, then the call back function RETURNS TRUE
+// //
+// //
+// //
+// //
+// console.log(movements);
+// const everyTest6 = account1.movements.every(curr => curr > 0);
+// console.log(everyTest6);
+// //
+// //
+// console.log(accounts);
+// const everyTest7 = account4.movements.every(curr => curr > 0);
+// console.log(everyTest7);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 /////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
@@ -2079,6 +2079,7 @@ console.log(everyTest7);
 //
 //
 /////////////////////       Lecture 163 - SORTING ARRAYS
+//
 //
 //
 //
