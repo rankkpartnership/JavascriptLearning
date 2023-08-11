@@ -968,7 +968,7 @@ const currencies = new Map([
   ['GBP', 'Pound sterling'],
 ]);
 
-// const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
 // so we can write our code in the GLOBAL SCOPE or CONTEXT but that is BAD coding practise
 // so the best approach is to write a function, and let it do all the work
@@ -1872,4 +1872,9 @@ btnClose.addEventListener('click', function (e) {
 //
 //
 //
-//
+// so we learnt earlier about this method called INCLUDES which we can use on arrays to find if a value is present in the array
+// when this method is called, it returns TRUE or false
+// we can also say it does and EQUALITY check
+console.log(movements);
+const includesTest = movements.includes(-130);
+console.log(includesTest);
