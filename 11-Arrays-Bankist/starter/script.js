@@ -2462,7 +2462,7 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-/////////////////////       Lecture 16
+/////////////////////       Lecture 166 - ARRAY Methods in PRACTISE
 //
 //
 //
