@@ -2413,3 +2413,65 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
+// ARRAY methods which MUTATE the original array - 1) PUSH 2) UNSHIFT(basically pushes AT THE END) 3) POP 4)SHIFT (basically POPS fromSTART of array) 5) SPLICE 6) REVERSE 7) SORT 8) FILL
+//
+// ARRAY methods which return a NEW ARRAY -1) MAP 2) FILTER 3) SLICE 4) CONCAT 5) FLAT 6) FLATMAP
+//
+// ARRAY methods which return the INDEX -1) indexOf (checks for EQUALITY/VALUE ) 2) findIndex (checks for a condition)
+//
+// ARRAY method which returns a particular element of the array - 1) FIND
+//
+// ARRAY method which you need to know if an array includes ONLY RETURN BOOLEAN VALUES - 1) INCLUDES (values) 2) SOME - (checks based on a condition) 3) EVERY - (checks if all elements satisfy the condition)
+//
+// ARRAY method to return a STRING - 1) JOIN - it returns a string
+//
+// ARRAY to transform into a SINGLE VALUE/eLEMENT - 1) REDUCE
+//
+// ARRAY method just to LOOP over the array - 1) forEach
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////       Lecture 16
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
