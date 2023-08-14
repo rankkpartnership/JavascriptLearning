@@ -2280,6 +2280,114 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 /////////////////////       Lecture 164 // More ways of Creating and FILLINg arrays
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // EMPTY ARRAYS AND FILL METHOD
+// //
+// //
+// // normally till now we have used the pre text that we already have the data and hence created a data like this
+// console.log([1, 2, 3, 4, 5, 6, 7]);
+// //
+// // or we have used the CONSTRUCTOR new Array();
+// console.log(new Array(1, 2, 3, 4, 5, 6, 7));
+// //
+// //
+// // but we very often in the real world need to create and fills arrays more PROGRAMATICALLY
+// // this means that we do not have the array from beofre or the DATA to fill the arrays from before
+// //
+// // see this cray cray shit
+// const x = new Array(7);
+// console.log(x);
+// // so this gives a result of an EMPTY ARRAY, with the .length of 7
+// // its all cause of this function ARRAY -
+// // if we pass just 1 arguement into the function, then it creates an empty array with the length of the array = the number passed in the arguements
+// // also we cannot use this array for anything, we cannot map over this array to fill it, its pretty useless
+// //
+// //
+// // on an empty array we can call only ONE method
+// // the FILL method
+// x.fill(1);
+// console.log(x);
+// // this mehtod is a little similar to the SLICE method
+// // we can set a start and end point on which we want to fill the array
+// // FILL METHOD SYNTAX
+// // nameOfArray.fill(whatToBeFilledWith, startParameterIndexNumber, endParameterIndexNumber);
+// const y = new Array(7);
+// y.fill(1, 3, 6);
+// console.log(y);
+// //
+// // SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
+// // SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
+// // SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
+// // the fill method MUTATES the original array
+// // the fill method can be used on all arrays
+// const arr = [1, 2, 3, 4, 5, 6, 7];
+// console.log(arr);
+// arr.fill(23, 3, 6);
+// console.log(arr);
+// //
+// //
+// //
+// //
+// // ARRAY FROM METHOD
+// // SYNTAX
+// // Array.from({length: numberOfLengthRequired, callBackFunctionLikeMapMethod () {}   });
+// // the callback function works just like the map function
+// // in its arguements, the CURRENT ELEMENT AND THE INDEX NUMBER ARE PASSED INTO THE FUNCTION
+// console.log(Array.from({ length: 7 }, () => 23));
+// const arrayTest = Array.from({ length: 15 }, function (a, b) {
+//   return b + 1;
+// });
+// console.log(arrayTest);
+// //
+// //
+// // using array from, we can create ARRAYS FROM other ITERABLES such as strings, maps, sets
+// // hence the name ARRAY FROM
+// //
+// //
+// // so for example, in our BANK app, all the deposits that are shown in a user page
+// // we want to store it in a varaible
+// // this is how we would do it
+// //
+// //
+// labelBalance.addEventListener('click', function () {
+//   const movementsUIupdate = Array.from(
+//     document.querySelectorAll('.movements__value')
+//   );
+//   console.log(movementsUIupdate.map(el => el.textContent.replace('€', '')));
+// });
+// //
+// //
+// // another way to do the same thing, we can use the spread operator
+// //
+// const alternates = [...document.querySelectorAll('.movements__value')];
+// console.log(alternates);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+/////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
 //
@@ -2288,99 +2396,11 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-// EMPTY ARRAYS AND FILL METHOD
-//
-//
-// normally till now we have used the pre text that we already have the data and hence created a data like this
-console.log([1, 2, 3, 4, 5, 6, 7]);
-//
-// or we have used the CONSTRUCTOR new Array();
-console.log(new Array(1, 2, 3, 4, 5, 6, 7));
-//
-//
-// but we very often in the real world need to create and fills arrays more PROGRAMATICALLY
-// this means that we do not have the array from beofre or the DATA to fill the arrays from before
-//
-// see this cray cray shit
-const x = new Array(7);
-console.log(x);
-// so this gives a result of an EMPTY ARRAY, with the .length of 7
-// its all cause of this function ARRAY -
-// if we pass just 1 arguement into the function, then it creates an empty array with the length of the array = the number passed in the arguements
-// also we cannot use this array for anything, we cannot map over this array to fill it, its pretty useless
-//
-//
-// on an empty array we can call only ONE method
-// the FILL method
-x.fill(1);
-console.log(x);
-// this mehtod is a little similar to the SLICE method
-// we can set a start and end point on which we want to fill the array
-// FILL METHOD SYNTAX
-// nameOfArray.fill(whatToBeFilledWith, startParameterIndexNumber, endParameterIndexNumber);
-const y = new Array(7);
-y.fill(1, 3, 6);
-console.log(y);
-//
-// SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
-// SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
-// SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
-// the fill method MUTATES the original array
-// the fill method can be used on all arrays
-const arr = [1, 2, 3, 4, 5, 6, 7];
-console.log(arr);
-arr.fill(23, 3, 6);
-console.log(arr);
 //
 //
 //
 //
-// ARRAY FROM METHOD
-// SYNTAX
-// Array.from({length: numberOfLengthRequired, callBackFunctionLikeMapMethod () {}   });
-// the callback function works just like the map function
-// in its arguements, the CURRENT ELEMENT AND THE INDEX NUMBER ARE PASSED INTO THE FUNCTION
-console.log(Array.from({ length: 7 }, () => 23));
-const arrayTest = Array.from({ length: 15 }, function (a, b) {
-  return b + 1;
-});
-console.log(arrayTest);
-//
-//
-// using array from, we can create ARRAYS FROM other ITERABLES such as strings, maps, sets
-// hence the name ARRAY FROM
-//
-//
-// so for example, in our BANK app, all the deposits that are shown in a user page
-// we want to store it in a varaible
-// this is how we would do it
-//
-//
-labelBalance.addEventListener('click', function () {
-  const movementsUIupdate = Array.from(
-    document.querySelectorAll('.movements__value')
-  );
-  console.log(movementsUIupdate.map(el => el.textContent.replace('€', '')));
-});
-//
-//
-// another way to do the same thing, we can use the spread operator
-//
-const alternates = [...document.querySelectorAll('.movements__value')];
-console.log(alternates);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-/////////////////////       Lecture 164 // More ways of Creating and FILLINg arrays
+/////////////////////       Lecture 165 Different ARRAY methods, & which one to used
 //
 //
 //
