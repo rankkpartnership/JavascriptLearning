@@ -2271,4 +2271,16 @@ console.log(movements, 'shortening the code - descending');
 //
 //
 //
-/////////////////////       Lecture 164
+/////////////////////       Lecture 164 // More ways of Creating and FILLINg arrays
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
