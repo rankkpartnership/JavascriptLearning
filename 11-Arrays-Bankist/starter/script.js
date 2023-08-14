@@ -2115,150 +2115,259 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 /////////////////////       Lecture 163 - SORTING ARRAYS
-//
-//
-//
-// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
-// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
-// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
-//
-//
-//
-//
-// THE LOGIC BEHIND SORTING IS EASY
-// THE UNDERSTANDING WHICH IS REQUIRED, IS THAT FIRST HOW TO SORT WITHOUT MUTATING THE ORIGINAL ARRAY
-// ALSO MOST FUNCTIONALITY IS DEFINED IN FUNCTIONS, SO YOU NEED TO USE A GLOBAL VARIABLE AND FLIP IT EVERYTIME YOU SORT
-// IN THIS WAY YOU DO NOT MUTATE THE ORIGINAL ARRAY
-//
-//
-//
-//
-// so SORT method - can be used in different ways
-//
-// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
-// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
-// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
-// MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
-//
-// can be used on strings
-// can be used on NUMBERS
-//
-// when used on strings, it sorts the array ALPHABETICALLY
-// when you use it on NUMBERS - it tries to sort numbers ALPHABETICALLY too
-// hence when using SORT method on numbers, you need to use a callback COMPARE FUNCTION
-//
-//
-//
-//
-// SORTING STRINGS USING SORT METHOD
-//
-const owner = [
-  'alpha',
-  'beta',
-  'bhosidike',
-  'chor',
-  'zebra',
-  'parrot',
-  'apple',
-  'fed',
-  'ronaldo',
-];
-console.log(owner);
-console.log('\n original array \n');
-const ownerSorted = owner.sort();
-console.log(ownerSorted);
-console.log('\n new variable which stored sorted array \n');
-console.log(owner.sort());
-console.log('\n console logg of original array when sort applied \n');
-//
-//
-//
-//
-//
-//
-// SORTING NUMBERS USING SORT METHOD
-//
-//// so you can see below, the SORT method attempts to SORT the array ALPHABETICALLY
-const owner2 = [
-  1, 12, 31, 42, 76, 123, 132, 165, 542, 87, 87, 34, 876, 23, 76, 12, 764, 23,
-  86, 9678, 23234, 332, 32, 32, 342, 45, 3254, 3423, 32,
-];
-console.log(owner2);
-console.log('original array');
-const ownerSorted2 = owner2.sort();
-console.log(ownerSorted2);
-console.log(' new variable which stored sorted array ');
-console.log(owner2.sort());
-console.log('console logg of original array when sort applied ');
-//
-//
-// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //
-// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //
-//
-// SYNTAX to SORT numbers
-// nameOfArray.sort(function (variable1 , variable2) {** conside the two variables as 2 consecutive elements in the arrray** so if this condition TEST returns a POSITIVE value, then Variable 1 is SORTED before Variable2 *** and if this condition TEST returns a NEGATIVE value, then Variable 2 is SORTED before Variable 1 })
-//
-//
-//  EXAMPLE - sorting in ascending order
-console.log(movements);
-movements.sort(function (a, b) {
-  if (a > b) {
-    return 1;
-  }
-  if (b > a) {
-    return -1;
-  }
-});
-console.log(movements, 'basic ascending');
-//
-//
-//  EXAMPLE - sorting in descending order
-console.log(movements);
-movements.sort(function (a, b) {
-  if (a > b) {
-    return -1;
-  }
-  if (b > a) {
-    return 1;
-  }
-});
-console.log(movements, 'basic descending');
-// now pay attention to this, if a>b, THEN it WILL return a positive value, and if it isnt, then it WILL return a negative value
-// so lets update the code accordingly
-//
-//
-//
-//
-// SORTING IN ASCENDING ORDER
-//
-console.log(movements);
-movements.sort((a, b) => a - b);
-console.log(movements, 'shortening the code - ascending');
-//
-//
-// SORTING IN DESCENDING ORDER
-//
-console.log(movements);
-movements.sort((a, b) => b - a);
-console.log(movements, 'shortening the code - descending');
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// // MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// // MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// //
+// //
+// //
+// //
+// // THE LOGIC BEHIND SORTING IS EASY
+// // THE UNDERSTANDING WHICH IS REQUIRED, IS THAT FIRST HOW TO SORT WITHOUT MUTATING THE ORIGINAL ARRAY
+// // ALSO MOST FUNCTIONALITY IS DEFINED IN FUNCTIONS, SO YOU NEED TO USE A GLOBAL VARIABLE AND FLIP IT EVERYTIME YOU SORT
+// // IN THIS WAY YOU DO NOT MUTATE THE ORIGINAL ARRAY
+// //
+// //
+// //
+// //
+// // so SORT method - can be used in different ways
+// //
+// // MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// // MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// // MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// // MOST IMPORTANTLY - the SORT method MUTATES the original ARRAY
+// //
+// // can be used on strings
+// // can be used on NUMBERS
+// //
+// // when used on strings, it sorts the array ALPHABETICALLY
+// // when you use it on NUMBERS - it tries to sort numbers ALPHABETICALLY too
+// // hence when using SORT method on numbers, you need to use a callback COMPARE FUNCTION
+// //
+// //
+// //
+// //
+// // SORTING STRINGS USING SORT METHOD
+// //
+// const owner = [
+//   'alpha',
+//   'beta',
+//   'bhosidike',
+//   'chor',
+//   'zebra',
+//   'parrot',
+//   'apple',
+//   'fed',
+//   'ronaldo',
+// ];
+// console.log(owner);
+// console.log('\n original array \n');
+// const ownerSorted = owner.sort();
+// console.log(ownerSorted);
+// console.log('\n new variable which stored sorted array \n');
+// console.log(owner.sort());
+// console.log('\n console logg of original array when sort applied \n');
+// //
+// //
+// //
+// //
+// //
+// //
+// // SORTING NUMBERS USING SORT METHOD
+// //
+// //// so you can see below, the SORT method attempts to SORT the array ALPHABETICALLY
+// const owner2 = [
+//   1, 12, 31, 42, 76, 123, 132, 165, 542, 87, 87, 34, 876, 23, 76, 12, 764, 23,
+//   86, 9678, 23234, 332, 32, 32, 342, 45, 3254, 3423, 32,
+// ];
+// console.log(owner2);
+// console.log('original array');
+// const ownerSorted2 = owner2.sort();
+// console.log(ownerSorted2);
+// console.log(' new variable which stored sorted array ');
+// console.log(owner2.sort());
+// console.log('console logg of original array when sort applied ');
+// //
+// //
+// // IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //
+// // IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //// IMPORTANT //
+// //
+// // SYNTAX to SORT numbers
+// // nameOfArray.sort(function (variable1 , variable2) {** conside the two variables as 2 consecutive elements in the arrray** so if this condition TEST returns a POSITIVE value, then Variable 1 is SORTED before Variable2 *** and if this condition TEST returns a NEGATIVE value, then Variable 2 is SORTED before Variable 1 })
+// //
+// //
+// //  EXAMPLE - sorting in ascending order
+// console.log(movements);
+// movements.sort(function (a, b) {
+//   if (a > b) {
+//     return 1;
+//   }
+//   if (b > a) {
+//     return -1;
+//   }
+// });
+// console.log(movements, 'basic ascending');
+// //
+// //
+// //  EXAMPLE - sorting in descending order
+// console.log(movements);
+// movements.sort(function (a, b) {
+//   if (a > b) {
+//     return -1;
+//   }
+//   if (b > a) {
+//     return 1;
+//   }
+// });
+// console.log(movements, 'basic descending');
+// // now pay attention to this, if a>b, THEN it WILL return a positive value, and if it isnt, then it WILL return a negative value
+// // so lets update the code accordingly
+// //
+// //
+// //
+// //
+// // SORTING IN ASCENDING ORDER
+// //
+// console.log(movements);
+// movements.sort((a, b) => a - b);
+// console.log(movements, 'shortening the code - ascending');
+// //
+// //
+// // SORTING IN DESCENDING ORDER
+// //
+// console.log(movements);
+// movements.sort((a, b) => b - a);
+// console.log(movements, 'shortening the code - descending');
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 /////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/////////////////////       Lecture 164 // More ways of Creating and FILLINg arrays
+//
+//
+//
+//
+//
+//
+//
+//
+// EMPTY ARRAYS AND FILL METHOD
+//
+//
+// normally till now we have used the pre text that we already have the data and hence created a data like this
+console.log([1, 2, 3, 4, 5, 6, 7]);
+//
+// or we have used the CONSTRUCTOR new Array();
+console.log(new Array(1, 2, 3, 4, 5, 6, 7));
+//
+//
+// but we very often in the real world need to create and fills arrays more PROGRAMATICALLY
+// this means that we do not have the array from beofre or the DATA to fill the arrays from before
+//
+// see this cray cray shit
+const x = new Array(7);
+console.log(x);
+// so this gives a result of an EMPTY ARRAY, with the .length of 7
+// its all cause of this function ARRAY -
+// if we pass just 1 arguement into the function, then it creates an empty array with the length of the array = the number passed in the arguements
+// also we cannot use this array for anything, we cannot map over this array to fill it, its pretty useless
+//
+//
+// on an empty array we can call only ONE method
+// the FILL method
+x.fill(1);
+console.log(x);
+// this mehtod is a little similar to the SLICE method
+// we can set a start and end point on which we want to fill the array
+// FILL METHOD SYNTAX
+// nameOfArray.fill(whatToBeFilledWith, startParameterIndexNumber, endParameterIndexNumber);
+const y = new Array(7);
+y.fill(1, 3, 6);
+console.log(y);
+//
+// SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
+// SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
+// SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING SUPER IMPORTANT THING
+// the fill method MUTATES the original array
+// the fill method can be used on all arrays
+const arr = [1, 2, 3, 4, 5, 6, 7];
+console.log(arr);
+arr.fill(23, 3, 6);
+console.log(arr);
+//
+//
+//
+//
+// ARRAY FROM METHOD
+// SYNTAX
+// Array.from({length: numberOfLengthRequired, callBackFunctionLikeMapMethod () {}   });
+// the callback function works just like the map function
+// in its arguements, the CURRENT ELEMENT AND THE INDEX NUMBER ARE PASSED INTO THE FUNCTION
+console.log(Array.from({ length: 7 }, () => 23));
+const arrayTest = Array.from({ length: 15 }, function (a, b) {
+  return b + 1;
+});
+console.log(arrayTest);
+//
+//
+// using array from, we can create ARRAYS FROM other ITERABLES such as strings, maps, sets
+// hence the name ARRAY FROM
+//
+//
+// so for example, in our BANK app, all the deposits that are shown in a user page
+// we want to store it in a varaible
+// this is how we would do it
+//
+//
+labelBalance.addEventListener('click', function () {
+  const movementsUIupdate = Array.from(
+    document.querySelectorAll('.movements__value')
+  );
+  console.log(movementsUIupdate.map(el => el.textContent.replace('€', '')));
+});
+//
+//
+// another way to do the same thing, we can use the spread operator
+//
+const alternates = [...document.querySelectorAll('.movements__value')];
+console.log(alternates);
 //
 //
 //
