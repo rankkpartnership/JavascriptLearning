@@ -2602,6 +2602,223 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 /////////////////////       Lecture 167 - CODING CHALLENGE
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// ///////////////////////////////////////// Coding Challenge #4
+
+// /*
+// Julia and Kate are still studying dogs, and this time they are studying if dogs are eating too much or too little.
+// Eating too much means the dog's current food portion is larger than the recommended portion, and eating too little is the opposite.
+// Eating an okay amount means the dog's current food portion is within a range 10% above and 10% below the recommended portion (see hint).
+
+// 1. Loop over the array containing dog objects, and for each dog, calculate the recommended food portion and add it to the object as a new property. Do NOT create a new array, simply loop over the array. Forumla: recommendedFood = weight ** 0.75 * 28. (The result is in grams of food, and the weight needs to be in kg)
+// 2. Find Sarah's dog and log to the console whether it's eating too much or too little. HINT: Some dogs have multiple owners, so you first need to find Sarah in the owners array, and so this one is a bit tricky (on purpose) 🤓
+// 3. Create an array containing all owners of dogs who eat too much ('ownersEatTooMuch') and an array with all owners of dogs who eat too little ('ownersEatTooLittle').
+// 4. Log a string to the console for each array created in 3., like this: "Matilda and Alice and Bob's dogs eat too much!" and "Sarah and John and Michael's dogs eat too little!"
+// 5. Log to the console whether there is any dog eating EXACTLY the amount of food that is recommended (just true or false)
+// 6. Log to the console whether there is any dog eating an OKAY amount of food (just true or false)
+// 7. Create an array containing the dogs that are eating an OKAY amount of food (try to reuse the condition used in 6.)
+// 8. Create a shallow copy of the dogs array and sort it by recommended food portion in an ascending order (keep in mind that the portions are inside the array's objects)
+
+// HINT 1: Use many different tools to solve these challenges, you can use the summary lecture to choose between them 😉
+// HINT 2: Being within a range 10% above and below the recommended portion means: current > (recommended * 0.90) && current < (recommended * 1.10). Basically, the current portion should be between 90% and 110% of the recommended portion.
+
+// TEST DATA:
+// const dogs = [
+//   { weight: 22, curFood: 250, owners: ['Alice', 'Bob'] },
+//   { weight: 8, curFood: 200, owners: ['Matilda'] },
+//   { weight: 13, curFood: 275, owners: ['Sarah', 'John'] },
+//   { weight: 32, curFood: 340, owners: ['Michael'] }
+// ];
+
+// GOOD LUCK 😀
+// */
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //1. Loop over the array containing dog objects, and for each dog, calculate the recommended food portion and add it to the object as a new property. Do NOT create a new array, simply loop over the array. Forumla: recommendedFood = weight ** 0.75 * 28. (The result is in grams of food, and the weight needs to be in kg)
+// // TEST DATA:
+// const dogs = [
+//   { weight: 22, curFood: 250, owners: ['Alice', 'Bob'] },
+//   { weight: 8, curFood: 200, owners: ['Matilda'] },
+//   { weight: 13, curFood: 275, owners: ['Sarah', 'John'] },
+//   { weight: 32, curFood: 340, owners: ['Michael'] },
+// ];
+// //
+// //
+// //
+// //
+// dogs.forEach(function (curr, i, arr) {
+//   const recommendedFood = (curr.weight ** 0.75 * 28).toFixed(3);
+//   arr[i].recommendedFood = recommendedFood;
+//   console.log(curr);
+// });
+// //
+// //
+// //
+// //
+// // 2. Find Sarah's dog and log to the console whether it's eating too much or too little. HINT: Some dogs have multiple owners, so you first need to find Sarah in the owners array, and so this one is a bit tricky (on purpose) 🤓
+
+// const sarahsDogOnly = dogs.find(function (curr, i, arr) {
+//   if (curr.owners.flat().includes('Sarah')) {
+//     return curr;
+//   }
+// });
+
+// console.log(sarahsDogOnly);
+// // const answer2 = sarahsDogOnly.reduce((acc, curr, i, arr) => {
+// //   if (curr.recommendedFood * 0.9 > curr.curFood) {
+// //     return (acc = 'kam khata hai kutta');
+// //   } else if (curr.recommendedFood < curr.recommendedFood * 1.1) {
+// //     return (acc = 'bohot khata hai motu kutta');
+// //   }
+// // }, '');
+
+// const dogEatingAnswer = function (curr) {
+//   if (curr.recommendedFood * 0.9 > curr.curFood) {
+//     return console.log('kam khata hai kutta');
+//   } else if (curr.curFood > curr.recommendedFood * 1.1) {
+//     return console.log('bohot khata hai motu kutta');
+//   }
+// };
+// dogEatingAnswer(sarahsDogOnly);
+// //
+// //
+// //
+// //
+// // 3. Create an array containing all owners of dogs who eat too much ('ownersEatTooMuch') and an array with all owners of dogs who eat too little ('ownersEatTooLittle').
+// // 4. Log a string to the console for each array created in 3., like this: "Matilda and Alice and Bob's dogs eat too much!" and "Sarah and John and Michael's dogs eat too little!"
+// //
+// const ownersEatTooMuch = [];
+// const ownersEatTooLittle = [];
+
+// const answer3 = function (acc) {
+//   acc.filter(function (curr, i, arr) {
+//     if (curr.recommendedFood * 0.9 > curr.curFood) {
+//       console.log(
+//         `${curr.owners.join(' and ')} ke kutte eat too fucking little gandus`
+//       );
+//       return ownersEatTooLittle.push(curr.owners);
+//     } else if (curr.curFood > curr.recommendedFood * 1.1) {
+//       console.log(
+//         `${curr.owners.join(' and ')} ke kutte eat too fucking MUCH bhosidike`
+//       );
+//       return ownersEatTooMuch.push(curr.owners);
+//     } else if (
+//       curr.recommendedFood * 0.9 < curr.curFood &&
+//       curr.curFood < curr.recommendedFood * 1.1
+//     ) {
+//       console.log(
+//         `${curr.owners.join(' and ')} ke kutte SAHI khate hai behenchod`
+//       );
+//       //return ownersEatTooMuch.push(curr.owners);
+//     }
+//   });
+// };
+// answer3(dogs);
+// console.log(ownersEatTooLittle.flat());
+// console.log(ownersEatTooMuch.flat());
+// //
+// //
+// //
+// //
+// // 5. Log to the console whether there is any dog eating EXACTLY the amount of food that is recommended (just true or false)
+// dogs.reduce(
+//   (acc, curr, i, arr) =>
+//     curr.recommendedFood === curr.curFood
+//       ? console.log('TRUE')
+//       : console.log('FALSE'),
+//   ''
+// );
+// //
+// // another way to do this - using the method SOME
+// console.log(dogs.some(dog => dog.recommendedFood === dog.curFood));
+// //
+// //
+// //
+// //
+// // 6. Log to the console whether there is any dog eating an OKAY amount of food (just true or false)
+// //
+// dogs.forEach((curr, i, arr) =>
+//   curr.recommendedFood * 0.9 < curr.curFood &&
+//   curr.curFood < curr.recommendedFood * 1.1
+//     ? console.log('TRUE')
+//     : console.log('FALSE')
+// );
+// //
+// //another way to do this
+// console.log(
+//   dogs.some(
+//     curr =>
+//       curr.recommendedFood * 0.9 < curr.curFood &&
+//       curr.curFood < curr.recommendedFood * 1.1
+//   )
+// );
+// //
+// //
+// //
+// // 7. Create an array containing the dogs that are eating an OKAY amount of food (try to reuse the condition used in 6.
+// //
+// const okayFoodDoggie = dogs.filter(
+//   curr =>
+//     curr.recommendedFood * 0.9 < curr.curFood &&
+//     curr.curFood < curr.recommendedFood * 1.1
+// );
+// console.log(okayFoodDoggie);
+// //console.log();
+// //
+// //
+// //
+// //
+// // 8. Create a shallow copy of the dogs array and sort it by recommended food portion in an ascending order (keep in mind that the portions are inside the array's objects)
+// //
+// const dogsSorted = dogs
+//   .slice()
+//   .sort((a, b) => a.recommendedFood - b.recommendedFood);
+// console.log(dogsSorted);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+/////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
 //
@@ -2613,3 +2830,5 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
+//
+/////////////////////       Lecture 167 - CODING CHALLENGE
