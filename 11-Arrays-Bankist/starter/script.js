@@ -2463,131 +2463,131 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 /////////////////////       Lecture 166 - ARRAY Methods in PRACTISE
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-// Number 1
-// calculate total money deposited in the bank
-const calculateTotalMoneyDepositted = function (acc) {
-  const allMovs = acc
-    .flatMap(mov => mov.movements)
-    .filter((curr, i, arr) => curr > 0)
-    .reduce((accu, curr, i, arr) => (accu = accu + curr), 0);
-  console.log(allMovs);
-  //console.log(totalMoney);
-};
-calculateTotalMoneyDepositted(accounts);
-//
-//
-//
-//
-//
-// Number 2
-// calculate the number of deposits of over 1000 dollars
-const calculateDepositsOverThousand = function (acc) {
-  const allMovs = acc.flatMap(mov => mov.movements);
-  //    .filter(curr => curr >= 1000);
-  //  const depositsOverThousand = allMovs.length;
-  //  console.log(depositsOverThousand);
-  const answer1 = allMovs.reduce(
-    (count, curr, i, arr) => (curr >= 1000 ? count + 1 : count),
-    0
-  );
-  console.log(answer1);
-};
-calculateDepositsOverThousand(accounts);
-//
-//
-//
-//
-// understanding the ++ operator
-let a = 10;
-console.log(a++);
-console.log(a);
-//
-// if you see above, the ++ operator does increment the value, but IT RETURNS THE ORIGINAL VALUE
-// we can have a solution by USING PREFIX operator which means writing ++ before the variable
-//
-let b = 10;
-console.log(++b);
-console.log(b);
-//
-//
-//
-//
-// Number 3
-// the reduce method is REALLY powerful
-// the reduce method can also RETURN an object
-//
-// SUPER PIMP information is that, the logic SHOULD ALWAYS RETURN THE ACCUMULATOR VALUE
-const depositsAndWithdrawls = function (acc) {
-  const allMovs = acc
-    .flatMap(mov => mov.movements)
-    .reduce(
-      function (sums, curr) {
-        curr > 0 ? (sums.deposits += curr) : (sums.withdrawls += curr);
-        return sums;
-      },
-      { deposits: 0, withdrawls: 0 }
-    );
-  console.log(allMovs);
-};
-depositsAndWithdrawls(accounts);
-//
-//
-//
-//
-//
-//
-//
-// Number 4
-// Title Case Function
-const exception = ['a', 'an', 'the', 'on', 'in', 'with', 'or', 'but', 'and'];
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // Number 1
+// // calculate total money deposited in the bank
+// const calculateTotalMoneyDepositted = function (acc) {
+//   const allMovs = acc
+//     .flatMap(mov => mov.movements)
+//     .filter((curr, i, arr) => curr > 0)
+//     .reduce((accu, curr, i, arr) => (accu = accu + curr), 0);
+//   console.log(allMovs);
+//   //console.log(totalMoney);
+// };
+// calculateTotalMoneyDepositted(accounts);
+// //
+// //
+// //
+// //
+// //
+// // Number 2
+// // calculate the number of deposits of over 1000 dollars
+// const calculateDepositsOverThousand = function (acc) {
+//   const allMovs = acc.flatMap(mov => mov.movements);
+//   //    .filter(curr => curr >= 1000);
+//   //  const depositsOverThousand = allMovs.length;
+//   //  console.log(depositsOverThousand);
+//   const answer1 = allMovs.reduce(
+//     (count, curr, i, arr) => (curr >= 1000 ? count + 1 : count),
+//     0
+//   );
+//   console.log(answer1);
+// };
+// calculateDepositsOverThousand(accounts);
+// //
+// //
+// //
+// //
+// // understanding the ++ operator
+// let a = 10;
+// console.log(a++);
+// console.log(a);
+// //
+// // if you see above, the ++ operator does increment the value, but IT RETURNS THE ORIGINAL VALUE
+// // we can have a solution by USING PREFIX operator which means writing ++ before the variable
+// //
+// let b = 10;
+// console.log(++b);
+// console.log(b);
+// //
+// //
+// //
+// //
+// // Number 3
+// // the reduce method is REALLY powerful
+// // the reduce method can also RETURN an object
+// //
+// // SUPER PIMP information is that, the logic SHOULD ALWAYS RETURN THE ACCUMULATOR VALUE
+// const depositsAndWithdrawls = function (acc) {
+//   const allMovs = acc
+//     .flatMap(mov => mov.movements)
+//     .reduce(
+//       function (sums, curr) {
+//         curr > 0 ? (sums.deposits += curr) : (sums.withdrawls += curr);
+//         return sums;
+//       },
+//       { deposits: 0, withdrawls: 0 }
+//     );
+//   console.log(allMovs);
+// };
+// depositsAndWithdrawls(accounts);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // Number 4
+// // Title Case Function
+// const exception = ['a', 'an', 'the', 'on', 'in', 'with', 'or', 'but', 'and'];
 
-const str1 = 'this is a nice title';
-const str2 = 'this is a LONG title but not too long';
-const str3 = 'and here is another title with an EXAMPLE';
+// const str1 = 'this is a nice title';
+// const str2 = 'this is a LONG title but not too long';
+// const str3 = 'and here is another title with an EXAMPLE';
 
-const convertTitleCase = function (title) {
-  const arrTest = title.toLowerCase().split(' ');
-  const capitalize = function (str) {
-    return str[0].toUpperCase() + str.slice(1);
-  };
-  const answer2 = arrTest
-    .map(word => (exception.includes(word) ? word : capitalize(word)))
-    .join(' ');
-  console.log(capitalize(answer2));
-  //console.log(answer2);
-  //return answer2;
-};
-convertTitleCase(str1);
-convertTitleCase(str2);
-convertTitleCase(str3);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// const convertTitleCase = function (title) {
+//   const arrTest = title.toLowerCase().split(' ');
+//   const capitalize = function (str) {
+//     return str[0].toUpperCase() + str.slice(1);
+//   };
+//   const answer2 = arrTest
+//     .map(word => (exception.includes(word) ? word : capitalize(word)))
+//     .join(' ');
+//   console.log(capitalize(answer2));
+//   //console.log(answer2);
+//   //return answer2;
+// };
+// convertTitleCase(str1);
+// convertTitleCase(str2);
+// convertTitleCase(str3);
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 /////////////////////////////////////////////// FINISH /////////////////////////////////////////////////
 //
 //
@@ -2601,7 +2601,7 @@ convertTitleCase(str3);
 //
 //
 //
-/////////////////////       Lecture 167
+/////////////////////       Lecture 167 - CODING CHALLENGE
 //
 //
 //
