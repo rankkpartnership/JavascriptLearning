@@ -2831,4 +2831,4 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-/////////////////////       Lecture 167 - CODING CHALLENGE
+/////////////////////       Lecture
