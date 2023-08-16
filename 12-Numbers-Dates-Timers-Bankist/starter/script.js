@@ -389,7 +389,7 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-//////////////////////////////////   Lecture 170 - Converting and Checking Numbers
+//////////////////////////////////   Lecture 171 - MATH and ROUNDING
 //
 //
 //
