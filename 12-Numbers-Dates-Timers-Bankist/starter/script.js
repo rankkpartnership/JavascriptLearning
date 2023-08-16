@@ -164,7 +164,7 @@ btnLogin.addEventListener('click', function (e) {
   );
   console.log(currentAccount);
 
-  if (currentAccount?.pin === Number(inputLoginPin.value)) {
+  if (currentAccount?.pin === +inputLoginPin.value) {
     // Display UI and message
     labelWelcome.textContent = `Welcome back, ${
       currentAccount.owner.split(' ')[0]
@@ -182,7 +182,7 @@ btnLogin.addEventListener('click', function (e) {
 
 btnTransfer.addEventListener('click', function (e) {
   e.preventDefault();
-  const amount = Number(inputTransferAmount.value);
+  const amount = +inputTransferAmount.value;
   const receiverAcc = accounts.find(
     acc => acc.username === inputTransferTo.value
   );
@@ -206,7 +206,7 @@ btnTransfer.addEventListener('click', function (e) {
 btnLoan.addEventListener('click', function (e) {
   e.preventDefault();
 
-  const amount = Number(inputLoanAmount.value);
+  const amount = +inputLoanAmount.value;
 
   if (amount > 0 && currentAccount.movements.some(mov => mov >= amount * 0.1)) {
     // Add movement
@@ -223,7 +223,7 @@ btnClose.addEventListener('click', function (e) {
 
   if (
     inputCloseUsername.value === currentAccount.username &&
-    Number(inputClosePin.value) === currentAccount.pin
+    +inputClosePin.value === currentAccount.pin
   ) {
     const index = accounts.findIndex(
       acc => acc.username === currentAccount.username
@@ -251,3 +251,150 @@ btnSort.addEventListener('click', function (e) {
 /////////////////////////////////////////////////
 /////////////////////////////////////////////////
 // LECTURES
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 170 - Converting and Checking Numbers
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // it is important to understand that in javescript
+// // INTEgers and DECIMALS are the same
+// //
+// let a = 23;
+// let b = 23.0;
+// console.log(a === b);
+// //
+// //
+// // numbers are always stored in a BINARY format
+// // so JAVASCRIPT has two ways to store numbers
+// //
+// // BASE 10  which is 0 to 9
+// // BASE 2 Binary which is 0 to 2
+// // so in normal use, javascript has trouble storing 0.1
+// // see below results
+// a = 0.1;
+// b = 0.2;
+// console.log(a + b);
+// //  if you see this answer, you will understand it gives a result like 3.3333333333 to infinity
+// console.log(10 / 3);
+// // PHP also works this way, and there is no alternative;
+// console.log(a + b === 0.3);
+// // this is an error in JAVASCRIPT that we have to accept
+// //
+// // CONVERTING STRING  TO NUMBERS
+// console.log(Number('23'));
+// console.log(+'23');
+// // the PLUS + sign before the string, converts the string to a  number
+// // because JAVASCRIPT behind the scenes does TYPE CO-ERSION
+// // this helps us write CLEANER CODE
+// //
+// //
+// //
+// // we can also convert to numbers using PARSE
+// // so since Number() is a function, which means its and OBJECT, and hence we can apply methods
+// // .parseInt is a method - which can convert even a string which has some other bull shit to numbers
+// // java script tries to figure out the number on its own
+// // BUT BUT BUT the string MUST start with a Number else it will return NaN
+// // SYNTAX
+// // Number.parseInt('123456StringToBeConverted , parameterWithBaseSystemToBeUsed');
+// // the baseSystem generally used in 10
+// //
+// console.log(Number.parseInt('123 inches'));
+// console.log(Number.parseInt('inches 32'));
+// console.log(Number.parseInt('12 inches 2'));
+// console.log(Number.parseInt('12inches1'));
+// console.log(Number.parseInt('1inches1'));
+// console.log(Number.parseInt('123 inches'));
+
+// // PARSE examples - with INTEGERS
+// console.log(Number.parseInt('123 inches', 10));
+// console.log(Number.parseInt('inches 32', 2));
+// console.log(Number.parseInt('12 inches 2', 10));
+// console.log(Number.parseInt('12 inches 2', 10));
+// //
+// //
+
+// // PARSE examples - with FLOAT
+// console.log(Number.parseFloat('12.34 inches', 10));
+// console.log(Number.parseFloat('inches 12.3266', 2));
+// console.log(Number.parseFloat('17000.886 inches 2.111', 10));
+// console.log(Number.parseFloat('12.234234xe nches 2.456', 10));
+// //
+// //
+// // PARSE is a GLOBAL FUNCTION
+// // and hence can be used ANYWHERE in the code
+// console.log(Number.parseFloat('1233.345'), 10);
+// //
+// //
+// //
+// // another method we can use on MATH is
+// // .isNaN
+// // we can use this method to find out if something is a NUMBER or not
+// // NOOOOOO !!! USE THIS ONLY TO CHECK IF THE VALUE IS NaN - NOTHING ELSE
+// console.log(Number.isNaN(23));
+// console.log(Number.isNaN('23'));
+// console.log(Number.isNaN('12BetiChod'));
+// console.log(Number.isNaN(+'233pixels'));
+// console.log(Number.isNaN(23 / 0));
+// console.log(Number.isNaN(23));
+// //
+// //
+// // another method .isFinite
+// // THIS is a better method to check if anything is a number of not
+// // syntax
+// // Number.isFinite();
+// console.log(Number.isFinite(23));
+// console.log(Number.isFinite('23'));
+// console.log(Number.isFinite('12BetiChod'));
+// console.log(Number.isFinite(+'233pixels'));
+// console.log(Number.isFinite(23 / 0));
+// console.log(Number.isFinite(23));
+// //
+// //
+// //
+// //
+// // another method if you want to check is INTEGER - .isInteger()
+// // syntax
+// // Number.isInteger();
+// console.log(Number.isInteger(23));
+// console.log(Number.isInteger('23'));
+// console.log(Number.isInteger('12BetiChod'));
+// console.log(Number.isInteger(+'233pixels'));
+// console.log(Number.isInteger(23 / 0));
+// console.log(Number.isInteger(23.0));
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 170 - Converting and Checking Numbers
+//
+//
+//
+//
+//
+//
+//
+//
