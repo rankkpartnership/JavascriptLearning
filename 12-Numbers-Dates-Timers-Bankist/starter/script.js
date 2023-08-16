@@ -94,7 +94,7 @@ const displayMovements = function (movements, sort = false) {
         <div class="movements__type movements__type--${type}">${
       i + 1
     } ${type}</div>
-        <div class="movements__value">${mov}€</div>
+        <div class="movements__value">${mov.toFixed(2)}€</div>
       </div>
     `;
 
@@ -104,19 +104,19 @@ const displayMovements = function (movements, sort = false) {
 
 const calcDisplayBalance = function (acc) {
   acc.balance = acc.movements.reduce((acc, mov) => acc + mov, 0);
-  labelBalance.textContent = `${acc.balance}€`;
+  labelBalance.textContent = `${acc.balance.toFixed(2)}€`;
 };
 
 const calcDisplaySummary = function (acc) {
   const incomes = acc.movements
     .filter(mov => mov > 0)
     .reduce((acc, mov) => acc + mov, 0);
-  labelSumIn.textContent = `${incomes}€`;
+  labelSumIn.textContent = `${incomes.toFixed(2)}€`;
 
   const out = acc.movements
     .filter(mov => mov < 0)
     .reduce((acc, mov) => acc + mov, 0);
-  labelSumOut.textContent = `${Math.abs(out)}€`;
+  labelSumOut.textContent = `${Math.abs(out).toFixed(2)}€`;
 
   const interest = acc.movements
     .filter(mov => mov > 0)
@@ -126,7 +126,7 @@ const calcDisplaySummary = function (acc) {
       return int >= 1;
     })
     .reduce((acc, int) => acc + int, 0);
-  labelSumInterest.textContent = `${interest}€`;
+  labelSumInterest.textContent = `${interest.toFixed(2)}€`;
 };
 
 const createUsernames = function (accs) {
@@ -206,7 +206,7 @@ btnTransfer.addEventListener('click', function (e) {
 btnLoan.addEventListener('click', function (e) {
   e.preventDefault();
 
-  const amount = +inputLoanAmount.value;
+  const amount = Math.floor(inputLoanAmount.value);
 
   if (amount > 0 && currentAccount.movements.some(mov => mov >= amount * 0.1)) {
     // Add movement
@@ -390,6 +390,138 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //////////////////////////////////   Lecture 171 - MATH and ROUNDING
+//
+//
+//
+//
+//
+//
+//
+//
+// different Math Operations
+//
+// square root
+console.log(Math.sqrt(25));
+console.log(Math.sqrt(49));
+console.log(Math.sqrt(+'abcd'));
+console.log(Math.sqrt(10));
+//
+// we can do square root using EXPONENTIATION TOO
+// basically we say X to the power of 1/2
+console.log(25 ** (1 / 2));
+console.log(49 ** (1 / 2));
+console.log(10 ** (1 / 2));
+//
+// we can do a cube root
+console.log(27 ** (1 / 3));
+console.log(8 ** (1 / 3));
+//
+// FINDING MAX VAlue
+// Math.max()
+// this does TYPE coersion
+// this means it will also convert a string to a number
+// it does not do PARSING - so it will return NaN
+console.log(Math.max(23, 11213, 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.max(23, '11213', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.max(23, '   11213', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.max(23, ' 11 2 13', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.max(23, +'11213', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.max('23', 11213, 34, 56, 223, 7, '1123', 643, 2, 5));
+console.log(Math.max(23, 'abcd', 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.max(23, '11213px', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.max(23, +'11213px', 34, 56, 223, 7, 1123, 643, 2, 5));
+//
+// like we have MAX we also have Math.min()
+console.log(Math.min(23, 11213, 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.min(23, '11213', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.min(23, '   11213', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.min(23, ' 11 2 13', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.min(23, +'11213', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.min('23', 11213, 34, 56, 223, 7, '1123', 643, 2, 5));
+console.log(Math.min(23, 'abcd', 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.min(23, '11213px', 34, 56, 223, 7, 1123, 643, 2, 5));
+console.log(Math.min(23, +'11213px', 34, 56, 223, 7, 1123, 643, 2, 5));
+//
+// the Math library also has CONSTANTS like PI
+// so to calculate area of a circle  Area = Pi x (Radius)square
+console.log(Math.PI * Number.parseFloat('10px') ** 2);
+//
+// we can also create a random number using MATH
+// and this is VERY handy
+// so we used to make a random number between 1 and 6
+console.log(Math.trunc(Math.random() * 6) + 1);
+// we will make a generalized function to generate random number BETWEEN  A RANGE
+const randomInteger = function (min, max) {
+  console.log(Math.floor(Math.random() * (max - min)) + 1 + min);
+};
+randomInteger(20, 30);
+randomInteger(0, 100);
+//
+//
+//
+// Rounding INTEGERS
+// ALL OF THESE BELOW DO TYPE COERSION
+// UNDERSTAND HOW THEY WORK WITH POSITIVE AND NEGATIVE NUMBERS
+// Math.trunc() removes all the digits after the decimal point
+console.log(Math.trunc(23.3333));
+console.log(Math.trunc(-23.3333));
+console.log(Math.trunc('23.3333'));
+//
+// we also have Math.round()
+// this always ROUNDS to the closest integer
+console.log(Math.round(23.3));
+console.log(Math.round(23.9));
+console.log(Math.round(-23.9));
+console.log(Math.round('23.9'));
+// Math.ciel()
+// this always ROUNDS UP
+console.log(Math.ceil(23.3));
+console.log(Math.ceil(23.9));
+console.log(Math.ceil(-23.9));
+console.log(Math.ceil('23.9'));
+// Math.floor()
+// this always ROUNDS DOWN
+console.log(Math.floor(23.3));
+console.log(Math.floor(23.9));
+console.log(Math.floor(-23.9));
+console.log(Math.floor('23.9'));
+//
+//
+//
+//
+// ROUNDING DECIMALS
+// we use the method .toFixed(n)
+// this RETURNS A STRING
+console.log((2.7).toFixed(0));
+console.log((2.3).toFixed(0));
+//
+console.log((2.7).toFixed(2));
+console.log((2.3).toFixed(2));
+//
+console.log((2.7).toFixed(3));
+console.log((2.3).toFixed(3));
+//
+// but we need a number
+console.log(+(2.3).toFixed(3));
+console.log(+(2.7).toFixed(3));
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 17
 //
 //
 //
