@@ -700,12 +700,13 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-//////////////////////////////////   Lecture 17
+//////////////////////////////////   Lecture 175 --- CREATING DATES
 //
 //
 //
 //
 //
 //
-//
-//
+// dates and time can be a little messy and confusing in JS
+// there are 4 ways to create a DATE
+// they all use the CREATE DATE constructor function but parameters can be different
