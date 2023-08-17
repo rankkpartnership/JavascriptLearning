@@ -639,3 +639,73 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
+console.log(2 ** 53 - 1);
+console.log(Number.MAX_SAFE_INTEGER);
+let test1 = 9_007_199_254_740_991;
+console.log(test1);
+// this is the MAXIMUM value of an integer which JAVASCRIPT can retain,
+// beyond this there are chances of ERRORS
+// so
+// JS introduced BIG INTEGERS which can store numbers which are bigger than the ones above
+// syntax is to just add n at the end of the large number
+//
+console.log(123124135245234235973123498233274628374347268n);
+console.log(BigInt(123124135245234235973123498233274628374347268));
+// we can also use constructor function to make a Number into a BIG INTEGER
+// BUT the constructor function should be used with SMALLER Numbers cause JS will have to store the large number first which will eventually cause ERRORS
+console.log(BigInt(123124135245234238));
+//
+//
+// BIG INT OPERATIONS
+console.log(10000000n + 10000000000n);
+console.log(1012498234867234687234n * 123132876187100000n);
+// but you CANNOT MIX BIG WITH WITH REGULAR NUMBER IN OPERATIONS
+//
+const huge = 123987182937987123n;
+const multiplier = 23;
+//console.log(huge * multiplier);
+// this above line gives an error, so we have to convert multiplier to a BIG INTEGER
+console.log(huge * BigInt(multiplier));
+//
+// there are EXCECPTIONS with COMPARISON OPERATORS and the PLUS OPERATORS
+console.log(250n > 12);
+// as you can see the n will make 250 a LARGE INEGER
+console.log(20n === 20);
+// the equality check, DOES NOT DO TYPE CO ERSION hence the conversion has to be done manutally
+console.log(20n === '16');
+console.log(12n === 22_00);
+console.log(20n === +60);
+console.log(typeof 20n);
+//
+//
+// DOVOSION
+console.log(10n / 3n);
+console.log(10n / 3n);
+// with big int, it will also reduce the Number to the closest possible INTEGER
+//
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 17
+//
+//
+//
+//
+//
+//
+//
+//
