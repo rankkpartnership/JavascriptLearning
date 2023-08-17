@@ -592,3 +592,50 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
+// numeric seperators are ways to FORMAT numbers which it makes it easier to read,understand
+//
+const diameter = 287460000000;
+// so like in the real world we can write numbers being seperated with COMMAS
+// in JS we can seperate them using _ UNDERSCORE
+const diameter2 = 287_460_000_000;
+console.log(diameter2);
+//
+const priceCents = 245_99;
+console.log(priceCents);
+//
+// you should use numeric seperators only in the code
+// you should never use numeric seperators in a string
+//
+let PI = 3.1415;
+console.log(PI);
+PI = 3.1_415;
+console.log(PI);
+//
+console.log(Number('23000'));
+console.log(Number('230_00'));
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 174 - BIG INT
+//
+//
+//
+//
+//
+//
+//
+//
