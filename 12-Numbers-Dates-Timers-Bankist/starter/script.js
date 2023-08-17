@@ -522,57 +522,57 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //////////////////////////////////   Lecture 172 - REMAINDER OPERATOR
-//
-//
-//
-//
-//
-//
-//
-//
-console.log(5 % 2);
-console.log(5 / 2); // 5 = 2*2 + 1
-console.log(8 % 3); // 8 = 2*3 + 2
-console.log(8 / 3);
-console.log(4 % 2);
-// in javascript we sometimes need to find if a number is ODD or EVEN
-const oddEvenCheck = function (number) {
-  if (number % 2 === 0) {
-    console.log(`${number} is an EVEN number`);
-  } else {
-    console.log(`${number} is an ODD number`);
-  }
-};
-oddEvenCheck(7);
-oddEvenCheck(6);
-oddEvenCheck(712378);
-//
-// we can also make this function to return true or false by checking if its EVEN
-const isEven = number => console.log(number % 2 === 0);
-isEven(4);
-isEven(7);
-//
-//
-// practical application
-labelBalance.addEventListener('click', function () {
-  [...document.querySelectorAll('.movements__row')].forEach(function (row, i) {
-    // for rows 0,2,4,6,8,10
-    if (i % 2 === 0) {
-      row.style.backgroundColor = 'orangered';
-    }
-    // for rows 0,3,6,9,12
-    if (i % 3 === 0) {
-      row.style.backgroundColor = 'blue';
-    }
-  });
-});
-//
-//
-//
-//
-//
-//
-//
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// console.log(5 % 2);
+// console.log(5 / 2); // 5 = 2*2 + 1
+// console.log(8 % 3); // 8 = 2*3 + 2
+// console.log(8 / 3);
+// console.log(4 % 2);
+// // in javascript we sometimes need to find if a number is ODD or EVEN
+// const oddEvenCheck = function (number) {
+//   if (number % 2 === 0) {
+//     console.log(`${number} is an EVEN number`);
+//   } else {
+//     console.log(`${number} is an ODD number`);
+//   }
+// };
+// oddEvenCheck(7);
+// oddEvenCheck(6);
+// oddEvenCheck(712378);
+// //
+// // we can also make this function to return true or false by checking if its EVEN
+// const isEven = number => console.log(number % 2 === 0);
+// isEven(4);
+// isEven(7);
+// //
+// //
+// // practical application
+// labelBalance.addEventListener('click', function () {
+//   [...document.querySelectorAll('.movements__row')].forEach(function (row, i) {
+//     // for rows 0,2,4,6,8,10
+//     if (i % 2 === 0) {
+//       row.style.backgroundColor = 'orangered';
+//     }
+//     // for rows 0,3,6,9,12
+//     if (i % 3 === 0) {
+//       row.style.backgroundColor = 'blue';
+//     }
+//   });
+// });
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 //////////////////////////////////   FINISH ////
 //
 //
@@ -583,7 +583,7 @@ labelBalance.addEventListener('click', function () {
 //
 //
 //
-//////////////////////////////////   Lecture 17
+//////////////////////////////////   Lecture 173 --- NUMERIC SEPERATORS
 //
 //
 //
