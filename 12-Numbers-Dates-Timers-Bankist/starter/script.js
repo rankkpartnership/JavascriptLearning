@@ -701,12 +701,104 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //////////////////////////////////   Lecture 175 --- CREATING DATES
+// //
+// //
+// //
+// // DATES ARE THEIR OWN SPECIAL TYPE OF OBJECTS
+// //
+// //
+// // dates and time can be a little messy and confusing in JS
+// // there are 4 ways to create a DATE
+// // they all use the new Date() constructor function but parameters can be different
+// /*
+// const now = new Date();
+// console.log(now);
+// //
+// // you can parse a date into the constructor function as a string and JS reads it
+// console.log(new Date('Aug 17 2023 16:00:50'));
+// console.log(new Date('February 15 1992'));
+// // its not a good idea to do this though
+// // cause JS has a complex way on understanding dates
+// //
+// console.log(new Date(account1.movementsDates[0]));
+// //
+// //
+// // syntax
+// // new Date (year,month,date,hour,time,seconds);
+// console.log(new Date(2050, 10, 29, 15, 59, 21));
+// // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+// // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+// // THE MONTH part in the constructor function STARTS at 0 => this means January ===0;
+// //
+// // JS also corrects dates on their own, so if you put 31 and your month is set to November which has only 30 days, JS corrects it and adds the days and shows december
+// console.log(new Date(2050, 10, 31, 3, 59, 21));
+// //
+// // so there was a start point of when the first mili second was recorded which is set as new Date(0)
+// console.log(new Date(0));
+// //
+// // we can also calculate the timestamp for days ahead of this particular date
+// // so basically if you do Date(1), this means 1 day ahead of Jan1, 1970
+// // but you can tell JS how many mili seconds you want ahead of it
+// console.log(new Date(3));
+// //
+// console.log(new Date(3 * 24 * 60 * 60 * 100));
+// // above code logic is (3 days, 24 hours each day * 60 minutes each hour * 60 seconds each minute * 1000 miliseconds in each second)
+// console.log(24 * 60 * 60 * 100);
+// //
+// // since dates are their own special type of objects, they have their own methods
+// //
+// */
+// //
+// // working with DATES
+// const future = new Date(2037, 10, 19, 15, 23);
+// console.log(future);
+// console.log(future.getFullYear());
+// //console.log(future.getYear());
+// console.log(future.getMonth());
+// // REMEMBER GET MONTH IS 0 BASED - so JANUARY is 0
+// console.log(future.getDate());
+// console.log(future.getDay());
+// // REMEMBER GET DAY is 0 BASED - so SUNDA is 0
+// console.log(future.getHours());
+// console.log(future.getMinutes());
+// console.log(future.getSeconds());
+// //
+// // this is a DATE ISO string which follows some INTERNATIONAL Standard
+// console.log(future.toISOString());
+// //
+// // so we can get TimeStamp of a particular date, which means how many miliseconds have passed since 1,Jan,1970
+// console.log(future.getTime());
+// console.log(new Date(2142237180000));
+// //
+// // if you want to get the TimeSTAMP of the current exact time
+// // you can use this method Date.now()
+// console.log(Date.now());
+// console.log(new Date(1692270233716));
+// //
+// // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+// // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+// // the WAY WE CAN GET DATE
+// // WE CAN ALSO SET DATE
+// // SET DATE SAT DATE SET DATE
+// // SO WE CAN USE ALL THESE METHODS BY ADDING SET
+// future.setFullYear(2040);
+// console.log(future);
+// // and ALL THESE methods are do AUTO CORRECTION
+// //
+// //
+// //
+// //
+// //
+//////////////////////////////////   FINISH ////
 //
 //
 //
 //
 //
 //
-// dates and time can be a little messy and confusing in JS
-// there are 4 ways to create a DATE
-// they all use the CREATE DATE constructor function but parameters can be different
+//////////////////////////////////   Lecture 176 --- ADDING DATES TO BANKIST
+//
+//
+//
+//
+//
