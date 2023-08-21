@@ -828,9 +828,9 @@ btnSort.addEventListener('click', function (e) {
 // fake user to always stay logged in
 //let currentAccount;
 
-currentAccount = account1;
-updateUI(currentAccount);
-containerApp.style.opacity = 100;
+// currentAccount = account1;
+// updateUI(currentAccount);
+// containerApp.style.opacity = 100;
 
 // const now = new Date();
 // const day = `${now.getDate()}`.padStart(2, 0);
@@ -849,7 +849,7 @@ containerApp.style.opacity = 100;
 //
 //
 //
-//////////////////////////////////   Lecture 17
+//////////////////////////////////   Lecture 177 - OPERATION WITH DATES /////
 //
 //
 //
