@@ -26,7 +26,7 @@ const account1 = {
     '2023-08-17T10:51:36.790Z',
   ],
   currency: 'EUR',
-  locale: 'pt-PT', // de-DE
+  locale: 'PT-PT', // de-DE
 };
 
 const account2 = {
@@ -97,16 +97,33 @@ const diffBetweenDates = function (date) {
   if (daysPassed === 1) return 'YESTERDAY';
   if (daysPassed <= 7) return `${daysPassed} days ago`;
   else {
-    const day = `${date.getDate()}`.padStart(2, 0);
-    const month = `${date.getMonth() + 1}`.padStart(2, 0);
-    const year = date.getFullYear();
-    return `${day}/${month}/${year}`;
+    return new Intl.DateTimeFormat(currentAccount.locale).format(date);
   }
 };
 //
+
+//
+//  DISPLAY DATE FUNCTION
+const displayDate = function (date, locale) {
+  const date1 = diffBetweenDates(date);
+  const options = {
+    hour: 'numeric',
+    minute: 'numeric',
+    day: 'numeric',
+    month: '2-digit',
+    year: 'numeric',
+    weekday: 'long',
+  };
+  labelDate.textContent = new Intl.DateTimeFormat(
+    locale,
+
+    options
+  ).format(date);
+};
+//
+
 //
 // DISPLAY MOVEMENTS
-//
 const displayMovements = function (acc, sort = false) {
   containerMovements.innerHTML = '';
 
@@ -118,6 +135,7 @@ const displayMovements = function (acc, sort = false) {
     const type = mov > 0 ? 'deposit' : 'withdrawal';
     const date = new Date(acc.movementsDates[i]);
     const displayDate = diffBetweenDates(date);
+    //
 
     const html = `
       <div class="movements__row">
@@ -132,12 +150,15 @@ const displayMovements = function (acc, sort = false) {
     containerMovements.insertAdjacentHTML('afterbegin', html);
   });
 };
+//
 
+// DISPLAY BALANCE FUNCTION
 const calcDisplayBalance = function (acc) {
   acc.balance = acc.movements.reduce((acc, mov) => acc + mov, 0);
   labelBalance.textContent = `${acc.balance.toFixed(2)}€`;
 };
 
+// DISPLAY BALANCE SUMMARY FUNCTION
 const calcDisplaySummary = function (acc) {
   const incomes = acc.movements
     .filter(mov => mov > 0)
@@ -160,6 +181,7 @@ const calcDisplaySummary = function (acc) {
   labelSumInterest.textContent = `${interest.toFixed(2)}€`;
 };
 
+// CREATE USERNAME FUNCTION
 const createUsernames = function (accs) {
   accs.forEach(function (acc) {
     acc.username = acc.owner
@@ -171,6 +193,7 @@ const createUsernames = function (accs) {
 };
 createUsernames(accounts);
 
+// UPDATE UI FUNCTION
 const updateUI = function (acc) {
   // Display movements
   displayMovements(acc);
@@ -181,10 +204,14 @@ const updateUI = function (acc) {
   // Display summary
   calcDisplaySummary(acc);
 };
+//
+//
 
-///////////////////////////////////////
-// Event handlers
+/////////////////////////////////////////  Event handlers
 let currentAccount;
+//
+//
+//
 
 btnLogin.addEventListener('click', function (e) {
   // Prevent form from submitting
@@ -206,15 +233,10 @@ btnLogin.addEventListener('click', function (e) {
     inputLoginUsername.value = inputLoginPin.value = '';
     inputLoginPin.blur();
 
+    // DISPLAY DATE -
     // Current Date Display and Display Time
     const now = new Date();
-    const day = `${now.getDate()}`.padStart(2, 0);
-    const month = `${now.getMonth() + 1}`.padStart(2, 0);
-    const year = now.getFullYear();
-    const hours = `${now.getHours()}`.padStart(2, 0);
-    const minutes = `${now.getMinutes()}`.padStart(2, 0);
-
-    labelDate.textContent = ` ${day}/${month}/${year}, at ${hours}:${minutes}`;
+    displayDate(now, currentAccount.locale);
 
     // Update UI
     updateUI(currentAccount);
@@ -939,6 +961,80 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //////////////////////////////////   Lecture 178 - INTERNATIONALIZING DATES
+// //
+// //
+// //
+// //
+// //
+// // so Javascript has a NEW INTERNATIONALIZATION API
+// // what this basically does is, it allows us to convert STRINGS and NUMBERS to the respective langauage of a PARTICULAR FORMAT
+// // so with this NEW API, we can make our application support different languages
+// //
+// // SYNTAX -
+// // Intl.DateTimeFormat('locale').format(dateToBeFormatted)
+// //
+// // LOCALE basically means which country and language format do you want
+// const test1 = new Date();
+// console.log(test1);
+// const test2 = Intl.DateTimeFormat('eg-UK').format(test1);
+// // here we can try OTHER locale like en-US or ar-SY(arabic, SYRIA) or en-IN (english, INDIA)
+// // they KEY thing here is to NOT define the LOCALE MANUALLY and GET IT FROM THE USERS BROWSER
+// //
+// console.log(test2);
+// // but this RETURNS only the DATE
+// // we can also RETURN the time, we have to pass an OBJECT to the DateTimeFormat() FUNCTION
+// // inside the object we can specify whatever the fuck we want
+// const test3 = new Date();
+// console.log(test3);
+// const options = {
+//   hour: 'numeric',
+//   minute: 'numeric',
+//   day: 'numeric',
+//   month: 'long',
+//   year: '2-digit',
+//   weekday: 'long',
+//   // here we can also write SHORT - Mon
+//   // here we can also write NARROW - M
+// };
+// const test4 = Intl.DateTimeFormat('en-UK', options).format(test3);
+// console.log(test4);
+// //
+// // we should set the locale from the USERS BROWSER
+// const locale = navigator.language;
+// console.log(locale);
+// //
+// const test5 = new Date();
+// console.log(test5);
+// const options2 = {
+//   hour: 'numeric',
+//   minute: 'numeric',
+//   day: 'numeric',
+//   month: 'long',
+//   year: '2-digit',
+//   weekday: 'long',
+//   // here we can also write SHORT - Mon
+//   // here we can also write NARROW - M
+// };
+// const test6 = Intl.DateTimeFormat('hi-us', options2).format(test5);
+// // as you can see, now the variable LOCALE receives the locale from the USERS browser
+// console.log(test6);
+// //
+// // you can read the DOCUMENTATION by gooogling - mdn INTL
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 179
 //
 //
 //
