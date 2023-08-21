@@ -1034,7 +1034,7 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-//////////////////////////////////   Lecture 179
+//////////////////////////////////   Lecture 179 - INTERNATIONALIZATION OF NUMBERS
 //
 //
 //
