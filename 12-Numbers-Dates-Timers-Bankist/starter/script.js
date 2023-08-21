@@ -81,6 +81,13 @@ const inputClosePin = document.querySelector('.form__input--pin');
 /////////////////////////////////////////////////
 // Functions
 //
+// FUNCTION TO FORMAT CURRENCY
+const currencyFormat = function (number, locale, currency) {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: currency,
+  }).format(number.toFixed(2));
+};
 //
 //
 // FUNCTION TO CALCULATE DAYS PASSED
@@ -136,6 +143,13 @@ const displayMovements = function (acc, sort = false) {
     const date = new Date(acc.movementsDates[i]);
     const displayDate = diffBetweenDates(date);
     //
+    // formatting the final movement to be displayed
+    const options = {
+      style: 'currency',
+      currency: acc.currency,
+      useGrouping: true,
+    };
+    const formattedMovement = currencyFormat(mov, acc.locale, acc.currency);
 
     const html = `
       <div class="movements__row">
@@ -143,7 +157,7 @@ const displayMovements = function (acc, sort = false) {
       i + 1
     } ${type}</div>
         <div class="movements__date">${displayDate}</div>
-        <div class="movements__value">${mov.toFixed(2)}€</div>
+        <div class="movements__value">${formattedMovement}</div>
       </div>
     `;
 
@@ -155,7 +169,11 @@ const displayMovements = function (acc, sort = false) {
 // DISPLAY BALANCE FUNCTION
 const calcDisplayBalance = function (acc) {
   acc.balance = acc.movements.reduce((acc, mov) => acc + mov, 0);
-  labelBalance.textContent = `${acc.balance.toFixed(2)}€`;
+  labelBalance.textContent = currencyFormat(
+    acc.balance,
+    acc.locale,
+    acc.currency
+  );
 };
 
 // DISPLAY BALANCE SUMMARY FUNCTION
@@ -163,12 +181,20 @@ const calcDisplaySummary = function (acc) {
   const incomes = acc.movements
     .filter(mov => mov > 0)
     .reduce((acc, mov) => acc + mov, 0);
-  labelSumIn.textContent = `${incomes.toFixed(2)}€`;
+  labelSumIn.textContent = currencyFormat(
+    acc.balance,
+    acc.locale,
+    acc.currency
+  );
 
   const out = acc.movements
     .filter(mov => mov < 0)
     .reduce((acc, mov) => acc + mov, 0);
-  labelSumOut.textContent = `${Math.abs(out).toFixed(2)}€`;
+  labelSumOut.textContent = currencyFormat(
+    Math.abs(out),
+    acc.locale,
+    acc.currency
+  );
 
   const interest = acc.movements
     .filter(mov => mov > 0)
@@ -178,7 +204,11 @@ const calcDisplaySummary = function (acc) {
       return int >= 1;
     })
     .reduce((acc, int) => acc + int, 0);
-  labelSumInterest.textContent = `${interest.toFixed(2)}€`;
+  labelSumInterest.textContent = currencyFormat(
+    interest,
+    acc.locale,
+    acc.currency
+  );
 };
 
 // CREATE USERNAME FUNCTION
@@ -1035,7 +1065,115 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //////////////////////////////////   Lecture 179 - INTERNATIONALIZATION OF NUMBERS
+// //
+// //
+// //
+// //
+// //
+// // just like INTERNATIONALIZATION of Dates, we can also INTERNATIONALIZE numbers
+// // SYNTAX
+// // new Intl.NumberFormat('locale')
+// // this is a FORMATTER
+// // on this we call .Format(numberToBeFormatted)
+// // putting this together we get a formatted number in the FORMATTING specified by us
+// // new Intl.NumberFormat('locale').format(numberToBeFormatted)
+// const num = 2138731.234;
+// console.log(
+//   'US Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('en-US').format(num)
+// );
+// console.log(
+//   'UK Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('en-GB').format(num)
+// );
+// console.log(
+//   'GERMANY Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('de-DE').format(num)
+// );
+// console.log(
+//   'SYRIA Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('ar-SY').format(num)
+// );
+// console.log(
+//   'India Ka BEST Formatting:',
+//   new Intl.NumberFormat('en-IN').format(num)
+// );
+// // we can also get locale from the browser
+// console.log(navigator.language, '\n');
+// console.log(
+//   'Browser  ka  Formatting:',
+//   new Intl.NumberFormat(navigator.language).format(num),
+//   '\n \n'
+// );
+// // like Dates - we can also pass an OBJECT to the formatter
+// // there are a fuck ton of units we can use
+// // read the documentation to see what all units are available
+// const options2 = {
+//   style: 'currency',
+//   unit: 'mile-per-hour',
+//   currency: 'EUR',
+//   // useGrouping: false,
+//   // alternate unit options which exist - CELSIUS
+//   // say if we want to show PERCENTAGE
+//   // then we just define - style : 'percent', then the unit is completely ignored
+//   //
+//   //
+//   // // // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+//   // // // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+//   //
+//   //
+//   // style option are as follows - STYLE - UNIT, PERCENT OR CURRENCY
+//   // if we use CURRENCY then the unit is completely ignore but then we have to define the currency
+//   // we ALWAYS have to define the currency and CANNOT be implied from the LOCALE cause one can see EUROS even when in US
+//   //
+//   // useGrouping: true/false -- this is basically whether you want commas seperating your numbers or not
+//   // if you do, then set it to true,,,,, else set it to false
+// };
+// //
+// // adding options object to our formatter
+// console.log(
+//   'US Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('en-US', options2).format(num)
+// );
+// console.log(
+//   'UK Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('en-GB', options2).format(num)
+// );
+// console.log(
+//   'GERMANY Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('de-DE', options2).format(num)
+// );
+// console.log(
+//   'SYRIA Ka Chutiya Formatting:',
+//   new Intl.NumberFormat('ar-SY', options2).format(num)
+// );
+// console.log(
+//   'India Ka BEST Formatting:',
+//   new Intl.NumberFormat('en-IN', options2).format(num)
+// );
+// // we can also get locale from the browser
+// console.log(navigator.language);
+// console.log(
+//   'Browser  ka  Formatting:',
+//   new Intl.NumberFormat(navigator.language, options2).format(num)
+// );
+// //
+// //
+// // fuck yeah, lets impliment this shizz
+// //
+// //
+// //
+// //
+// //
+// //
+//////////////////////////////////   FINISH ////
 //
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 17
 //
 //
 //
