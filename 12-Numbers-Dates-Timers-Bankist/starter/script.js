@@ -22,8 +22,8 @@ const account1 = {
     '2020-04-01T10:17:24.185Z',
     '2020-05-08T14:11:59.604Z',
     '2020-05-27T17:01:17.194Z',
-    '2020-07-11T23:36:17.929Z',
-    '2020-07-12T10:51:36.790Z',
+    '2023-08-15T23:36:17.929Z',
+    '2023-08-17T10:51:36.790Z',
   ],
   currency: 'EUR',
   locale: 'pt-PT', // de-DE
@@ -80,7 +80,33 @@ const inputClosePin = document.querySelector('.form__input--pin');
 
 /////////////////////////////////////////////////
 // Functions
+//
+//
+//
+// FUNCTION TO CALCULATE DAYS PASSED
+//
+const diffBetweenDates = function (date) {
+  const date1AsNumber = BigInt(new Date(date));
+  const date2AsNumber = BigInt(Date.now());
+  let daysPassed =
+    BigInt(date1AsNumber - date2AsNumber) / BigInt(1000 * 60 * 60 * 24);
 
+  daysPassed = Math.abs(Math.round(Number(daysPassed)));
+
+  if (daysPassed === 0) return 'TODAY';
+  if (daysPassed === 1) return 'YESTERDAY';
+  if (daysPassed <= 7) return `${daysPassed} days ago`;
+  else {
+    const day = `${date.getDate()}`.padStart(2, 0);
+    const month = `${date.getMonth() + 1}`.padStart(2, 0);
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+  }
+};
+//
+//
+// DISPLAY MOVEMENTS
+//
 const displayMovements = function (acc, sort = false) {
   containerMovements.innerHTML = '';
 
@@ -91,10 +117,7 @@ const displayMovements = function (acc, sort = false) {
   movs.forEach(function (mov, i) {
     const type = mov > 0 ? 'deposit' : 'withdrawal';
     const date = new Date(acc.movementsDates[i]);
-    const day = `${date.getDate()}`.padStart(2, 0);
-    const month = `${date.getMonth() + 1}`.padStart(2, 0);
-    const year = date.getFullYear();
-    const displayDate = `   On    ${day}/${month}/${year}`;
+    const displayDate = diffBetweenDates(date);
 
     const html = `
       <div class="movements__row">
@@ -850,6 +873,72 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //////////////////////////////////   Lecture 177 - OPERATION WITH DATES /////
+// //
+// //
+// //
+// //
+// //
+// // so when we are working with dates, we can perform operations on them such as find the difference in days between two dates
+// // when we convert a date to a number, we get the TIME STAMP in mili seconds
+// // and so we can use the TIME STAMP to perform VARIOUS operations
+// //
+// const future = new Date(2037, 10, 19, 15, 23);
+// console.log(Number(future));
+// // same thing happens with + operator
+// console.log(+future);
+// //
+// //
+// //
+// // writing a function to calculate the difference between two dates
+// // this function will receive 2 dates and return the number of days between them
+// //
+
+// // const diffBetweenDates = function (date1, date2) {
+// //   console.log(date1);
+// //   console.log(date2);
+// //   const date1AsNumber = BigInt(new Date(date1));
+// //   console.log(date1AsNumber);
+// //   const date2AsNumber = BigInt(new Date(date2));
+// //   console.log(date2AsNumber);
+// //   let daysPassed =
+// //     BigInt(date1AsNumber - date2AsNumber) / BigInt(1000 * 60 * 60 * 24);
+
+// //   daysPassed = Math.abs(Math.round(Number(daysPassed)));
+// // };
+// //
+// //
+// //
+// //
+// // when you are working with dates
+// // work with a DATE LIBRARY cause then you can add lots of details like DAY LIGHT SAVING
+// // it will also help in PRECISE difference between dates such as difference taking into account the TIME too
+// //
+// // a DATE LIBRATE AVAILABLE IS --
+// // // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+// // // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP // PIMP
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// // - MOMENT.JS - DATE LIBRARY
+// //
+// //
+// //
+// //
+// //
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 178
 //
 //
 //
