@@ -1173,7 +1173,7 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-//////////////////////////////////   Lecture 17
+//////////////////////////////////   Lecture 180 ---- TIMERS SET-TIMEOUT & SET-INTERVAL
 //
 //
 //
