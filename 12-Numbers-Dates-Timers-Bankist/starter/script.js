@@ -236,6 +236,8 @@ const updateUI = function (acc) {
 };
 //
 //
+// Loan Execution cause of TIMER DELAY FUNCTION
+const loanExecution = function (currentAccount, amount) {};
 
 /////////////////////////////////////////  Event handlers
 let currentAccount;
@@ -304,14 +306,18 @@ btnLoan.addEventListener('click', function (e) {
   const amount = Math.floor(inputLoanAmount.value);
 
   if (amount > 0 && currentAccount.movements.some(mov => mov >= amount * 0.1)) {
-    // Add movement
-    currentAccount.movements.push(amount);
+    // USING TIME TO EXECUTE THE LOAN AFTER 3 seconds
 
-    // Add movement Date
-    currentAccount.movementsDates.push(new Date().toISOString());
+    setTimeout(function () {
+      // Add movement
+      currentAccount.movements.push(amount);
 
-    // Update UI
-    updateUI(currentAccount);
+      // Add movement Date
+      currentAccount.movementsDates.push(new Date().toISOString());
+
+      // Update UI
+      updateUI(currentAccount);
+    }, 5000);
   }
   inputLoanAmount.value = '';
 });
@@ -1174,6 +1180,94 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //////////////////////////////////   Lecture 180 ---- TIMERS SET-TIMEOUT & SET-INTERVAL
+// //
+// //
+// //
+// //
+// // we have 2 kind of timers
+// // 1) SET -TIMEOUT timer runs just ONCE after a defined time
+// // 2) SET -INTERVAL timer - keeps running forever UNTIL we STOP it
+// //
+// // syntax
+// // setTimeout ((callBackFunction) , nmumber of seconds passsed since TIME STAMP)
+// //
+// setTimeout(() => console.log('cocaine is bad'), 4000);
+// console.log('waiting...');
+// // please understand that when we set a timer, the execution of the rest of the code continues
+// // in above example, the console logg of waiting is after timer but it comes first
+// //
+// // so you can see that the set timeout has 2 arguements, but how to we pass more arguements into the function
+// // the third arguement becomes the first arguement which is passed into the function ,,,, and 4th becomes second and so on and so on
+// // example
+// setTimeout(
+//   (ing1, ing2) =>
+//     console.log(`cocaine is bad and so is ${ing1} but shanddar is ${ing2}`),
+//   7000,
+//   'olive',
+//   'chickun'
+// );
+// console.log('waiting...');
+// // so when we set a timer, and before the timer expires, we have an option to CANCEL the timer
+// // this is how - so we can store the result of the timer function in a variable
+// // and later set an IF or other condition, and then use the function clearTimeout() function and in its arguements we pass the name of the variable which stores the timer function result
+
+// const ingriedents = ['olive', 'chickun'];
+// const chomuTimer = setTimeout(
+//   (ing1, ing2) =>
+//     console.log(
+//       `cocaine is a bad bad thing chomu and so is ${ing1} but shanddar is ${ing2}`
+//     ),
+//   9000,
+//   ...ingriedents
+// );
+// console.log('waiting...');
+// //
+// // as you can see below, we set a condition, if its true, then to CANCEL the TIMER
+// if (ingriedents.includes('olive')) {
+//   clearTimeout(chomuTimer);
+// }
+// //
+// //
+// // in setTimeout FUNCTION - we are able to run a call back function AFTER a set time
+// // the call back function runs ONLY ONCE
+// // what if we want to run a function every 5 seconds, and basically RUN it OVER AND OVER AGAIN
+// //
+// //
+// // for this we USE -
+// // SET INTERVAL FUNCTION
+// // syntax
+// // setInterval(function(){functionLogic},timeInterval in which the function is to be repeated over and over again)
+// // this can be very useful to make a clock
+// // example below basically shows a a clock in the console
+// // go through it mother fucker
+// //
+// setInterval(function () {
+//   const options = {
+//     hour: 'numeric',
+//     minute: 'numeric',
+//     day: 'numeric',
+//     second: 'numeric',
+//     month: 'long',
+//     year: '2-digit',
+//     weekday: 'long',
+//   };
+//   const date = new Date();
+//   console.log(Intl.DateTimeFormat(navigator.language, options).format(date));
+// }, 1000);
+// //
+// //
+// //
+// //
+// //
+// //
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 18
 //
 //
 //
