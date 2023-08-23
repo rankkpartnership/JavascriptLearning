@@ -239,10 +239,42 @@ const updateUI = function (acc) {
 // Loan Execution cause of TIMER DELAY FUNCTION
 const loanExecution = function (currentAccount, amount) {};
 
+// LOGOUT TIMER FUNCTION
+const userLogoutTimer = function () {
+  let time = 150;
+  const intervalTimer = function () {
+    const minutes = String(Math.trunc(time / 60)).padStart(2, '0');
+    const seconds = String(time % 60).padStart(2, '0');
+    // console.log(minutes);
+    // console.log(seconds);
+    labelTimer.textContent = `${minutes}:${seconds}`;
+    if (time === 0) {
+      labelWelcome.textContent = `Logged Out, BIYATCH ${
+        currentAccount.owner.split(' ')[0]
+      }`;
+      containerApp.style.opacity = 0;
+
+      // Clear input fields
+      inputLoginUsername.value = inputLoginPin.value = '';
+      inputLoginPin.blur();
+      clearInterval(intervalTimer);
+    }
+    // decresing the timer by 1 second
+    time--;
+  };
+  intervalTimer();
+  timer = setInterval(intervalTimer, 1000);
+  time = 150;
+  return timer;
+};
+
 /////////////////////////////////////////  Event handlers
+// GLOBAL VARIABLE FOR CURRENT ACCOUNT
 let currentAccount;
 //
-//
+
+// GLOBAL VARIABLE FOR TIMER
+let timer;
 //
 
 btnLogin.addEventListener('click', function (e) {
@@ -269,6 +301,13 @@ btnLogin.addEventListener('click', function (e) {
     // Current Date Display and Display Time
     const now = new Date();
     displayDate(now, currentAccount.locale);
+
+    // Calling the USER LOGOUT TIMER FUNCTION
+
+    if (timer) {
+      clearInterval(timer);
+    }
+    userLogoutTimer();
 
     // Update UI
     updateUI(currentAccount);
@@ -297,6 +336,10 @@ btnTransfer.addEventListener('click', function (e) {
 
     // Update UI
     updateUI(currentAccount);
+
+    // reseting the time;
+    clearInterval(timer);
+    timer = userLogoutTimer();
   }
 });
 
@@ -317,6 +360,10 @@ btnLoan.addEventListener('click', function (e) {
 
       // Update UI
       updateUI(currentAccount);
+
+      // reseting the time;
+      clearInterval(timer);
+      timer = userLogoutTimer();
     }, 5000);
   }
   inputLoanAmount.value = '';
@@ -1271,12 +1318,37 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-const userLogoutTimer = function () {
-  let time = 20;
-  setInterval(function () {
-    labelTimer.textContent = time;
-    time--;
-    if (time === 0) {
-    }
-  }, 1000);
-};
+// const userLogoutTimer = function () {
+//   let time = 10;
+//   const intervalTimer = setInterval(function () {
+//     labelTimer.textContent = time;
+//     time--;
+//     if (time === 0) {
+//       labelWelcome.textContent = `Logged Out, BIYATCH ${
+//         currentAccount.owner.split(' ')[0]
+//       }`;
+//       containerApp.style.opacity = 0;
+
+//       // Clear input fields
+//       inputLoginUsername.value = inputLoginPin.value = '';
+//       inputLoginPin.blur();
+//       clearTimeout(intervalTimer);
+//     }
+//   }, 1000);
+//   intervalTimer;
+//   time = 10;
+//   //time = 20;
+// };
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
