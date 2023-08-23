@@ -1267,8 +1267,16 @@ btnSort.addEventListener('click', function (e) {
 //
 //
 //
-//////////////////////////////////   Lecture 18
+//////////////////////////////////   Lecture 181 - IMPLEMENTING USER LOGOUT TIMER
 //
 //
 //
-//
+const userLogoutTimer = function () {
+  let time = 20;
+  setInterval(function () {
+    labelTimer.textContent = time;
+    time--;
+    if (time === 0) {
+    }
+  }, 1000);
+};
