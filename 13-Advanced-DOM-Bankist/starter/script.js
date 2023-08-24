@@ -29,3 +29,20 @@ document.addEventListener('keydown', function (e) {
     closeModal();
   }
 });
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 184 - PROJECT BANKIST WEBSITE
+//
+//
+//
