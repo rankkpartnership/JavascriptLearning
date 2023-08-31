@@ -120,8 +120,21 @@ document.addEventListener('keydown', function (e) {
 //
 //
 //
+//////////////////////////////////   Lecture 186 - SELECTING, CREATING & DELETING elements
 //
-//////////////////////////////////   Lecture 186 - SELECTING CREATING AND DELETING ELEMENTS
+//
+//
+//
+//
+// lets learn some bull shizz
+// documentElement - is a property that can be called on a DOCUMENT element, and it returns the entire ELEMENT
+console.log(document.documentElement);
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
 //
 //
 //
