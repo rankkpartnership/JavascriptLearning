@@ -223,6 +223,8 @@ console.log(newElement);
 // all this is a DOM OBJECT and we can now do something ON it BUTTTTTTTT it is not YET in the DOM itself
 // if we want to insert it into the PAGE we have to do it ourselves or PROGRAMMATICALLY
 //
+// if we call querySelector on the element which is stored in a variable, then it becomes a DOM element in the webpage and we can call methods on it
+//
 // so now this is basically an object, so we can use it like a variable and call methods on it
 // methods like classList()
 // and using classList then we can ADD or DELETE classes also
@@ -246,18 +248,69 @@ message.innerHTML =
 // so now we have the HTML tag in the ELEMENT, now we just have to ATTACH it to the DOM
 console.log(message);
 //
-// using prepend, the ELEMENT id added to the top of the classes
+// using prepend, the ELEMENT is added to the top of the classes
 // syntax - elementName.prepend(theElementToBeAdded)
 header.prepend(message);
-//header.append(message);
+// header.append(message);
+
+// so when you use .prepend() - the element is added FIRST CHILD the Element Selected
+// so when you use .prepend() - the element is added LAST CHILD the Element Selected
+//
+// the reason we cannot use .prepend() and .append() together, because MESSAGE is live DOM element
+// and 1 live DOM element cannot be at two places at once
+//
+// but this also means that we can use PREPEND and APPEND not only to insert elements BUT ALSO TO MOVE elements
+//
+// if we want two appearences of a DOM element, we will need to CLONE the element
+// syntax  .cloneNode(true);
+// header.append(message.cloneNode(true));
+// the true which is passed into the method means that all the children nodes will also be copied
+//
+//
+//
+//
+// there are 2 more methods -
+// .before()
+// .after()
+// .before() - this basically adds the DOM elements BEFORE the ELEMENT as a sibling
+// .after() - this basically adds the DOM elements AFTER the ELEMENT as a sibling
+// header.before(message);
+header.after(message.cloneNode(true));
+//
+//
+//
+//
+//
+//
+//
+// DELETING ELEMENTS
+//
+// .remove(elementToBeRemoved) syntax
+// now when are trying to delete elements, we have to make sure that it can be selected
+// we are able to delete message - because it is in memory HEAP as it is stored in a variable
+document
+  .querySelector('.btn--close-cookie')
+  .addEventListener('click', function () {
+    message.remove();
+  });
+// this .remove() method is naya
+// earlier people would have to do DOM TRAVERSAL and select the parents and then remove child
+// purana use to look like this -
+// message.parentElement().removeChild(message);
 
 //
 //
-
+//
+//
+//
+//
 //////////////////////////////////   FINISH ////
 //
 //
 //
+//
+//
+//////////////////////////////////   Lecture 18
 //
 //
 //
