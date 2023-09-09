@@ -275,7 +275,7 @@ header.prepend(message);
 // .before() - this basically adds the DOM elements BEFORE the ELEMENT as a sibling
 // .after() - this basically adds the DOM elements AFTER the ELEMENT as a sibling
 // header.before(message);
-header.after(message.cloneNode(true));
+// header.after(message.cloneNode(true));
 //
 //
 //
@@ -297,8 +297,6 @@ document
 // earlier people would have to do DOM TRAVERSAL and select the parents and then remove child
 // purana use to look like this -
 // message.parentElement().removeChild(message);
-
-//
 //
 //
 //
@@ -311,6 +309,138 @@ document
 //
 //
 //////////////////////////////////   Lecture 187 - Styles Attributes and CLASSES
+//
+//
+//
+//
+// style
+// syntax --- elementName.style.propertyName()
+message.style.backgroundColor = '#37383d';
+// here remember we have to write the CSS value exactly how we would in CSS
+message.style.width = '120%';
+// you should understand that we are setting the style in the DOM, so it gets added to the element as IN-LINE style
+// so you can open the console and see the elements, the style properties are added to the elements
+//
+// we can use the .style to READ the style PROPERTY but ONLY ONLY ONLY for the IN-LINE- style properties
+// example
+const test1 = message.style.height;
+console.log(test1);
+// if you see this result, you will see that it doesnt show ANYTHING on the console
+// because it can ONLY read IN-LINE-STYLE properties
+const test2 = message.style.backgroundColor;
+console.log(test2);
+// since we set background ourselves, hence reading the property using style is possible
+// hence we cannot get style from an element that has the style hidden inside a class
+//
+// so if we try to log a style that is defined in the style sheet, then also we cannot access it
+const test3 = message.style.color;
+console.log(test3);
+// as you can see even this returns NO VALUE
+//
+//
+// but if we want to get the style componenet
+// we can use the function - getComputedStyle(nameOfElement)
+console.log(getComputedStyle(message));
+// but now we want to access a style property from the style sheet
+const test4 = getComputedStyle(message).color;
+const test5 = getComputedStyle(message).height;
+console.log(test4, test5);
+// the above gives the COMPUTED style, this basically means as its shown on the webpage
+// so we didnt explicitly define height, but the browser had to define a height, so when we compute and see it, it is visible
+// so we can use this also to set a style property like below
+message.style.height =
+  Number.parseFloat(getComputedStyle(message).height, 10) + 40 + 'px';
+// Number.parseFloat() - this function is able to read a number from a string
+//
+// but we mainly wanna change style properties in the style sheet
+// we do that by seeing the style sheet and finidng where we have to change it
+// and then set it
+//
+// so like for custom properties we cannot setProperty so we do it in thw way shown below
+//
+// syntax --- elementName.style.setProperty('nameOfThePropertyToBeSet','newValueToBeSet');
+document.documentElement.style.setProperty('--color-primary', 'orangered');
+// we can use setProperty() for ALL properties
+//
+//
+//
+// ATTRIBUTES
+// so when you look at the HTML file, all things written inside an element are ATTRIBUTES
+// so when you open <header></header>, there will be elements inside it
+// and each element will have  - SOURCE, CLASS, ID - ALL OF THESE ARE BASICALLY PROPERTIES
+// AND IN JAVASCRIPT we can select and change these ATTRIBUTES
+// so lets access some properties
+const logo = document.querySelector('.nav__logo');
+console.log(logo.src, logo.alt, logo.className);
+// but if we define a new property on our own in the STYLE sheet
+// javascript does NOT allow you to access it, because it is not a standard property
+// we added a new ATTRIBUTE called designer : Abhishek in the style sheet but when we try to access it, it shows undefined
+//
+// NON STANDARD PROPERTY, hence it doesnt work
+console.log(logo.designer);
+// but if we want to read this property, we can use the method .getAttribute('nameOfAttributeToGet');
+console.log(logo.getAttribute('designer'));
+//
+//
+// the way we are able to read properties, we can also set them
+logo.alt = 'BEST FUCKING SHIT, FUCK YeaH';
+console.log(logo.alt);
+//
+//
+// the opposite of getAttribute() is .setAttribute();
+logo.setAttribute('nayaAttribute', 'OkaY bhosidike');
+//
+//
+// when we are fetching the source, two things happen, when we get source directly then it returns the ABSOLUTE SOURCE
+// and when we want to get the LITERAL source which is written in our HTML code we use .getAttribute
+// the LITERAL one which is written in the code is called the RELATIVE SOURCE
+console.log(logo.src);
+console.log(logo.getAttribute('src'));
+// the same is applicable on LINKS
+const link = document.querySelector('.btn--show-modal');
+console.log(link.href);
+console.log(link.getAttribute('href'));
+//
+//
+// there are special kind of ATTRIBUTES called - DATA ATTRIBUTES
+// DATA ATTRIBUTES
+// these are attributes which MUST start with data
+// these are basically catogerized into a DATASET and we can access them using .dataset.nameAfterData
+console.log(logo.dataset.versionNumber);
+// remember to access the DATASET attribute, we must write the rest of the name in CAMELCASE
+// we use datasets when we have to store some data in the HTML file a LOTTTTTT
+//
+//
+//
+//
+// CLASSES
+// there are multiple methods we can use on CLASSES
+logo.classList.add('c');
+// we can also add multiple classes
+logo.classList.add('f', 'd');
+//
+logo.classList.remove('f');
+logo.classList.toggle('c');
+logo.classList.contains('d'); // not .includes() like used in ARRAYS
+//
+//
+// we cam also set className
+// but WE DONT DO IT because you can set a className for an element ONLY once
+// so what happens is that ALL the classes will get overwritten
+//
+// logo.className = 'pottyMouth';
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 18
 //
 //
 //
