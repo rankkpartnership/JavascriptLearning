@@ -440,7 +440,8 @@ logo.classList.contains('d'); // not .includes() like used in ARRAYS
 //
 //
 //
-//////////////////////////////////   Lecture 18
+//////////////////////////////////   Lecture 187 ///// Implementing Smooth Scrolling in BANKIST APP
+//
 //
 //
 //
