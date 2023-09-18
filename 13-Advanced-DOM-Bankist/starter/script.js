@@ -441,7 +441,7 @@ logo.classList.contains('d'); // not .includes() like used in ARRAYS
 //
 //
 //
-//////////////////////////////////   Lecture 187 ///// Implementing Smooth Scrolling in BANKIST APP
+//////////////////////////////////   Lecture 188 ///// Implementing Smooth Scrolling in BANKIST APP
 //
 //
 //
@@ -516,7 +516,7 @@ btnScrollTo.addEventListener('click', function (e) {
 //
 //
 //
-//////////////////////////////////   Lecture 18
+//////////////////////////////////   Lecture 189 - TYPES OF EVENTS AND EVENT LISTENERS
 //
 //
 //
