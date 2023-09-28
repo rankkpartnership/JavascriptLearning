@@ -617,3 +617,41 @@ setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
 // once the event reaches the target element TARGET PHASE where events can be handled right  at  the target
 // TARGET PHASE
 // this is like our Standard event listener
+// in this phase the event is handled by the target using an event handler like .addEventListener
+//
+// after reaching the target the event then travels all the way up to the DOCUMENT ROOT again
+// this is called THE BUBBLING PHASE
+// the event BUBBLES up to the DOCUMENT ROOT
+// and just as the CAPTURING phase, the event travels up each parent of the target all the way up till it reaches the DOCUMENT ROOT
+//
+// it is PIMP to know that the event travels up the DOM TREE only via PARENTS and NOT SIBLINGS
+//
+//
+// the main reason WHY IS IT IMPORTANT TO KNOW this
+// as the event travels up and down the tree, its almost like each of the
+// it appears like the event ALSO happened in EACH of the PARENT ELEMENTS
+//
+// so in our example, if you look closely, we can also attach an EVENT LISTENER on the SECTION ELEMENT
+// and then on clicking the decided button,
+// example
+// .querySelector('a').addEventListener('click',()=>{alert('click kiya Gandu \m/)}
+// as you can see this event listener is called on the HREF Tag
+// but we can attach another event listener to ANY of the parents, and hece we would get two outputs of ALERT
+//
+// . querySelector('section').addEventListener('click',()=>{alert('click kiya Gandu \m/)}
+//
+// and this helps us to develep some really complex problem
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//////////////////////////////////   Lecture 19
+//
+//
+//
