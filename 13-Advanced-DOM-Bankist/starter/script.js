@@ -613,6 +613,7 @@ setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
 // in this phase, the event travels DOWN THE DOM TREE from the root to the TARGET element
 // and as it passes through the tree, it will pass through each parent element of the TARGET element
 //
+//
 // once the event reaches the target element TARGET PHASE where events can be handled right  at  the target
 // TARGET PHASE
 // this is like our Standard event listener
