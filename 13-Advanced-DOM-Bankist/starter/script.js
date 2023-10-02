@@ -651,7 +651,7 @@ setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
 //
 //
 //
-//////////////////////////////////   Lecture 19
+//////////////////////////////////   Lecture 191 - EVENT PROPAGATION IN PRACTISE
 //
 //
 //
