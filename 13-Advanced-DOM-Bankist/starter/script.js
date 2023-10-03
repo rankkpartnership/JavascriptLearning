@@ -655,3 +655,21 @@ setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
 //
 //
 //
+// in this section, we will give al navigation links event handlers
+// and when we click on them the elements and the PARENT elements will be assigned a RANDOM COLOR
+// whe you see it happen it will make more sense, so test the code bhosidike
+//
+//
+// lets start by creating the random color
+// rgb(255,255,255)
+const randomInt = (max, min) =>
+  Math.floor(Math.random() * (max - min + 1) + min);
+// const test11 = randomInt(25, 0);
+// console.log(test11);
+
+const randomColor = () =>
+  `rgb(${randomInt(255, 0)},${randomInt(255, 0)},${randomInt(255, 0)})`;
+console.log(randomColor());
+//
+// now to ADD EVENT LISTENERS TOO to the elements
+document.querySelector(`.nav__link`).addEventListener();
