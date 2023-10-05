@@ -662,14 +662,96 @@ setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
 //
 // lets start by creating the random color
 // rgb(255,255,255)
-const randomInt = (max, min) =>
+const randomInt = (min, max) =>
   Math.floor(Math.random() * (max - min + 1) + min);
 // const test11 = randomInt(25, 0);
 // console.log(test11);
 
 const randomColor = () =>
-  `rgb(${randomInt(255, 0)},${randomInt(255, 0)},${randomInt(255, 0)})`;
+  `rgb(${randomInt(0, 255)},${randomInt(0, 255)},${randomInt(0, 255)})`;
 console.log(randomColor());
 //
 // now to ADD EVENT LISTENERS TOO to the elements
-document.querySelector(`.nav__link`).addEventListener();
+// when we use the THIS keyword in ADDEVENTLISTERNER
+// the THIS keyword always points to the element the ADDEVENTLISTENER is called on
+// so understand this in 3 phases,
+// sabse chota bacha is features wala element
+// uska baap is navigation links
+// uska baap is the full navigation bar
+// so if you click sabse chota bacha, then all parents are listening too
+// but if you click a parent like all navigation links, then bacha ka eventlistener is NOT ACTIVATED
+//
+// e.target is a way to the find out where the EVENT TAKES PLACE
+// e.currentTarget is a way to find out WHERE was this event ATTACHED - to which ELEMENT
+//
+// also notice that the THIS keyword also points to the same ELEMENT as the currentTarget
+//
+// we can ALSO STOP the EVENT PROPAGATION
+// the way to do this is e.stopPropogation()
+// in this case, the target event stops the propagation from TRAVELLING UP
+// GENERALLY YOU SHOULD NOT NOT NOT STOP EVENT PROPAGATION
+// IT IS BAD BAD BAD PRACTISE
+//
+// PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+// PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+// PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+// PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+// PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+//
+// ADDEVENTLISTNER - is always listening for events which it is assigned
+// BUT they also KEEP listening for any BUBLING UP events from the CHILD elements
+//
+// ADDEVENTLISTENER - the default way this works is that it pays attension to the EVENT only in BUBLING PHASE
+// but what about the CAPTURING phase
+// it is generally not important to us
+// BUT we can make ADDEVENTLISTENER be listening to events even in the CAPTURING PHASE by using the THIRD PARAMETER of it
+// ADDEVENTLISTNER -
+// syntax
+// element.addEventListener('click', function(){}, true)
+// the last TRUE in the above statement makes ADDEVENTLISTENER basically also LISTEN for events in the CAPTURING PHASE
+// the default is FALSE so we can write false or not write anything at all, both mean the same shizz
+
+document.querySelector(`.nav__link`).addEventListener('click', function (e) {
+  this.style.backgroundColor = randomColor();
+  console.log('CHAL RAHA HAI LISTENER BENCHOD1', e.target, e.currentTarget);
+  console.log(e.currentTarget === this);
+  //e.stopPropagation();
+});
+
+document.querySelector(`.nav__links`).addEventListener('click', function (e) {
+  this.style.backgroundColor = randomColor();
+  console.log(
+    'CHAL RAHA HAI LISTENER BENCHOD2 - CONTAINER BSDK',
+    e.target,
+    e.currentTarget
+  );
+  console.log(e.currentTarget === this);
+});
+
+document.querySelector(`.nav`).addEventListener(
+  'click',
+  function (e) {
+    this.style.backgroundColor = randomColor();
+    console.log(
+      'CHAL RAHA HAI LISTENER BENCHOD3 - FULL NAV BAR',
+      e.target,
+      e.currentTarget
+    );
+    console.log(e.currentTarget === this);
+  },
+  false
+);
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//////////////////////////////////   Lecture 19
+//
+//
+//
