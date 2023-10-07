@@ -751,7 +751,7 @@ document.querySelector(`.nav`).addEventListener(
 //
 //
 //
-//////////////////////////////////   Lecture 19
+//////////////////////////////////   Lecture 192 - EVENT BUBLING for IMPLEMENTING PAGE NAVIGATION
 //
 //
 //
