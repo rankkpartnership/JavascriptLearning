@@ -797,6 +797,13 @@ setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
 // //
 // //
 // //
+// // so in IMPORTANT thing about event delegation is that we can use it to handle events for elements which may not exist
+// // like when we load a new webpage, some buttons may be appearing dynamically
+// // hence since those elements dont exist, we cannot assign ADDEVENTLISTENER to them
+// // samjha gandu? thats why EVENT DELEGATION using the concept of BUBLING from child all the way up to parents
+// //
+// //
+// //
 // // so you can see, that we got the nodelist using query selector first
 // // then on the nodelist we called for each, so it went to each of its loops and attached the EVENT LISTENER
 // // but you can see there are 3 iterations hence its easy
