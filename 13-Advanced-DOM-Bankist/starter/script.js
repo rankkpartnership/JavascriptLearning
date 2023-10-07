@@ -31,8 +31,31 @@ document.addEventListener('keydown', function (e) {
 });
 //
 //
+// SCROLLING - FOR LEARN MORE BUTTON
+const btnScrollTo = document.querySelector('.btn--scroll-to');
+const section1 = document.querySelector('#section--1');
+
+btnScrollTo.addEventListener('click', function (e) {
+  const s1Coords = section1.getBoundingClientRect();
+  //console.log(e.target.getBoundingClientRect());
+  const btnCoords = e.target.getBoundingClientRect();
+  console.log(s1Coords);
+  console.log(btnCoords);
+  console.log(
+    'x/y positions are gandu',
+    window.pageXOffset,
+    window.pageYOffset
+  );
+  console.log(
+    'document height and width ',
+    document.documentElement.clientHeight,
+    document.documentElement.clientWidth
+  );
+
+  section1.scrollIntoView({ behavior: 'smooth' });
+});
 //
-//
+////
 //
 //
 //////////////////////////////////   FINISH ////
@@ -442,74 +465,74 @@ logo.classList.contains('d'); // not .includes() like used in ARRAYS
 //
 //
 //////////////////////////////////   Lecture 188 ///// Implementing Smooth Scrolling in BANKIST APP
-//
-//
-//
-//
-// we are able to get co ordinates of different things located on the page
-// this gets used in scrolling
-// so using the document element and the client element we can use methods to get co ordinates of exactly where they are located
-// some importanat methods are  -
-// .getBoundingClientReact()
-// window.pageXOffset
-// window.pageYOffset
-// document.documentElement.clientHeight
-// document.documentElement.clientWidth
-// understand what all these return, they can help you navigate ina really cool way
-//
-//
-const btnScrollTo = document.querySelector('.btn--scroll-to');
-const section1 = document.querySelector('#section--1');
+// //
+// //
+// //
+// //
+// // we are able to get co ordinates of different things located on the page
+// // this gets used in scrolling
+// // so using the document element and the client element we can use methods to get co ordinates of exactly where they are located
+// // some importanat methods are  -
+// // .getBoundingClientReact()
+// // window.pageXOffset
+// // window.pageYOffset
+// // document.documentElement.clientHeight
+// // document.documentElement.clientWidth
+// // understand what all these return, they can help you navigate ina really cool way
+// //
+// //
+// const btnScrollTo = document.querySelector('.btn--scroll-to');
+// const section1 = document.querySelector('#section--1');
 
-btnScrollTo.addEventListener('click', function (e) {
-  const s1Coords = section1.getBoundingClientRect();
-  //console.log(e.target.getBoundingClientRect());
-  const btnCoords = e.target.getBoundingClientRect();
-  console.log(s1Coords);
-  console.log(btnCoords);
-  console.log(
-    'x/y positions are gandu',
-    window.pageXOffset,
-    window.pageYOffset
-  );
-  console.log(
-    'document height and width ',
-    document.documentElement.clientHeight,
-    document.documentElement.clientWidth
-    // please remember that client height and with EXCLUDE the scroll BOX
-    // the client height and width is THAT ONLY which is available for the content on the webpage
-    // and scroll box in not included in the website CONTENT
-  );
-  //
-  // SCROLLING
-  // function syntax && its a GLOBAL function
-  // --- .scrollTo(leftPosition,topPosition)
-  // we can also pass an OBJECT into this function for better working
-  // syntax for OBJECT PASSING -
-  // .scrollTo({left:       , top:    , behaviour: 'smooth' }})
-  // window.scrollTo(
-  //   s1Coords.left + window.pageXOffset,
-  //   s1Coords.top + window.pageYOffset
-  // );
+// btnScrollTo.addEventListener('click', function (e) {
+//   const s1Coords = section1.getBoundingClientRect();
+//   //console.log(e.target.getBoundingClientRect());
+//   const btnCoords = e.target.getBoundingClientRect();
+//   console.log(s1Coords);
+//   console.log(btnCoords);
+//   console.log(
+//     'x/y positions are gandu',
+//     window.pageXOffset,
+//     window.pageYOffset
+//   );
+//   console.log(
+//     'document height and width ',
+//     document.documentElement.clientHeight,
+//     document.documentElement.clientWidth
+//     // please remember that client height and with EXCLUDE the scroll BOX
+//     // the client height and width is THAT ONLY which is available for the content on the webpage
+//     // and scroll box in not included in the website CONTENT
+//   );
+//   //
+//   // SCROLLING
+//   // function syntax && its a GLOBAL function
+//   // --- .scrollTo(leftPosition,topPosition)
+//   // we can also pass an OBJECT into this function for better working
+//   // syntax for OBJECT PASSING -
+//   // .scrollTo({left:       , top:    , behaviour: 'smooth' }})
+//   // window.scrollTo(
+//   //   s1Coords.left + window.pageXOffset,
+//   //   s1Coords.top + window.pageYOffset
+//   // );
 
-  // window.scrollTo({
-  //   left: s1Coords.left + window.pageXOffset,
-  //   top: s1Coords.top + window.pageYOffset,
-  //   behavior: 'smooth',
-  // });
-  //
-  //
-  //modern way of doing shit
-  // funtion syntax --
-  // .scrollIntoView({})
-  // elementToWhichScrollMustHappen.scrollIntoView({behvious:'smooth'})
-  section1.scrollIntoView({ behavior: 'smooth' });
-});
-//
-//
-//
-//
-//
+//   // window.scrollTo({
+//   //   left: s1Coords.left + window.pageXOffset,
+//   //   top: s1Coords.top + window.pageYOffset,
+//   //   behavior: 'smooth',
+//   // });
+//   //
+//   //
+//   //modern way of doing shit
+//   // funtion syntax --
+//   // .scrollIntoView({})
+//   // elementToWhichScrollMustHappen.scrollIntoView({behvious:'smooth'})
+//   section1.scrollIntoView({ behavior: 'smooth' });
+// });
+// //
+// //
+// //
+// //
+// //
 //////////////////////////////////   FINISH ////
 //
 //
@@ -752,6 +775,7 @@ document.querySelector(`.nav`).addEventListener(
 //
 //
 //////////////////////////////////   Lecture 192 - EVENT BUBLING for IMPLEMENTING PAGE NAVIGATION
+//
 //
 //
 //
