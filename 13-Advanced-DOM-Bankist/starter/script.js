@@ -600,19 +600,19 @@ document
 //
 //
 // ther is a way to remove EVENT HANDLERS so they they function ONLY ONCE
-const h1 = document.querySelector('h1');
+const hh1 = document.querySelector('h1');
 
 const testing1 = function (e) {
   alert('from remoev wala method: test kar raha hu KAAM CHOR BEN CHOR');
   //h1.removeEventListener('mouseenter', testing1);
 };
-h1.addEventListener('mouseenter', testing1);
+hh1.addEventListener('mouseenter', testing1);
 //
 // the removing an an event listener does not need to be in that particular function
 // we can use a timer and place it in that also
 // so if event isnt trigger in certain time then it will be removed
 
-setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
+setTimeout(() => hh1.removeEventListener('mouseenter', testing1), 5000);
 //
 //
 // another way to handle an event is using the HTML ATTRIBUTE
@@ -869,6 +869,154 @@ setTimeout(() => h1.removeEventListener('mouseenter', testing1), 5000);
 //
 //
 //////////////////////////////////   Lecture 193 - DOM TRAVERSING
+//
+//
+//
+//
+// dom traversing is like walking  the DOM
+// basically you can select an ELEMENT BASED ON ANOTHER ELEMENT
+// this is PIMP
+// cause sometimes we have to select an element RELATIVE to another element
+// for example, a DIRECT CHILD or a DIRECT PARENT element
+//
+//
+// sometimes we dont know the DOM TREE at the start of RUB TIME
+// hence DOM TRAVERSING is pimp
+// and you can read notes about it bsdk
+//
+// we start with selecting the header and exploring all elements realted to it
+
+const h1 = document.querySelector('h1');
+
+// going downwards - CHILD REALTED METHODS
+console.log(h1.querySelectorAll('.highlight'));
+// so queryselector selects all the elements which have the HIGHLIGHT CLASS
+// This way QUERYSELECTORALL will go down as ddep as it needs to FIND ITS CHILD
+// so it doesnt matter how deep the ELEMENT is
+console.log(h1.childNodes);
+// so we already know nodes can be anything - TEXT, COMMENTS , ELEMENTS,
+// .childNodes - gives us a list of all the nodes below the selected ELEMENT
+console.log(h1.children);
+// .children - ONLY gives us all the HTML elements present
+// rememeber this is a LIVE list
+// so it will keep updating itself when you delete or remove elements
+// ALWAYS remember that this works ONLY for its DIRECT CIHLDREN
+//
+console.log(h1.firstElementChild);
+//h1.firstElementChild();
+//console.log(h1.firstElementChild());
+h1.firstElementChild.style.color = 'red';
+// so this selects the first child element
+// in this method, we can set a parameter for our CSS file,
+//  so here are SETTING the text color using .style and . color
+// samjha chutiye
+h1.lastElementChild.style.color = 'blue';
+// same concept as before, but color coded is BLUE
+//
+//
+// going upwards -  PARENT REALTED NODES
+//
+//
+console.log(h1.parentNode);
+// same like above, here they RETURN the entire NODE list
+// this is the same as childNode
+// check and see what this returns asswipe
+// please understand on this, the thing returned is a NODE
+console.log(h1.parentElement);
+// same as childElement and it RETURNS
+// please understand even this returns a NODE
+// but in real life, we do NEED a PARENT ELEMENT that  is NOTT NOT NOT a DIRECT PARENT
+// in other words we will need to FIND a PARENT ELEMENT no matter how far it is in the DOM TREE
+// for this we have the CLOSEST method
+//
+//
+//
+// CLOSEST METHOD
+// so imagine, that we have MULTIPLE ELEMENTS with the CLASS of HEADER
+// and we wanted to find the ELEMENT that was a PARENT element of H1
+// so its like finding lots of parents with the class HEADER but benchod you want to find ki H1 ka baap kon hai
+// got it
+//
+//
+// .closest('nameOfElementClosestToParent')
+// so the closest method-- RECEIVES A QUERY STRING just like QUERYSELECTOR and QUERYSELECTORALL (querySelector('nameOfElement')) & (querySelectorAll(''nameOfElement''))
+// so think of it this way, that through using the CLOSEST method you are able to select an ELEMENT and then you can do TASKS on the element like change its backgroundColor/ change STYLE/ ADDorCHANGE background image
+// see gandu for an example below -
+// h1.closest('.header').style.background = 'blue';
+// now pay attension
+// the right side of the equal to, DOES not necessarily have to be a color, it can be a CSS VARIABLE
+// waht is a CSS VARIABLE - it is like a definition of a color or a gradient or a shade or something stuff like that, which has its OWN syntax of writing shit
+// CSS variables are also known as CUSTOM PROPERTIES
+// the way to write a CSS VARIABLE
+// 'var(--nameOfColor)'
+// example - 'var(--primary-color)' (no space between var and bracket for name of color)
+// what is written inside the brackets is basically the name given by us only when writing the CSS code
+//
+// given below is example of using gradient
+h1.closest('.header').style.background = 'var(--gradient-secondary)';
+// so using closest, we are calling the element that is closest to it
+// so if we call closest on from H1 on H1 itself, it will RETURN itself
+h1.closest('h1').style.background = 'green';
+// so look at this VERY CLOSELY
+// using closest, if we want to find class we use .
+// if we want to find element we dont use .
+// new shit to learn bitch
+//
+// so closest is the opposite of QUERY SELCTOR
+// becasue query selector finds children no matter how deep in the DOM TREE
+// and CLOSEST finds parents and also no matter HOW FAR UP IN THE DOM TREE
+//
+//
+//
+//
+// GOING SIDEWAYS - TO FIND BROTHERS AND SISTERS OR CALLED SIBLINGS
+// SO IN JAVASCRIPT WE CAN ONLY ACCESS THE IMMEDIATE SIBLINGS, WHICH BASICALLY MEANS THE PREVIOUS AND THE NEXT ONE
+// it just doesnt allow you to search more
+console.log(h1.previousElementSibling);
+console.log(h1.nextElementSibling);
+//
+// please understand why H1's previous element sibling is NULL
+// and also why H1's nextElementSibling is h4
+// go the the elements section of inspecting a page, and have a detailed look and open the header__title ka class and see how h1 is first baby, h4 is second baby, hence we navigate the DOM TREE accordingly
+//
+// please understand that these methods return ELEMENTs, but we can also use methods to return NODES
+// NODE returning wala methods are given below
+//
+console.log(h1.previousSibling);
+console.log(h1.nextSibling);
+// most of the time we are going to work with elements
+// but again really understand why the previous and the next sibling is text
+//
+// there are also methods to GET ALL THE SIBLINGS
+// given below chomu
+//
+// the way to get all the siblings, is first go up the parent and then ask for all the childrent
+// and you can club that shit together
+// so check out how to get all the siblings
+console.log(h1.parentElement.children);
+// keep in mind that the element of which you are trying to get all the siblings will definately include itself
+// understand that using these we get an HTML list
+// which is not an array BUT its is ITERABLE
+// and we know we can loop over ITERABLES
+// so you can use spread operator to put all of it IN an array and then loop over the arrays using different ARRAY methods like forEAch
+[...h1.parentElement.children].forEach(function (el) {
+  if (el !== h1) {
+    el.style.transform = 'scale(0.5)';
+  }
+});
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//////////////////////////////////   Lecture 19
 //
 //
 //
