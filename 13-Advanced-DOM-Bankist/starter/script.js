@@ -73,7 +73,39 @@ document.querySelector('.nav__links').addEventListener('click', function (e) {
     console.log(id);
   }
 });
+//
+// building a tab componenet
+// selecting all the required elements
+const tabs = document.querySelectorAll('.operations__tab');
+const tabsContainer = document.querySelector('.operations__tab-container');
+const tabsContent = document.querySelectorAll('.operations__content');
+//
+// now we do the functionality by adding event handlers to the buttons
+tabs.forEach(t =>
+  t.addEventListener('click', () => console.log('potty TAB clicker bhosidike'))
+);
+//
+tabsContainer.addEventListener('click', function (e) {
+  const clicked = e.target.closest('.operations__tab');
+  // console.log(clicked);
 
+  // guard clause, this says if clicked doesnt exist, then exit this function immediately
+  if (!clicked) return;
+
+  // removing active class from TABS
+  tabs.forEach(t => t.classList.remove('operations__tab--active'));
+  // removing active class from tabs CONTENT
+  tabsContent.forEach(c => c.classList.remove('operations__content--active'));
+
+  // active tab
+  clicked.classList.add('operations__tab--active');
+
+  // activate tabbed content
+  // console.log(clicked.dataset.tab);
+  document
+    .querySelector(`.operations__content--${clicked.dataset.tab}`)
+    .classList.add('operations__content--active');
+});
 //
 //
 //////////////////////////////////   FINISH ////
@@ -1017,19 +1049,67 @@ console.log(h1.parentElement.children);
 //
 //
 //////////////////////////////////   Lecture 194 - Building a Tabbed Componenet
-//
-//
-//
-//
-//
-//
-//
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// // building a tab componenet
+// // selecting all the required elements
+// const tabs = document.querySelectorAll('.operations__tab');
+// const tabsContainer = document.querySelector('.operations__tab-container');
+// const tabsContent = document.querySelectorAll('.operations__content');
+// //
+// // now we do the functionality by adding event handlers to the buttons
+// // mkl bkl
+// //
+// // this is gaandu way of doing things cause, in this if there were more tabs, the call back function would be called that many more times and its wasting computer resources
+// tabs.forEach(t =>
+//   t.addEventListener('click', () => console.log('potty TAB clicker bhosidike'))
+// );
+// //
+// // this is the better way to do shizz
+// // we will be smart and USE EVENT DELEGATION
+// // remember the DOM, and how you use MOTHER FATHER BROTHER SISTER TO FIND ELEMENTS AND NODES
+// // remember html list and dom tree
+// //
+// // to use EVENT DELEGATION, we have to attach the event handler onto the PARENT of ALL the elements we are interested in
+// // toh socho tabs componenet ka baap kon - tabs container
+// //
+// // here on the button there is a span element which is baby of the operations button element
+// // so a way to fix this, we call the method - CLOSEST
+// // this method searches up the DOM tree to find the parent with the name operations tab
+// // and if the closest parents tab of operations tab is the element itself then it will return that element
+// tabsContainer.addEventListener('click', function (e) {
+//   const clicked = e.target.closest('.operations__tab');
+//   // console.log(clicked);
 
-//
-//
-//
-//
-//
+//   // guard clause, this says if clicked doesnt exist, then exit this function immediately
+//   if (!clicked) return;
+
+//   // removing active class from TABS
+//   tabs.forEach(t => t.classList.remove('operations__tab--active'));
+//   // removing active class from tabs CONTENT
+//   tabsContent.forEach(c => c.classList.remove('operations__content--active'));
+
+//   // active tab
+//   clicked.classList.add('operations__tab--active');
+
+//   // activate tabbed content
+//   // console.log(clicked.dataset.tab);
+//   document
+//     .querySelector(`.operations__content--${clicked.dataset.tab}`)
+//     .classList.add('operations__content--active');
+// });
+// //
+// //
+// //
+// //
+// //
+// //
+// //
 //////////////////////////////////   FINISH ////
 //
 //
