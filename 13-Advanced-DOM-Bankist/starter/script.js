@@ -81,9 +81,9 @@ const tabsContainer = document.querySelector('.operations__tab-container');
 const tabsContent = document.querySelectorAll('.operations__content');
 //
 // now we do the functionality by adding event handlers to the buttons
-tabs.forEach(t =>
-  t.addEventListener('click', () => console.log('potty TAB clicker bhosidike'))
-);
+// tabs.forEach(t =>
+//   t.addEventListener('click', () => console.log('potty TAB clicker bhosidike'))
+// );
 //
 tabsContainer.addEventListener('click', function (e) {
   const clicked = e.target.closest('.operations__tab');
