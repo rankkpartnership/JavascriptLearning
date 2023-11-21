@@ -8,7 +8,19 @@ const btnCloseModal = document.querySelector('.btn--close-modal');
 const btnsOpenModal = document.querySelectorAll('.btn--show-modal');
 const btnScrollTo = document.querySelector('.btn--scroll-to');
 const section1 = document.querySelector('#section--1');
+const sectionNode = document.querySelectorAll('.section');
+const headerNodeAll = document.querySelectorAll('.header');
+const elementID = document.getElementById('section--1');
+const allButtons = document.getElementsByTagName('button');
+const allClass = document.getElementsByClassName('btn');
+const h1 = document.querySelector('h1');
+const header = document.querySelector('.header');
+const message = document.createElement('div');
 
+//
+//
+//
+//
 // Modal window
 const openModal = function (e) {
   e.preventDefault();
@@ -33,28 +45,45 @@ document.addEventListener('keydown', function (e) {
 });
 //
 //
+//
+// cookies header message pop up
+message.classList.add('cookie-message');
+message.innerHTML =
+  'we use this for better functionality and gandugiri. <button class="btn btn--close-cookie">Got It BEHENCHOD</button>';
+header.prepend(message);
+//
+// closing the pop cookies once clicked
+document
+  .querySelector('.btn--close-cookie')
+  .addEventListener('click', function () {
+    message.remove();
+    console.log('yeh dekh bhosada ho gaya');
+  });
+//
+//
 
+//
+//
 // SCROLLING - FOR LEARN MORE BUTTON
 btnScrollTo.addEventListener('click', function (e) {
   const s1Coords = section1.getBoundingClientRect();
   //console.log(e.target.getBoundingClientRect());
   const btnCoords = e.target.getBoundingClientRect();
-  console.log(s1Coords);
-  console.log(btnCoords);
-  console.log(
-    'x/y positions are gandu',
-    window.pageXOffset,
-    window.pageYOffset
-  );
-  console.log(
-    'document height and width ',
-    document.documentElement.clientHeight,
-    document.documentElement.clientWidth
-  );
+  // console.log(s1Coords);
+  // console.log(btnCoords);
+  // console.log(
+  //   'x/y positions are gandu',
+  //   window.pageXOffset,
+  //   window.pageYOffset
+  // );
+  // console.log(
+  //   'document height and width ',
+  //   document.documentElement.clientHeight,
+  //   document.documentElement.clientWidth
+  // );
 
   section1.scrollIntoView({ behavior: 'smooth' });
 });
-//
 //
 //
 // SCROLLING FOR NAVIGATION LINKS
@@ -63,16 +92,18 @@ btnScrollTo.addEventListener('click', function (e) {
 //
 document.querySelector('.nav__links').addEventListener('click', function (e) {
   e.preventDefault();
-  console.log(e.target);
+  //console.log(e.target);
   //
   // MATCHING STRATEGY
   if (e.target.classList.contains('nav__link')) {
-    console.log('potty');
+    // console.log('potty');
     const id = e.target.getAttribute('href');
+    //console.log(id, 'hadd potty and tatty');
     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
-    console.log(id);
+    //console.log(id);
   }
 });
+//
 //
 // building a tab componenet
 // selecting all the required elements
@@ -108,6 +139,32 @@ tabsContainer.addEventListener('click', function (e) {
 });
 //
 //
+//
+// Nav Bar HOVERING -
+// ANIMATION FADE OUT
+const nav = document.querySelector('.nav');
+const hoverHandler = function (e) {
+  if (e.target.classList.contains('nav__link')) {
+    const link = e.target;
+    // console.log(link);
+    // console.log('tatty too tatty three tatty youuuu');
+    const siblings = link.closest('.nav').querySelectorAll('.nav__link');
+    const logo = link.closest('.nav').querySelector('img');
+    siblings.forEach(el => {
+      if (el !== link) {
+        el.style.opacity = this;
+      }
+    });
+    logo.style.opacity = this;
+  }
+};
+
+nav.addEventListener('mouseover', hoverHandler.bind(0.5));
+nav.addEventListener('mouseout', hoverHandler.bind(1));
+//
+//
+//
+
 //////////////////////////////////   FINISH ////
 //
 //
@@ -201,21 +258,23 @@ tabsContainer.addEventListener('click', function (e) {
 //
 // lets learn some bull shizz
 // documentElement - is a property that can be called on a DOCUMENT element, and it returns the entire ELEMENT
-console.log(document.documentElement);
+// console.log(document.documentElement);
 // document.head will return the header ELEMENTS
-console.log(document.head);
+//
+// console.log(document.head);
 // document.body will return the body ELEMENTS
-console.log(document.body);
+//
+// console.log(document.body);
 // for the properties above, you DONT need a SELECTOR
 // but  for ALL other elements we NEED a SELECTOR
 //
 // as you can see, this returns the NODE LIST
 // const headerNode = document.querySelector('.header');
-const sectionNode = document.querySelectorAll('.section');
+// const sectionNode = document.querySelectorAll('.section');
 //console.log(headerNode);
-const headerNodeAll = document.querySelectorAll('.header');
-console.log(headerNodeAll);
-console.log(sectionNode);
+// const headerNodeAll = document.querySelectorAll('.header');
+// console.log(headerNodeAll);
+// console.log(sectionNode);
 // as you can see above, we can STORE THE ELEMENT into a variable
 // querySelector - selects the first occurance of a NODE with that name
 // querySelectorAll - selects ALL the NODES with that name
@@ -223,15 +282,15 @@ console.log(sectionNode);
 //
 // another way - getElementById('')
 // we DONT need a SELECTOR  ====== .
-const elementID = document.getElementById('section--1');
-console.log(elementID);
+// const elementID = document.getElementById('section--1');
+//console.log(elementID);
 //
 //
 // another way - getElementsByTagName('')
 // we can use this to get all tags with buttons etc...
 // here also after the syntax for the method you DONT need a SELECTOR ===== .
-const allButtons = document.getElementsByTagName('button');
-console.log(allButtons);
+// const allButtons = document.getElementsByTagName('button');
+// console.log(allButtons);
 //
 // there is a BIG difference - when you GET an element by ID and by TAG
 // TAG returns the HTML COLLECTION
@@ -246,8 +305,8 @@ console.log(allButtons);
 // another way - getElementByClassName('')
 // here again you DONT need the SELECTOR
 // this also returns an HTML COLLECTION
-const allClass = document.getElementsByClassName('btn');
-console.log(allClass);
+// const allClass = document.getElementsByClassName('btn');
+// console.log(allClass);
 //
 //
 //
@@ -290,19 +349,19 @@ console.log(allClass);
 // this will return a DOM element
 // this we can store in a variable
 // const newElement = document.createElement('ganduTag');
-const newElement = document.createElement('ganduTag');
-console.log(newElement);
-// this just creates a DOM OBJECT which is currently NOT ANYWHERE in the DOM
-// all this is a DOM OBJECT and we can now do something ON it BUTTTTTTTT it is not YET in the DOM itself
-// if we want to insert it into the PAGE we have to do it ourselves or PROGRAMMATICALLY
-//
-// if we call querySelector on the element which is stored in a variable, then it becomes a DOM element in the webpage and we can call methods on it
-//
-// so now this is basically an object, so we can use it like a variable and call methods on it
-// methods like classList()
-// and using classList then we can ADD or DELETE classes also
-newElement.classList.add('testingGanduClass');
-console.log(newElement);
+// const newElement = document.createElement('ganduTag');
+// console.log(newElement);
+// // this just creates a DOM OBJECT which is currently NOT ANYWHERE in the DOM
+// // all this is a DOM OBJECT and we can now do something ON it BUTTTTTTTT it is not YET in the DOM itself
+// // if we want to insert it into the PAGE we have to do it ourselves or PROGRAMMATICALLY
+// //
+// // if we call querySelector on the element which is stored in a variable, then it becomes a DOM element in the webpage and we can call methods on it
+// //
+// // so now this is basically an object, so we can use it like a variable and call methods on it
+// // methods like classList()
+// // and using classList then we can ADD or DELETE classes also
+// newElement.classList.add('testingGanduClass');
+// console.log(newElement);
 //
 //
 // so we try to use innerHTML() function to insert an HTML tag into the class, and when this happens, it will reflect onto our DOM
@@ -312,19 +371,19 @@ console.log(newElement);
 // 3) attach element to something in the DOM
 // 4) and it will update
 //
-//
-const header = document.querySelector('.header');
-const message = document.createElement('div');
-message.classList.add('cookie-message');
-message.innerHTML =
-  'we use this for better functionality and gandugiri. <button class="btn btn--close-cookie">Got It BEHENCHOD</button>';
-// so now we have the HTML tag in the ELEMENT, now we just have to ATTACH it to the DOM
-console.log(message);
-//
-// using prepend, the ELEMENT is added to the top of the classes
-// syntax - elementName.prepend(theElementToBeAdded)
-header.prepend(message);
-// header.append(message);
+// //
+// const header = document.querySelector('.header');
+// const message = document.createElement('div');
+// message.classList.add('cookie-message');
+// message.innerHTML =
+//   'we use this for better functionality and gandugiri. <button class="btn btn--close-cookie">Got It BEHENCHOD</button>';
+// // so now we have the HTML tag in the ELEMENT, now we just have to ATTACH it to the DOM
+// // console.log(message);
+// //
+// // using prepend, the ELEMENT is added to the top of the classes
+// // syntax - elementName.prepend(theElementToBeAdded)
+// header.prepend(message);
+// // header.append(message);
 
 // so when you use .prepend() - the element is added FIRST CHILD the Element Selected
 // so when you use .prepend() - the element is added LAST CHILD the Element Selected
@@ -361,12 +420,12 @@ header.prepend(message);
 // .remove(elementToBeRemoved) syntax
 // now when are trying to delete elements, we have to make sure that it can be selected
 // we are able to delete message - because it is in memory HEAP as it is stored in a variable
-document
-  .querySelector('.btn--close-cookie')
-  .addEventListener('click', function () {
-    message.remove();
-    console.log('yeh dekh bhosada ho gaya');
-  });
+// document
+//   .querySelector('.btn--close-cookie')
+//   .addEventListener('click', function () {
+//     message.remove();
+//     console.log('yeh dekh bhosada ho gaya');
+//   });
 // this .remove() method is naya
 // earlier people would have to do DOM TRAVERSAL and select the parents and then remove child
 // purana use to look like this -
@@ -632,19 +691,19 @@ document
 //
 //
 // ther is a way to remove EVENT HANDLERS so they they function ONLY ONCE
-const hh1 = document.querySelector('h1');
+//const hh1 = document.querySelector('h1');
 
-const testing1 = function (e) {
-  alert('from remoev wala method: test kar raha hu KAAM CHOR BEN CHOR');
-  //h1.removeEventListener('mouseenter', testing1);
-};
-hh1.addEventListener('mouseenter', testing1);
+// const testing1 = function (e) {
+//   alert('from remoev wala method: test kar raha hu KAAM CHOR BEN CHOR');
+//   //h1.removeEventListener('mouseenter', testing1);
+// };
+//h1.addEventListener('mouseenter', testing1);
 //
 // the removing an an event listener does not need to be in that particular function
 // we can use a timer and place it in that also
 // so if event isnt trigger in certain time then it will be removed
 
-setTimeout(() => hh1.removeEventListener('mouseenter', testing1), 5000);
+//setTimeout(() => hh1.removeEventListener('mouseenter', testing1), 5000);
 //
 //
 // another way to handle an event is using the HTML ATTRIBUTE
@@ -918,43 +977,43 @@ setTimeout(() => hh1.removeEventListener('mouseenter', testing1), 5000);
 //
 // we start with selecting the header and exploring all elements realted to it
 
-const h1 = document.querySelector('h1');
+// const h1 = document.querySelector('h1');
 
 // going downwards - CHILD REALTED METHODS
-console.log(h1.querySelectorAll('.highlight'));
+//console.log(h1.querySelectorAll('.highlight'));
 // so queryselector selects all the elements which have the HIGHLIGHT CLASS
 // This way QUERYSELECTORALL will go down as ddep as it needs to FIND ITS CHILD
 // so it doesnt matter how deep the ELEMENT is
-console.log(h1.childNodes);
+// console.log(h1.childNodes);
 // so we already know nodes can be anything - TEXT, COMMENTS , ELEMENTS,
 // .childNodes - gives us a list of all the nodes below the selected ELEMENT
-console.log(h1.children);
+// console.log(h1.children);
 // .children - ONLY gives us all the HTML elements present
 // rememeber this is a LIVE list
 // so it will keep updating itself when you delete or remove elements
 // ALWAYS remember that this works ONLY for its DIRECT CIHLDREN
 //
-console.log(h1.firstElementChild);
+// console.log(h1.firstElementChild);
 //h1.firstElementChild();
 //console.log(h1.firstElementChild());
-h1.firstElementChild.style.color = 'red';
+// h1.firstElementChild.style.color = 'red';
 // so this selects the first child element
 // in this method, we can set a parameter for our CSS file,
 //  so here are SETTING the text color using .style and . color
 // samjha chutiye
-h1.lastElementChild.style.color = 'blue';
+// h1.lastElementChild.style.color = 'blue';
 // same concept as before, but color coded is BLUE
 //
 //
 // going upwards -  PARENT REALTED NODES
 //
 //
-console.log(h1.parentNode);
+// console.log(h1.parentNode);
 // same like above, here they RETURN the entire NODE list
 // this is the same as childNode
 // check and see what this returns asswipe
 // please understand on this, the thing returned is a NODE
-console.log(h1.parentElement);
+// console.log(h1.parentElement);
 // same as childElement and it RETURNS
 // please understand even this returns a NODE
 // but in real life, we do NEED a PARENT ELEMENT that  is NOTT NOT NOT a DIRECT PARENT
@@ -985,10 +1044,10 @@ console.log(h1.parentElement);
 // what is written inside the brackets is basically the name given by us only when writing the CSS code
 //
 // given below is example of using gradient
-h1.closest('.header').style.background = 'var(--gradient-secondary)';
-// so using closest, we are calling the element that is closest to it
-// so if we call closest on from H1 on H1 itself, it will RETURN itself
-h1.closest('h1').style.background = 'green';
+// h1.closest('.header').style.background = 'var(--gradient-secondary)';
+// // so using closest, we are calling the element that is closest to it
+// // so if we call closest on from H1 on H1 itself, it will RETURN itself
+// h1.closest('h1').style.background = 'green';
 // so look at this VERY CLOSELY
 // using closest, if we want to find class we use .
 // if we want to find element we dont use .
@@ -1004,8 +1063,8 @@ h1.closest('h1').style.background = 'green';
 // GOING SIDEWAYS - TO FIND BROTHERS AND SISTERS OR CALLED SIBLINGS
 // SO IN JAVASCRIPT WE CAN ONLY ACCESS THE IMMEDIATE SIBLINGS, WHICH BASICALLY MEANS THE PREVIOUS AND THE NEXT ONE
 // it just doesnt allow you to search more
-console.log(h1.previousElementSibling);
-console.log(h1.nextElementSibling);
+// console.log(h1.previousElementSibling);
+// console.log(h1.nextElementSibling);
 //
 // please understand why H1's previous element sibling is NULL
 // and also why H1's nextElementSibling is h4
@@ -1014,8 +1073,8 @@ console.log(h1.nextElementSibling);
 // please understand that these methods return ELEMENTs, but we can also use methods to return NODES
 // NODE returning wala methods are given below
 //
-console.log(h1.previousSibling);
-console.log(h1.nextSibling);
+// console.log(h1.previousSibling);
+// console.log(h1.nextSibling);
 // most of the time we are going to work with elements
 // but again really understand why the previous and the next sibling is text
 //
@@ -1025,17 +1084,12 @@ console.log(h1.nextSibling);
 // the way to get all the siblings, is first go up the parent and then ask for all the childrent
 // and you can club that shit together
 // so check out how to get all the siblings
-console.log(h1.parentElement.children);
+// console.log(h1.parentElement.children);
 // keep in mind that the element of which you are trying to get all the siblings will definately include itself
 // understand that using these we get an HTML list
 // which is not an array BUT its is ITERABLE
 // and we know we can loop over ITERABLES
 // so you can use spread operator to put all of it IN an array and then loop over the arrays using different ARRAY methods like forEAch
-[...h1.parentElement.children].forEach(function (el) {
-  if (el !== h1) {
-    el.style.transform = 'scale(0.5)';
-  }
-});
 //
 //
 //
@@ -1121,9 +1175,60 @@ console.log(h1.parentElement.children);
 //
 //
 //
+// Menu Fade Animation
+// so when we make the mouse hover over a tabbed componenet, we can add an event listener to do shit
+// but the way a move enters an element it also leaves an element
+// so they always work in a combo
+// mouseEnter - does not let the event bubble
+// mouseover - LETS the event bubble
+// mouseEnter is combo with mouseLeave
+// mouseover is combo with mouseout
+// samjha bsdk
 //
 
+// const nav = document.querySelector('.nav');
+// const hoverHandler = function (e) {
+//   if (e.target.classList.contains('nav__link')) {
+//     const link = e.target;
+//     // console.log(link);
+//     // console.log('tatty too tatty three tatty youuuu');
+//     const siblings = link.closest('.nav').querySelectorAll('.nav__link');
+//     const logo = link.closest('.nav').querySelector('img');
+//     siblings.forEach(el => {
+//       if (el !== link) {
+//         el.style.opacity = this;
+//       }
+//     });
+//     logo.style.opacity = this;
+//   }
+// };
+// nav.addEventListener('mouseover', hoverHandler.bind(0.5));
+// nav.addEventListener('mouseout', hoverHandler.bind(1));
 //
+//
+// the handler function can only take one arguement
+// we use bind method here because what it does is, it RETURNS a new function
+// the arguement we pass into the bind function is put into the function as the arguement and can be referenced by THIS keyword
+//
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//////////////////////////////////   Lecture 196
+//
+//
+//
+//
+//
+
 //
 //
 //
