@@ -1222,7 +1222,7 @@ nav.addEventListener('mouseout', hoverHandler.bind(1));
 //
 //
 //
-//////////////////////////////////   Lecture 196
+//////////////////////////////////   Lecture 196 Sticky Navigation - Implementing - The scroll event
 //
 //
 //
