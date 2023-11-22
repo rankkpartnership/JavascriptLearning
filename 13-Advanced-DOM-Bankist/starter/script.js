@@ -1228,6 +1228,9 @@ nav.addEventListener('mouseout', hoverHandler.bind(1));
 //
 //
 //
+// so this section is important cause it helps you create a navigation bar to stick to the top exactly how you want it on your website
+// the navigation bar also goes transparent of sorts so you can see the shit behind it, looks alright ben chod
+//
 
 //
 //
