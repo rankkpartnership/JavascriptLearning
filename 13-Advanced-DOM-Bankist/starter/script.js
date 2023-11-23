@@ -1227,8 +1227,17 @@ nav.addEventListener('mouseout', hoverHandler.bind(1));
 //
 //
 //
+// this is kinda pimp
+// cause you wanna do this in your shizz
+// the navigation sticks and also becomes like transparent
+// this is called sticky navigation
+// the way we do it, we add the CLASS sticky to the NAV element
+// so if you go in the CSS you can see what sticky navigation does
+// it changes position to fixed and also changes the background color
 //
-
+// there is a ADDEVENTLISTNER like click/mouseenter/mouseover called SCROLL
+// this scroll is called on window and it is TRIGGERED every time someone scrolls
+//
 //
 //
 //
