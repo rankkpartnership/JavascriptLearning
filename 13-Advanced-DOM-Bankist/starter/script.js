@@ -1213,10 +1213,6 @@ nav.addEventListener('mouseout', hoverHandler.bind(1));
 //
 //
 //
-//
-//
-//
-//
 //////////////////////////////////   FINISH ////
 //
 //
@@ -1237,9 +1233,47 @@ nav.addEventListener('mouseout', hoverHandler.bind(1));
 //
 // there is a ADDEVENTLISTNER like click/mouseenter/mouseover called SCROLL
 // this scroll is called on window and it is TRIGGERED every time someone scrolls
+// the scroll event is AVAILABLE on WINDOW
+// syntax window.AddEventListener('scroll', function(e){})
+// lets test this gaandu
+const initialCoords = section1.getBoundingClientRect();
+//console.log(initialCoords);
+window.addEventListener('scroll', function () {
+  if (window.scrollY > initialCoords.top) {
+    nav.classList.add('sticky');
+    nav.style.opacity = 0.5;
+  } else {
+    nav.classList.remove('sticky');
+    nav.style.opacity = 1;
+  }
+  //console.log(window.scrollY);
+  //console.log('kaam karo beti chod');
+});
+//
+// but benchod as you can see the scroll event is FIRED up sooo many times even on the samllest bull shit
+// so your website performance becomes a bitch on an old smart phone
+// so we got to pimp this shit up in the next class
 //
 //
 //
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 19
+//
+//
+//
+//
+
+//
+
 //
 //
 //
