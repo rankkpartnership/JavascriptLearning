@@ -163,6 +163,23 @@ nav.addEventListener('mouseover', hoverHandler.bind(0.5));
 nav.addEventListener('mouseout', hoverHandler.bind(1));
 //
 //
+// Sticky NAVIGATION
+const navSticky = function (entries) {
+  const [entry] = entries;
+  if (entry.intersectionRatio === 0 && !entry.isIntersecting) {
+    nav.classList.add('sticky');
+  } else if (entry.intersectionRatio !== 0 && entry.isIntersecting) {
+    nav.classList.remove('sticky');
+  }
+};
+const navHeight = nav.getBoundingClientRect().height;
+const headerObserver = new IntersectionObserver(navSticky, {
+  root: null,
+  threshold: 0,
+  rootMargin: `-${navHeight}px`,
+});
+headerObserver.observe(header);
+//
 //
 
 //////////////////////////////////   FINISH ////
@@ -1236,19 +1253,22 @@ nav.addEventListener('mouseout', hoverHandler.bind(1));
 // the scroll event is AVAILABLE on WINDOW
 // syntax window.AddEventListener('scroll', function(e){})
 // lets test this gaandu
-const initialCoords = section1.getBoundingClientRect();
-//console.log(initialCoords);
-window.addEventListener('scroll', function () {
-  if (window.scrollY > initialCoords.top) {
-    nav.classList.add('sticky');
-    nav.style.opacity = 0.5;
-  } else {
-    nav.classList.remove('sticky');
-    nav.style.opacity = 1;
-  }
-  //console.log(window.scrollY);
-  //console.log('kaam karo beti chod');
-});
+//
+// actual code that works
+//
+// const initialCoords = section1.getBoundingClientRect();
+// //console.log(initialCoords);
+// window.addEventListener('scroll', function () {
+//   if (window.scrollY > initialCoords.top) {
+//     nav.classList.add('sticky');
+//     nav.style.opacity = 0.5;
+//   } else {
+//     nav.classList.remove('sticky');
+//     nav.style.opacity = 1;
+//   }
+//   //console.log(window.scrollY);
+//   //console.log('kaam karo beti chod');
+// });
 //
 // but benchod as you can see the scroll event is FIRED up sooo many times even on the samllest bull shit
 // so your website performance becomes a bitch on an old smart phone
@@ -1264,16 +1284,117 @@ window.addEventListener('scroll', function () {
 //
 //
 //
-//
-//
 //////////////////////////////////   Lecture 197 - the correct way to do shit - STICKY NAVIGATION
 //
 //
 //
 //
-
+// /// this new technique uses - THE INTERACTION OBSERVER API
+// what is this shizz and why is it helpful bata na bsdk
+// well this API allows our code to basically observe changes to the way a certain TARGET ELEMENT intersects ANOTHER ELEMENT
+// OR the way it intersects the VIEWPORT
+// so now study bandchod
 //
-
+// to use the INTERSECTION OBSERVER API we need to create a new INTERSECTION OBSERVER
+// syntax - new IntersectionObserver(callBackFunction(){} , OBJECTofOptions)
+// we can store this in a variable too
+// samjha
+// const tutu = new IntersectionObserver();
+// now that we have an INTERSECTION OBSERVER we can call a METHOD called OBSERVE on it !! to watch a PARTICULAR ELEMENT
+// const observer = new IntersectionObserver();
+// observer.observe(section1);
+// so lets call the callback function and OBJECT of Options
+//
+//
+// const observerOptions = {};
+// const obsCallBack = function () {};
+//
+// now when we are making the OBJECT -
+// it must have 2 things defined in the object, 1 ROOT 2 THRESHOLD 3 ROOT MARGIN
+// root means like some reference with which our target element will intersect
+// if you set root to null it means the reference is the ENTIRE VIEW PORT
+// and threshold is what percentage of the element must intersect (with the root element) and THEN the CALLBACK function is called
+// we can have an array of thresholds here
+// so REMEMBER the callback function is triggered everytime our root is intersecting with our target event
+// like while root is null,
+// then the target element ENTERING the view PORT and LEAVING the VIEWPORT
+// so its triggered twice
+// ROOT MARGIN
+// this is the margin before our TARGET ELEMENT before the threshold intersects
+// root margin is always written in pixels and the unit needs to be specified
+// but we shuold alwyas get this dynamically as we will always make a RESPONSIVE sight
+// and size of elements keeps changing
+// samjha chomu
+//
+// now the call back function
+// we have to PASS 2 PARAMETERS into the callBack function
+// first parameter is entries & and second is the observer itself
+// what do these mean gandu
+// entries is an ARRAY of THRESHOLD ENTRIES that was set in the Object of OPTIONS
+// so now on entries, we can call forEach method to loop over it and see what it gives us with console log
+// but when you look yuo will see an entry when then intersectionRatio is what you set in the Object Options
+// got it bhosadchod
+// and
+// fuck off
+//
+// so now to implement this in our code, we want the header(NAVIGATION BAR) to become sticky as soon as it outside the VIEWPORT
+// our target element becomes HEADER
+// the callback function we can use all the bull shit we did above to make the header sticky
+// also reverse, as soon as it is entering the view port we will need to undo the sticky ness
+// now we know css has a class called sticky
+// so we have to add and remove it
+//
+// //
+// const observerOptions = {
+//   root: null,
+//   threshold: [0, 0.2],
+// };
+// const obsCallBack = function (entries, observer) {
+//   entries.forEach(function (entry) {
+//     console.log(entry);
+//   });
+// };
+// const observer = new IntersectionObserver(obsCallBack, observerOptions);
+// observer.observe(section1);
+// //
+//
+//
+//
+// const navSticky = function (entries) {
+//   const [entry] = entries;
+//   if (entry.intersectionRatio === 0 && !entry.isIntersecting) {
+//     nav.classList.add('sticky');
+//     console.log(entry);
+//     console.log('adding sticky class and false intersection and 0 ratio');
+//   } else if (entry.intersectionRatio !== 0 && entry.isIntersecting) {
+//     nav.classList.remove('sticky');
+//     console.log('REMOVING sticky class and true intersection and NOT 0 ratio');
+//     console.log(entry);
+//   }
+// };
+// const navHeight = nav.getBoundingClientRect().height;
+// console.log(navHeight);
+// const headerObserver = new IntersectionObserver(navSticky, {
+//   root: null,
+//   threshold: 0,
+//   rootMargin: `-${navHeight}px`,
+// });
+// headerObserver.observe(header);
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 19
+//
+//
+//
 //
 //
 //
