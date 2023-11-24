@@ -1266,7 +1266,7 @@ window.addEventListener('scroll', function () {
 //
 //
 //
-//////////////////////////////////   Lecture 19
+//////////////////////////////////   Lecture 197 - the correct way to do shit - STICKY NAVIGATION
 //
 //
 //
