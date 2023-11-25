@@ -1391,10 +1391,13 @@ headerObserver.observe(header);
 //
 //
 //
-//////////////////////////////////   Lecture 19
+//////////////////////////////////   Lecture 198 - INTERSECTION OBSERVER API EXAMPLE
+// in this we will REVEAL elements on scroll
 //
 //
 //
+//
+
 //
 //
 //
