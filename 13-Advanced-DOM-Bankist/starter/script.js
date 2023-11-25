@@ -181,7 +181,28 @@ const headerObserver = new IntersectionObserver(navSticky, {
 headerObserver.observe(header);
 //
 //
+//
+// Sliding ELEMENTS ON SCROLL
+//
+//
+const elementRevealFunction = function (entries, observer) {
+  const [entry] = entries;
+  if (!entry.isIntersecting) return;
+  entry.target.classList.remove('section--hidden');
+  observer.unobserve(entry.target);
+};
 
+const sectionOberserver = new IntersectionObserver(elementRevealFunction, {
+  root: null,
+  threshold: 0.15,
+});
+const sectionsAll = document.querySelectorAll('.section');
+sectionsAll.forEach(function (section) {
+  section.classList.add('section--hidden');
+  sectionOberserver.observe(section);
+});
+//
+//
 //////////////////////////////////   FINISH ////
 //
 //
@@ -1392,12 +1413,45 @@ headerObserver.observe(header);
 //
 //
 //////////////////////////////////   Lecture 198 - INTERSECTION OBSERVER API EXAMPLE
-// in this we will REVEAL elements on scroll
+//
+//
+//
+// in this we will REVEAL elements on scroll not the images
+// the sections slide in whenever they are approaching
+//
+// a new thing to learn is that,
+// after we are done observing , we can ask the intersection to stop obersving
+// its called UNOBSERVE
+// syntax - observerName.unobserve(targetElement);
 //
 //
 //
 //
+// const elementRevealFunction = function (entries, observer) {
+//   const [entry] = entries;
+//   if (!entry.isIntersecting) return;
+//   // console.log(entry);
+//   //console.log(entry.target);
+//   entry.target.classList.remove('section--hidden');
+//   observer.unobserve(entry.target);
+//   // console.log(entry);
+// };
 
+// const sectionOberserver = new IntersectionObserver(elementRevealFunction, {
+//   root: null,
+//   threshold: 0.15,
+//   // rootMargin: '10px',
+// });
+// const sectionsAll = document.querySelectorAll('.section');
+// //console.log(sectionsAll);
+// sectionsAll.forEach(function (section) {
+//   section.classList.add('section--hidden');
+//   sectionOberserver.observe(section);
+//   //console.log(sectionsAll);
+// });
+// //console.log(sectionsAll);
+// //
+//
 //
 //
 //
