@@ -206,6 +206,31 @@ sectionsAll.forEach(function (section) {
 //////////////////////////////////   FINISH ////
 //
 //
+// LAZY LAZY LOADING IMAGES
+//
+const imagesLazyLoading = document.querySelectorAll('img[data-src]');
+console.log(imagesLazyLoading);
+const loadingImg = function (entries, observer) {
+  const [entry] = entries;
+  if (entry.isIntersecting) {
+    // changing the src to Data-SRC
+    entry.target.src = entry.target.dataset.src;
+    //
+    // removing the Lazy IMG class after image is loaded
+    entry.target.addEventListener('load', function () {
+      entry.target.classList.remove('lazy-img');
+      console.log(entry.target);
+    });
+    observer.unobserve(entry.target);
+  }
+};
+const imgObserver = new IntersectionObserver(loadingImg, {
+  root: null,
+  threshold: 0,
+});
+imagesLazyLoading.forEach(img => imgObserver.observe(img));
+//
+//
 //
 //
 //
@@ -1465,10 +1490,65 @@ sectionsAll.forEach(function (section) {
 //////////////////////////////////   Lecture 199 - Example of observer - LAZY LOADING IMAGES
 //
 //
+// so when making a website, it is important to keep note of PERFORMANCE
+// the things heaviest on the website are images, and hence it this part is PIMP
+// for PAGE LOADING
+// so it is IMPORATNT that images are OPTIMISED on any page
 //
-
+// to solve this problem we use a STRATEGY called LAZY LOADING
 //
+// we have a class called lazy-img in CSS
+// what this does is it blurs the image, and in the HTML, we have 2 images, one is source, and we can specify another DATA - method called data-src (you can name SRC as ANDYBANDYCANDY also) with the ACTUAL IMAGE
+// so DATA property on can be accessed using the method DATASET
+// syntax nameOfElement.target.dataset.ANDYBANDYCANDY;
+// so the way to lazy load images, is
+// 1 ) to remove the lazy-img CLASS from the DOCUMENT
+// 2) to replace the SMALL IMAGE with the ACTUAL IMAGE
 //
+// one more madar chod is there
+// so we can select elements using QUERY SELECTOR
+// but here we want to select the IMAGES but not ALL the IMAGES like LOGO,Somones FACE,
+// so there is a way to select FOR elements - WHICH have 1 PARTICULAR PROPERTY
+// syntax - document.querySelectorAll('TypeOfSelection[nameOfClassWhichElementMustContain]');
+// got it MCBC?
+//
+// lez go
+//
+// //
+// // LAZY LAZY LOADING IMAGES
+// //
+// const imagesLazyLoading = document.querySelectorAll('img[data-src]');
+// console.log(imagesLazyLoading);
+// const loadingImg = function (entries, observer) {
+//   const [entry] = entries;
+//   if (entry.isIntersecting) {
+//     // changing the src to Data-SRC
+//     entry.target.src = entry.target.dataset.src;
+//     //
+//     // removing the LAZY IMG class
+//     // so javascript does this and changes the images and looks behind the scenes
+//     // it then calls an EVENT called LOAD
+//     // this is like any other event so we can listen for it
+//     // syntax - element.addEventListener('load',function(){})
+//     //
+//     entry.target.addEventListener('load', function () {
+//       entry.target.classList.remove('lazy-img');
+//       console.log(entry.target);
+//     });
+//     // now since our work is done, we can stop OBSERVING the TARGET
+//     // the way to do this is - observer is passed into the function, so usko bula ke, unobserve karane ka
+//     // but we have to specify the target we want to stop observing
+//     //
+//     observer.unobserve(entry.target);
+//   }
+// };
+// const imgObserver = new IntersectionObserver(loadingImg, {
+//   root: null,
+//   threshold: 0,
+// });
+// imagesLazyLoading.forEach(img => imgObserver.observe(img));
+// //
+// //
 //
 //
 //////////////////////////////////   FINISH ////
