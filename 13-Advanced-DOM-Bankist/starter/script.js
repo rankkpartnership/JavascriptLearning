@@ -209,7 +209,6 @@ sectionsAll.forEach(function (section) {
 // LAZY LAZY LOADING IMAGES
 //
 const imagesLazyLoading = document.querySelectorAll('img[data-src]');
-console.log(imagesLazyLoading);
 const loadingImg = function (entries, observer) {
   const [entry] = entries;
   if (entry.isIntersecting) {
@@ -219,7 +218,6 @@ const loadingImg = function (entries, observer) {
     // removing the Lazy IMG class after image is loaded
     entry.target.addEventListener('load', function () {
       entry.target.classList.remove('lazy-img');
-      console.log(entry.target);
     });
     observer.unobserve(entry.target);
   }
