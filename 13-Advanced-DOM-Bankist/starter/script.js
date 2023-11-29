@@ -225,6 +225,7 @@ const loadingImg = function (entries, observer) {
 const imgObserver = new IntersectionObserver(loadingImg, {
   root: null,
   threshold: 0,
+  rootMargin: '-200px',
 });
 imagesLazyLoading.forEach(img => imgObserver.observe(img));
 //
@@ -1543,10 +1544,26 @@ imagesLazyLoading.forEach(img => imgObserver.observe(img));
 // const imgObserver = new IntersectionObserver(loadingImg, {
 //   root: null,
 //   threshold: 0,
+//   rootMargin: '-200px'
+// // we add this root margin, because when the user is approaching the image, the loading of the image should already start
+// // and as we know, root margin is like this buffer to trigger the call back function when the intersection happens with the margin
 // });
 // imagesLazyLoading.forEach(img => imgObserver.observe(img));
 // //
 // //
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 20
+//
+//
+//
+
 //
 //
 //////////////////////////////////   FINISH ////
