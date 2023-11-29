@@ -1562,9 +1562,76 @@ imagesLazyLoading.forEach(img => imgObserver.observe(img));
 //////////////////////////////////   Lecture 200 - Building a slider componenet
 //
 //
+// so in this slider thing , what happens is that all the slide elements are currently stacked one on top of another
+// and we need to keep them side by side
+// and then it covered with a CSS property called overflow which hides the side bull shit
+// another CSS property called Xtranslate makes the element move along the X axis
+// so basically when event is triggered with button or dots we want to Xtranslate the element  in such a way that the one clicked is present in the display
 //
+const slides = document.querySelectorAll('.slide');
+// see slider in smalelr size
+// we reduce the scale using transform property of style
+// and to see all the images, we change the overflow property to visible
+const slider = document.querySelector('.slider');
+slider.style.transform = 'scale(0.3)';
+slider.style.overflow = 'visible';
 //
+// we create a LET variable called CURRENT SLIDE cause we will need to update it in our function
+let currentSlide = 0;
+// but when we keep clicking it can keep scrolling left or right based on the currentSlide value
+// so we define a new variable maxSlide - and define it with the number of slides, and we check for it when we trigger the function with addEventListener
+const maxSlides = slides.length;
 
+// selecting buttons
+const sliderButtonRight = document.querySelector('.slider__btn--right');
+const sliderButtonLeft = document.querySelector('.slider__btn--left');
+const slideFunctionality = function (
+  slide
+  // here we pass in slide - basically the number of the slide we want to go to
+) {
+  slides.forEach(
+    (s, i) =>
+      (s.style.transform = `translateX(${
+        100 * (i - slide)
+        // here we change from i - to slide=== which is basically the number of the slide we are indicating
+      }%)`)
+    // now that we have this function, to replace the one, we need to call the FUNCTION with the SLIDE value set at 0
+    // so when our application starts up, the function will be called and it will set it to the first slide
+  );
+};
+slideFunctionality(0);
+// now here we want the slides to be at the following  - 0%, 100%, 200%, 300%
+// so we can achieve this that each slide should be set one by one, so the index number from forEach becomes usefull
+// first one will be at 0, second at 100,
+// wayto do it is - multiply index * 100%
+
+// going to next slide callback function
+const nextSlide = function () {
+  if (currentSlide === maxSlides - 1) {
+    currentSlide = 0;
+  } else {
+    currentSlide++;
+  }
+  slideFunctionality(currentSlide);
+};
+const previousSlide = function () {
+  if (currentSlide === 0) {
+    currentSlide = maxSlides - 1;
+  } else {
+    currentSlide--;
+  }
+  slideFunctionality(currentSlide);
+};
+sliderButtonRight.addEventListener('click', nextSlide);
+sliderButtonLeft.addEventListener('click', previousSlide);
+
+// // so now we write logic to stack slides side by side
+// slides.forEach((s, i) => (s.style.transform = `translateX(${100 * (i-currentSlide)}%)`));
+// console.log(slides);
+
+//
+//
+//
 //
 //
 //////////////////////////////////   FINISH ////
