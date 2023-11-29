@@ -225,7 +225,7 @@ const loadingImg = function (entries, observer) {
 const imgObserver = new IntersectionObserver(loadingImg, {
   root: null,
   threshold: 0,
-  rootMargin: '-200px',
+  rootMargin: '200px',
 });
 imagesLazyLoading.forEach(img => imgObserver.observe(img));
 //
@@ -1559,7 +1559,8 @@ imagesLazyLoading.forEach(img => imgObserver.observe(img));
 //
 //
 //
-//////////////////////////////////   Lecture 20
+//////////////////////////////////   Lecture 200 - Building a slider componenet
+//
 //
 //
 //
