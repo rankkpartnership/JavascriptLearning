@@ -184,7 +184,6 @@ headerObserver.observe(header);
 //
 // Sliding ELEMENTS ON SCROLL
 //
-//
 const elementRevealFunction = function (entries, observer) {
   const [entry] = entries;
   if (!entry.isIntersecting) return;
@@ -202,8 +201,6 @@ sectionsAll.forEach(function (section) {
   sectionOberserver.observe(section);
 });
 //
-//
-//////////////////////////////////   FINISH ////
 //
 //
 // LAZY LAZY LOADING IMAGES
@@ -231,7 +228,105 @@ imagesLazyLoading.forEach(img => imgObserver.observe(img));
 //
 //
 //
+// SLIDER COMPONENET
 //
+// selecting ITEMS
+const slider = function () {
+  const slides = document.querySelectorAll('.slide');
+  const sliderButtonRight = document.querySelector('.slider__btn--right');
+  const sliderButtonLeft = document.querySelector('.slider__btn--left');
+  const dotsContainer = document.querySelector('.dots');
+  //
+  // we create a LET variable called CURRENT SLIDE cause we will need to update it in our function
+  let currentSlide = 0;
+  const maxSlides = slides.length;
+  //
+  //
+  // FUNCTIONS
+  //
+  const slideFunctionality = function (slide) {
+    slides.forEach(
+      (s, i) => (s.style.transform = `translateX(${100 * (i - slide)}%)`)
+    );
+  };
+  //
+  //
+  const creaeDots = function () {
+    slides.forEach(function (_, i) {
+      dotsContainer.insertAdjacentHTML(
+        'beforeend',
+        `<button class="dots__dot dots__dot--active" data-slide="${i}"></button>`
+      );
+    });
+  };
+  //
+  //
+  const activateDots = function (slide) {
+    document.querySelectorAll('.dots__dot').forEach(function (dot) {
+      dot.classList.remove('dots__dot--active');
+    });
+    document
+      .querySelector(`.dots__dot[data-slide="${slide}"]`)
+      .classList.add('dots__dot--active');
+  };
+  //
+  //
+  const nextSlide = function () {
+    if (currentSlide === maxSlides - 1) {
+      currentSlide = 0;
+    } else {
+      currentSlide++;
+    }
+    slideFunctionality(currentSlide);
+    activateDots(currentSlide);
+  };
+  //
+  //
+  const previousSlide = function () {
+    if (currentSlide === 0) {
+      currentSlide = maxSlides - 1;
+    } else {
+      currentSlide--;
+    }
+    slideFunctionality(currentSlide);
+    activateDots(currentSlide);
+  };
+  //
+  //
+  // INITIALIZATION FUNCTION
+  //
+  const initialization = function () {
+    slideFunctionality(0);
+    creaeDots();
+    activateDots(0);
+  };
+  initialization();
+  //
+  //
+  // EVENT HANDLERS
+  //
+  sliderButtonRight.addEventListener('click', nextSlide);
+  sliderButtonLeft.addEventListener('click', previousSlide);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') {
+      nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      previousSlide();
+    }
+  });
+  //
+  //
+  dotsContainer.addEventListener('click', function (e) {
+    if (e.target.classList.contains('dots__dot')) {
+      const { slide } = e.target.dataset;
+      slideFunctionality(slide);
+      activateDots(slide);
+    } else {
+      return;
+    }
+  });
+};
+slider();
 //
 //
 //////////////////////////////////   Lecture 184 - PROJECT BANKIST WEBSITE
@@ -1355,7 +1450,7 @@ imagesLazyLoading.forEach(img => imgObserver.observe(img));
 // const obsCallBack = function () {};
 //
 // now when we are making the OBJECT -
-// it must have 2 things defined in the object, 1 ROOT 2 THRESHOLD 3 ROOT MARGIN
+// it must have 3 things defined in the object, 1 ROOT 2 THRESHOLD 3 ROOT MARGIN
 // root means like some reference with which our target element will intersect
 // if you set root to null it means the reference is the ENTIRE VIEW PORT
 // and threshold is what percentage of the element must intersect (with the root element) and THEN the CALLBACK function is called
@@ -1560,76 +1655,158 @@ imagesLazyLoading.forEach(img => imgObserver.observe(img));
 //
 //
 //////////////////////////////////   Lecture 200 - Building a slider componenet
-//
-//
-// so in this slider thing , what happens is that all the slide elements are currently stacked one on top of another
-// and we need to keep them side by side
-// and then it covered with a CSS property called overflow which hides the side bull shit
-// another CSS property called Xtranslate makes the element move along the X axis
-// so basically when event is triggered with button or dots we want to Xtranslate the element  in such a way that the one clicked is present in the display
-//
-const slides = document.querySelectorAll('.slide');
-// see slider in smalelr size
-// we reduce the scale using transform property of style
-// and to see all the images, we change the overflow property to visible
-const slider = document.querySelector('.slider');
-slider.style.transform = 'scale(0.3)';
-slider.style.overflow = 'visible';
-//
-// we create a LET variable called CURRENT SLIDE cause we will need to update it in our function
-let currentSlide = 0;
-// but when we keep clicking it can keep scrolling left or right based on the currentSlide value
-// so we define a new variable maxSlide - and define it with the number of slides, and we check for it when we trigger the function with addEventListener
-const maxSlides = slides.length;
+// //
+// //
+// // so in this slider thing , what happens is that all the slide elements are currently stacked one on top of another
+// // and we need to keep them side by side
+// // and then it covered with a CSS property called overflow which hides the side bull shit
+// // another CSS property called Xtranslate makes the element move along the X axis
+// // so basically when event is triggered with button or dots we want to Xtranslate the element  in such a way that the one clicked is present in the display
+// //
+// const slides = document.querySelectorAll('.slide');
+// // see slider in smalelr size
+// // we reduce the scale using transform property of style
+// // and to see all the images, we change the overflow property to visible
+// const slider = document.querySelector('.slider');
+// // slider.style.transform = 'scale(0.3)';
+// // slider.style.overflow = 'visible';
+// //
+// // we create a LET variable called CURRENT SLIDE cause we will need to update it in our function
+// let currentSlide = 0;
+// // but when we keep clicking it can keep scrolling left or right based on the currentSlide value
+// // so we define a new variable maxSlide - and define it with the number of slides, and we check for it when we trigger the function with addEventListener
+// const maxSlides = slides.length;
 
-// selecting buttons
-const sliderButtonRight = document.querySelector('.slider__btn--right');
-const sliderButtonLeft = document.querySelector('.slider__btn--left');
-const slideFunctionality = function (
-  slide
-  // here we pass in slide - basically the number of the slide we want to go to
-) {
-  slides.forEach(
-    (s, i) =>
-      (s.style.transform = `translateX(${
-        100 * (i - slide)
-        // here we change from i - to slide=== which is basically the number of the slide we are indicating
-      }%)`)
-    // now that we have this function, to replace the one, we need to call the FUNCTION with the SLIDE value set at 0
-    // so when our application starts up, the function will be called and it will set it to the first slide
-  );
-};
-slideFunctionality(0);
-// now here we want the slides to be at the following  - 0%, 100%, 200%, 300%
-// so we can achieve this that each slide should be set one by one, so the index number from forEach becomes usefull
-// first one will be at 0, second at 100,
-// wayto do it is - multiply index * 100%
+// // selecting buttons
+// const sliderButtonRight = document.querySelector('.slider__btn--right');
+// const sliderButtonLeft = document.querySelector('.slider__btn--left');
+// const slideFunctionality = function (
+//   slide
+//   // here we pass in slide - basically the number of the slide we want to go to
+// ) {
+//   slides.forEach(
+//     (s, i) =>
+//       (s.style.transform = `translateX(${
+//         100 * (i - slide)
+//         // here we change from i - to slide=== which is basically the number of the slide we are indicating
+//       }%)`)
+//     // now that we have this function, to replace the one, we need to call the FUNCTION with the SLIDE value set at 0
+//     // so when our application starts up, the function will be called and it will set it to the first slide
+//   );
+// };
+// slideFunctionality(0);
+// // now here we want the slides to be at the following  - 0%, 100%, 200%, 300%
+// // so we can achieve this that each slide should be set one by one, so the index number from forEach becomes usefull
+// // first one will be at 0, second at 100,
+// // wayto do it is - multiply index * 100%
 
-// going to next slide callback function
-const nextSlide = function () {
-  if (currentSlide === maxSlides - 1) {
-    currentSlide = 0;
-  } else {
-    currentSlide++;
-  }
-  slideFunctionality(currentSlide);
-};
-const previousSlide = function () {
-  if (currentSlide === 0) {
-    currentSlide = maxSlides - 1;
-  } else {
-    currentSlide--;
-  }
-  slideFunctionality(currentSlide);
-};
-sliderButtonRight.addEventListener('click', nextSlide);
-sliderButtonLeft.addEventListener('click', previousSlide);
+// // going to next slide callback function
+// const nextSlide = function () {
+//   if (currentSlide === maxSlides - 1) {
+//     currentSlide = 0;
+//   } else {
+//     currentSlide++;
+//   }
+//   slideFunctionality(currentSlide);
+//   activateDots(currentSlide);
+// };
+// const previousSlide = function () {
+//   if (currentSlide === 0) {
+//     currentSlide = maxSlides - 1;
+//   } else {
+//     currentSlide--;
+//   }
+//   slideFunctionality(currentSlide);
+//   activateDots(currentSlide);
+// };
+// sliderButtonRight.addEventListener('click', nextSlide);
+// sliderButtonLeft.addEventListener('click', previousSlide);
 
-// // so now we write logic to stack slides side by side
-// slides.forEach((s, i) => (s.style.transform = `translateX(${100 * (i-currentSlide)}%)`));
-// console.log(slides);
-//
+// // // so now we write logic to stack slides side by side
+// // slides.forEach((s, i) => (s.style.transform = `translateX(${100 * (i-currentSlide)}%)`));
+// // console.log(slides);
+// //
 //
 //////////////////////////////////   Lecture 201 - Builder slider part 2
+// //
+// //
+// // so we want the slider to work even if keyword keys are pressed, so we need addEventListener on document for keyboard event , this is how
+// // syntax- document.addEventListener('keydown', function(e){ console.log(e); }})
+// //
+// document.addEventListener('keydown', function (e) {
+//   if (e.key === 'ArrowRight') {
+//     nextSlide();
+//   } else if (e.key === 'ArrowLeft') {
+//     previousSlide();
+//   }
+// });
+// //
+// //
+// // now in the slider section, we need to create HTML elements called DOTS
+// // in the HTML there is alreay a division called DOTS which is perpetually empty container
+// // so we got to puut all the shit in it ourselves
+// //
+// // then place them in the dots container
+// // and then addEventListener to dots to ensure that on clicking the dot it is taken the appropriate dot
+// // so when we see the HTML we want to create, we see we have a CLASS called DOTS__DOT
+// // but more importantly we have a DATA attribute called DATA-SLIDE
+// // and here we get to know which slide is being clicked
+// //
+// const dotsContainer = document.querySelector('.dots');
+// const creaeDots = function () {
+//   slides.forEach(function (_, i) {
+//     dotsContainer.insertAdjacentHTML(
+//       'beforeend',
+//       `<button class="dots__dot dots__dot--active" data-slide="${i}"></button>`
+//     );
+//   });
+// };
+// creaeDots();
+// //
+// //
+// const activateDots = function (slide) {
+//   console.log(slide);
+//   document.querySelectorAll('.dots__dot').forEach(function (dot) {
+//     dot.classList.remove('dots__dot--active');
+//   });
+//   document
+//     .querySelector(`.dots__dot[data-slide="${slide}"]`)
+//     .classList.add('dots__dot--active');
+// };
+// activateDots(0);
+
+// dotsContainer.addEventListener('click', function (e) {
+//   console.log(e);
+//   if (e.target.classList.contains('dots__dot')) {
+//     const { slide } = e.target.dataset;
+//     slideFunctionality(slide);
+//     activateDots(slide);
+//     console.log('dot pe click');
+//   } else {
+//     console.log('outside dot click');
+//   }
+// });
+// //
+// //
+// now to refractor the code - we split it up into two things
+// a function - which will call ALL the initialization functions
+// and one part which will be all the event handlers
+// so lets do thizz -
+//
+// so a PIMP thing is that we made this entire thing dynamically
+// so we can have as many slides as we want and this code should work
+// hence we were able to work with the images first and then just replace it with our content later
+//
+//
+//
+//
+//
+//////////////////////////////////   FINISH ////
+//
+//
+//
+//
+//
+//////////////////////////////////   Lecture 19
 //
 //
