@@ -1628,19 +1628,8 @@ sliderButtonLeft.addEventListener('click', previousSlide);
 // // so now we write logic to stack slides side by side
 // slides.forEach((s, i) => (s.style.transform = `translateX(${100 * (i-currentSlide)}%)`));
 // console.log(slides);
-
 //
 //
-//
-//
-//
-//////////////////////////////////   FINISH ////
-//
-//
-//
-//
-//
-//////////////////////////////////   Lecture
-//
+//////////////////////////////////   Lecture 201 - Builder slider part 2
 //
 //
