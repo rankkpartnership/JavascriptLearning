@@ -1799,17 +1799,83 @@ slider();
 //
 //
 //
+//////////////////////////////////   FINISH ////
 //
 //
+//
+//////////////////////////////////   Lecture 202 Lifecycle of DOM EVENTS
+// //
+// //
+// //
+// // other stuff and events that happen when a user opens the website all the way till he finishes the website
+// //
+// // so the first evnet we need to talk about is DOM CONTENT LOADED
+// // and this EVENT is triggered by the DOCUMENT as soon as all the HTML elements are COMPLETELY PARSED
+// // which MEANS the HTML has been DOWNLOADED and been CONVERTED to the DOM TREE
+// // ALSO ALSO ALSO
+// // All scripts MUST be DOWNLOADED and EXECUTED before DOM CONTENT LOADED event can HAPPEN
+// //
+// // and this event - DOM CONTENT LOADED happens on the DOCUMENT so we can listen to it
+// // KEEP IN MIND - this event does NOT wait for images and other external sources to load
+// //
+// // this event is really usefull
+// // it can teach us that there are multiple ways of loading scripts into the HTML
+// // samjha chomu
+// //
+// document.addEventListener('DOMContentLoaded', function (e) {
+//   console.log(e);
+//   console.log('ho gaya na beti chod');
+// });
+// // so the use of this is that , we can now have certain code which should be executed ONLY after the DOM is ready
+// // so should we also wrap our entire code inside thiS?
+// // no !
+// // gandu
+// // because our entire code is INSIDE  a script file,
+// // and this script file is added to the HTML document right at the end
+// // after the body tag
+// // that basically means that our script is anyways loaded only after all the HTML elements have been loaded and executed
+// //
+// //
+// // the next event is the LOAD event
+// // the LOAD event is FIRED  by the WINDOW
+// // LOAD event is fired up as soon as NOT ONLY when the HTML is parsed BUT ALSO when the images and the EXTERNAL sources like CSS file is PARSED
+// // again its an event so we can listen to it
+// window.addEventListener('load', function (e) {
+//   console.log('load ka lavda function');
+//   console.log(e);
+// });
+// //
+// //
+// // the third type of event is BEFORE UNLOAD EVENT
+// // this event is also fired on the WINDOW
+// //
+// // this is kinda important, because when the user clicks close tab option
+// // you can ask if they are sure and create a pop up
+// // which is awesome cause it keeps user on your site for llonger
+// // teacher says - this event is created IMMEDIATELY BEFORE a  user is about to leave a page
+// // so example, after clicking close button in the browser, so USE THIS EVENT FOT - we can ask the user if they are 100% sure they want to leave the page
+// // now in some browsers to make this work, we need to call PREVENT DEFAULT, but it is NOT NEEDED in chrome browser
+// //
+// // so now when we use this EVENT
+// // we need to specify the RETURN VALUE as an EMPTY STRING
+// // pata nahi kyu, leekin chutiyo ka chochla hai
+// // earlier you could write what you wanted but now you only get GENERIC checking message
+// //
+// //
+// window.addEventListener('beforeunload', function (e) {
+//   e.preventDefault();
+//   console.log(e);
+//   e.returnValue = '';
+// });
+// //
+// //
+// //
+// //
 //////////////////////////////////   FINISH ////
 //
 //
 //
 //
 //
-//////////////////////////////////   Lecture 202 Lifecycle of DOM EVENTS
-//
-// other stuff and events that happen when a user opens the website all the way till he finishes the website
-//
-//
+//////////////////////////////////   Lecture 20
 //
