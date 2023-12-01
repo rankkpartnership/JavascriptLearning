@@ -1880,3 +1880,30 @@ slider();
 //////////////////////////////////   Lecture 203 - EFFICIENT SCRIPT LOADING - DEFER & ASYNC
 //
 //
+// so there are a few ways we can load SCRIPT into the HTML
+// but we have to find the best efficient way, cause that will determine - PERFORMANCE (loading time/speed) of the site
+//
+// so up till now we use the regular way of adding script files to the HTML
+// like this - <script src ="script.js"></script>
+//
+// but there are 2 other gandu techniques we can do it
+// called ASYNC & DEFER - these are reffered to as ATTRIBUTES
+// these 2 attributes determines - THE WAY THE JAVASCRIPT file is fetched which basically means downloaded and then EXECUTED
+//
+// now in the document we can write the SCRIPT tag either in the HEAD or AT THE END OF THE BODY TAG
+//
+//
+//
+// ASYNC
+// <script async src ="script.js"></script>
+//
+//
+// DEFER
+// <script defer src ="script.js"></script>
+//
+//
+// check video lecture to see flow chart, it explains it best
+//
+//
+//
+//////////////////////////////////   FINISH ////
