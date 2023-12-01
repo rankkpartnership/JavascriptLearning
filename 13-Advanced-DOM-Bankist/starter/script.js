@@ -1807,6 +1807,9 @@ slider();
 //
 //
 //
-//////////////////////////////////   Lecture 19
+//////////////////////////////////   Lecture 202 Lifecycle of DOM EVENTS
+//
+// other stuff and events that happen when a user opens the website all the way till he finishes the website
+//
 //
 //
