@@ -1,1 +1,16 @@
 'use strict';
+//
+//
+///////////////////// Lecture 206 - Java Script Theory
+//
+//
+//
+//
+///////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 20
+//
+//
