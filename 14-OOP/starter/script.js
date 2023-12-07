@@ -55,6 +55,19 @@
 //
 //
 //
+///////////////////// Lecture 208 CONSTRUCTOR FUNCTIONS
+// THIS IS PIMP
+//
+//
+
+//
+//
+///////////////////// lecture finish bsdk
+//
+//
+//
+//
+//
 ///////////////////// Lecture 20
 //
 //
