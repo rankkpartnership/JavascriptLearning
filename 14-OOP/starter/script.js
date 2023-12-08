@@ -56,101 +56,165 @@
 //
 //
 ///////////////////// Lecture 208 CONSTRUCTOR FUNCTIONS
-// THIS IS PIMP
+// // THIS IS PIMP
+// //
+// //
+// // we need to create objects programmatically
+// // we can do that using CONSTRUCTOR FUNCTIONS
+// // but keep in mind constructor functions are just like any other functions
+// // the only difference between a normal function and a constructor function is that WE CALL A CONSTRUCTOR FUNCTION WITH THE 'NEW' OPERATOR
+// // OOP convention states that we begin a Constructor Function Naming with a CAPITAL FIRST LETTER - examsple Gandu
+// // syntax - const FunctionToCreateObject = function (ONLY functionExpression OR functionDeclaration) ((((((we cannot use arrow function here cause it doenst have its own this keyword))))))
+// const Insaan = function (firstName, birthYear, percentage) {
+//   // these things are called INSTANCE PROPERTIES
+//   // this means that when an object is created using this function, all its instances will get these properties
+//   console.log(firstName);
+//   this.firstName = firstName;
+//   console.log(birthYear);
+//   // console.log(this);
+//   this.birthYear = birthYear;
+//   console.log(percentage);
+//   this.percentage = percentage;
+//   // console.log(this);
+// };
+// new Insaan('Abhishek', 1991, [1, 2, 32, 99]);
+// // so the 'NEW' here calls the function Person but it ALSO DOES A WHOLE LOT MORE
+// // but it does this shizz behind the scenes
+// // 1) a NEW EMPTY OBJECT {} is created
+// // 2) the relevant FUNCTION is called, and in the FUNCTION_CALL the THIS keyword will be set to NEWLY CREATED OBJECT {} ,,,,, this = {}
+// // 3) NEWLY CREATED OBJECT {} is linked to PROTOTYPE
+// // 4) NEWLY CREATED OBJECT {} in the begining is ATUOMATICALLY returned by the CONSTRUCTOR FUNCTION ----
+// // this last point is the KEY POINT
+// // so when the object is returned!! it DOES NOT NEED TO BE EMPTY
+// // we can FILL that shit up by doing shit inside the function
+// // now using THIS KEYWORD - we can now create properties inside our object and STORE DATA inside it
+// // like this.firstName = firstName;
+// // now think logically 1 by 1
+// // so from the function you will get returned an OBJECT whose data you can manipulate and set it however you want
+// // so when this is returned you need to also store it in a value
+// const abhishek = new Insaan('Abhishek', 1991, [1, 2, 32, 199]);
+// //console.log(abhishek);
+// // so now think you made a function which can produce objects and you can store it
+// // letz make a few more insaans
+// const chomu1 = new Insaan('chomu1', 1992, [99999, 2, 32, 99, 23]);
+// // console.log(chomu1);
+// const chhomu2 = new Insaan('chomu2', 1993, [55555, 2, 32, 1, 99, 982918]);
+// console.log(chhomu2);
+// console.log(abhishek, chomu1, chhomu2);
+// const chomu3 = new Insaan('chomuchomu3');
+// console.log(chomu3);
+// // so in OOP an object created from a class is called an INSTANCE
+// // we did CREATE an OBJECT from a  CONSTRUCTOR FUNCTION
+// // CONSTRUCTOR FUNCTIONS SINCE THE BEGINING OF JAVASCRIPT HAVE BEEN USED TO SIMULATE CLASSES (FROM OOP)
+// // therefore we can still say CHOMU1 is an INSTANCE of INSAAN
+// //
+// // there is a SUPER SUPER METHOD called instanceof
+// // instanceof
+// // syntax - objectNameToCheck instaceof ConstructorFunctionName
+// // so we can call it to check if that instance exists or not - this returns a BOOLEAN value
+// // true or false
+// console.log(abhishek instanceof Insaan);
+// const Jay = 'jjjay';
+// console.log(Jay instanceof Insaan);
+// console.log(abhishek, chomu1, chhomu2, Jay);
+// //
+// //
+// // so now we understood how to make properties inside object using functions
+// // but how do we make METHODS inside the function
+// // it works the same way, the way we added properties, we can also add METHODS
+// //
+// //
+// const Insaan2 = function (naamBSDK, DobSob) {
+//   this.naamBSDK = naamBSDK;
+//   this.DobSob = DobSob;
+//   // YOU SHOULD NEVERRRRRRRRR DO THIS
+//   // NEVER CREATE A FUNCTION INSIDE OF A CONSTRUCTOR FUNCTION
+//   // becasue if we need like 1000 instances, then each of these objects would carry around this faltu ka function
+//   //
+//   this.calAge = function () {
+//     // the better way to do this is PROTOTYPAL INHERITANCE
+//     // aagay ja ke sikhayega chutiya
+//     console.log(2037 - this.birthYear);
+//   };
+// };
+// const Gandu = new Insaan2('Gaandu101', 1985);
+// console.log(Gandu);
+// //
+// //
+// ///////////////////// lecture finish bsdk
+// //
+// //
+// //
+// //
+// //
+///////////////////// Lecture 209 PROTOTYPES -
 //
 //
-// we need to create objects programmatically
-// we can do that using CONSTRUCTOR FUNCTIONS
-// but keep in mind constructor functions are just like any other functions
-// the only difference between a normal function and a constructor function is that WE CALL A CONSTRUCTOR FUNCTION WITH THE 'NEW' OPERATOR
-// OOP convention states that we begin a Constructor Function Naming with a CAPITAL FIRST LETTER - examsple Gandu
-// syntax - const FunctionToCreateObject = function (ONLY functionExpression OR functionDeclaration) ((((((we cannot use arrow function here cause it doenst have its own this keyword))))))
-const Insaan = function (firstName, birthYear, percentage) {
-  // these things are called INSTANCE PROPERTIES
-  // this means that when an object is created using this function, all its instances will get these properties
-  console.log(firstName);
+// please understand that each and every function in javascript has a property called PROTOTYPE and that includes CONSTRUCTOR functions
+// so every object created using a CONSTRUCTOR function will inherit all the methods and properties from the PROTOTYPE that was specified in the function
+//
+//
+const Insaan3 = function (firstName, dob) {
   this.firstName = firstName;
-  console.log(birthYear);
-  // console.log(this);
-  this.birthYear = birthYear;
-  console.log(percentage);
-  this.percentage = percentage;
-  // console.log(this);
+  this.dob = dob;
 };
-new Insaan('Abhishek', 1991, [1, 2, 32, 99]);
-// so the 'NEW' here calls the function Person but it ALSO DOES A WHOLE LOT MORE
-// but it does this shizz behind the scenes
+const sastiMasti = new Insaan3('Testing123', 1969);
+const testName2 = new Insaan3('TestName2', 1991);
+
+console.log(Insaan3.prototype);
+
+Insaan3.prototype.calcAge = function () {
+  console.log(2037 - this.dob);
+};
+sastiMasti.calcAge();
+console.log(sastiMasti);
+testName2.calcAge();
+//
+// we have a way of checking the prototype of an object using - __proto_
+// syntax - console.log(sastiMasti.__proto__);
+console.log(sastiMasti.__proto__);
+// the PROTO property of sastiMasti should be the same as the PROTPTYPE property of Insaan3
+console.log(sastiMasti.__proto__ === Insaan3.prototype);
+// PIMP PIMP PIMP
+// understand INSAAN3 ka PROTO property is different from PROTO of SASTIMASTI
+// we can use a method - isPrototypeOf()
+console.log(Insaan3.prototype === sastiMasti.__proto__);
+console.log(Insaan3.prototype === testName2.__proto__);
+console.log(Insaan3.prototype === Insaan3.__proto__);
+// see why the last console.logg comes false, thats the pimp part
+//
+//
+//
+// this is important to see cause, the function we made CALCAGE
+// earlier we considered we should write it in the CONSTRUCTOR function, then what happens was that each object created with the function would have a copy of the function inside it
+// but in the above we can see, to the constructor function INSAAN3 , we created  a METHOD on it
+// so any object created using this CONSTRUCTOR FUNCTION, will inherit all its methods
+// so you can see that SASTI MASTI And TESTNAME2 both can do CALCAGE because of PROTOTYPAL INHERITANCE
+// and remember THIS keyword will always point to the object calling the method
+//
+// we learnt earlier that NEW operator has 4 steps,
 // 1) a NEW EMPTY OBJECT {} is created
 // 2) the relevant FUNCTION is called, and in the FUNCTION_CALL the THIS keyword will be set to NEWLY CREATED OBJECT {} ,,,,, this = {}
 // 3) NEWLY CREATED OBJECT {} is linked to PROTOTYPE
 // 4) NEWLY CREATED OBJECT {} in the begining is ATUOMATICALLY returned by the CONSTRUCTOR FUNCTION ----
-// this last point is the KEY POINT
-// so when the object is returned!! it DOES NOT NEED TO BE EMPTY
-// we can FILL that shit up by doing shit inside the function
-// now using THIS KEYWORD - we can now create properties inside our object and STORE DATA inside it
-// like this.firstName = firstName;
-// now think logically 1 by 1
-// so from the function you will get returned an OBJECT whose data you can manipulate and set it however you want
-// so when this is returned you need to also store it in a value
-const abhishek = new Insaan('Abhishek', 1991, [1, 2, 32, 199]);
-//console.log(abhishek);
-// so now think you made a function which can produce objects and you can store it
-// letz make a few more insaans
-const chomu1 = new Insaan('chomu1', 1992, [99999, 2, 32, 99, 23]);
-// console.log(chomu1);
-const chhomu2 = new Insaan('chomu2', 1993, [55555, 2, 32, 1, 99, 982918]);
-console.log(chhomu2);
-console.log(abhishek, chomu1, chhomu2);
-const chomu3 = new Insaan('chomuchomu3');
-console.log(chomu3);
-// so in OOP an object created from a class is called an INSTANCE
-// we did CREATE an OBJECT from a  CONSTRUCTOR FUNCTION
-// CONSTRUCTOR FUNCTIONS SINCE THE BEGINING OF JAVASCRIPT HAVE BEEN USED TO SIMULATE CLASSES (FROM OOP)
-// therefore we can still say CHOMU1 is an INSTANCE of INSAAN
+// so you can see step 3? thats where the propotype gets linked to the object and hence it has all those properties
 //
-// there is a SUPER SUPER METHOD called instanceof
-// instanceof
-// syntax - objectNameToCheck instaceof ConstructorFunctionName
-// so we can call it to check if that instance exists or not - this returns a BOOLEAN value
-// true or false
-console.log(abhishek instanceof Insaan);
-const Jay = 'jjjay';
-console.log(Jay instanceof Insaan);
-console.log(abhishek, chomu1, chhomu2, Jay);
+// so the way we we can create methods on PROTOTYPE so that all objects created by the the respective CONSTRUCTOR FUNCTIon will have access to it
+// the same way we can also create PROPERTIES on the prototype, such that all newly created objects will have access to that property
+Insaan3.prototype.species = 'homo sapiens';
+console.log(sastiMasti);
+console.log(testName2);
+// we can also access these properties
+console.log(sastiMasti.species, testName2.species);
+//
+// there is another thing called OWN PROPERTY
+// so any object created using a CONSTRUCTOR FUNCTION can have properties which are DECLATED DIRECTLY ON THE OBJECT ITSELF and other properties which it gets from PROTOTYPAL INHERITANCE
+// the DIRECTLY DECLRARED PROPERTIES ARE CALLED OWN PROPERTIEs - OWN PORPERTIES
+// there is a way to check it - method - .hasOwnProperty();
+console.log(sastiMasti.hasOwnProperty('firstName'));
+console.log(testName2.hasOwnProperty('species'));
 //
 //
-// so now we understood how to make properties inside object using functions
-// but how do we make METHODS inside the function
-// it works the same way, the way we added properties, we can also add METHODS
-//
-//
-const Insaan2 = function (naamBSDK, DobSob) {
-  this.naamBSDK = naamBSDK;
-  this.DobSob = DobSob;
-  // YOU SHOULD NEVERRRRRRRRR DO THIS
-  // NEVER CREATE A FUNCTION INSIDE OF A CONSTRUCTOR FUNCTION
-  // becasue if we need like 1000 instances, then each of these objects would carry around this faltu ka function
-  //
-  this.calAge = function () {
-    // the better way to do this is PROTOTYPAL INHERITANCE
-    // aagay ja ke sikhayega chutiya
-    console.log(2037 - this.birthYear);
-  };
-};
-const Gandu = new Insaan2('Gaandu101', 1985);
-console.log(Gandu);
-//
-//
-///////////////////// lecture finish bsdk
-//
-//
-//
-//
-//
-///////////////////// Lecture 209 PROTOTYPES -
-//
-//
-
 //
 ///////////////////// lecture finish bsdk
 //
