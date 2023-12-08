@@ -148,72 +148,82 @@
 // //
 // //
 ///////////////////// Lecture 209 PROTOTYPES -
-//
-//
-// please understand that each and every function in javascript has a property called PROTOTYPE and that includes CONSTRUCTOR functions
-// so every object created using a CONSTRUCTOR function will inherit all the methods and properties from the PROTOTYPE that was specified in the function
-//
-//
-const Insaan3 = function (firstName, dob) {
-  this.firstName = firstName;
-  this.dob = dob;
-};
-const sastiMasti = new Insaan3('Testing123', 1969);
-const testName2 = new Insaan3('TestName2', 1991);
+// //
+// //
+// // please understand that each and every function in javascript has a property called PROTOTYPE and that includes CONSTRUCTOR functions
+// // so every object created using a CONSTRUCTOR function will inherit all the methods and properties from the PROTOTYPE that was specified in the function
+// //
+// //
+// const Insaan3 = function (firstName, dob) {
+//   this.firstName = firstName;
+//   this.dob = dob;
+// };
+// const sastiMasti = new Insaan3('Testing123', 1969);
+// const testName2 = new Insaan3('TestName2', 1991);
 
-console.log(Insaan3.prototype);
+// console.log(Insaan3.prototype);
 
-Insaan3.prototype.calcAge = function () {
-  console.log(2037 - this.dob);
-};
-sastiMasti.calcAge();
-console.log(sastiMasti);
-testName2.calcAge();
+// Insaan3.prototype.calcAge = function () {
+//   console.log(2037 - this.dob);
+// };
+// sastiMasti.calcAge();
+// console.log(sastiMasti);
+// testName2.calcAge();
+// //
+// // we have a way of checking the prototype of an object using - __proto_
+// // syntax - console.log(sastiMasti.__proto__);
+// console.log(sastiMasti.__proto__);
+// // the PROTO property of sastiMasti should be the same as the PROTPTYPE property of Insaan3
+// console.log(sastiMasti.__proto__ === Insaan3.prototype);
+// // PIMP PIMP PIMP
+// // understand INSAAN3 ka PROTO property is different from PROTO of SASTIMASTI
+// // we can use a method - isPrototypeOf()
+// console.log(Insaan3.prototype === sastiMasti.__proto__);
+// console.log(Insaan3.prototype === testName2.__proto__);
+// console.log(Insaan3.prototype === Insaan3.__proto__);
+// // see why the last console.logg comes false, thats the pimp part
+// //
+// //
+// //
+// // this is important to see cause, the function we made CALCAGE
+// // earlier we considered we should write it in the CONSTRUCTOR function, then what happens was that each object created with the function would have a copy of the function inside it
+// // but in the above we can see, to the constructor function INSAAN3 , we created  a METHOD on it
+// // so any object created using this CONSTRUCTOR FUNCTION, will inherit all its methods
+// // so you can see that SASTI MASTI And TESTNAME2 both can do CALCAGE because of PROTOTYPAL INHERITANCE
+// // and remember THIS keyword will always point to the object calling the method
+// //
+// // we learnt earlier that NEW operator has 4 steps,
+// // 1) a NEW EMPTY OBJECT {} is created
+// // 2) the relevant FUNCTION is called, and in the FUNCTION_CALL the THIS keyword will be set to NEWLY CREATED OBJECT {} ,,,,, this = {}
+// // 3) NEWLY CREATED OBJECT {} is linked to PROTOTYPE
+// // 4) NEWLY CREATED OBJECT {} in the begining is ATUOMATICALLY returned by the CONSTRUCTOR FUNCTION ----
+// // so you can see step 3? thats where the propotype gets linked to the object and hence it has all those properties
+// //
+// // so the way we we can create methods on PROTOTYPE so that all objects created by the the respective CONSTRUCTOR FUNCTIon will have access to it
+// // the same way we can also create PROPERTIES on the prototype, such that all newly created objects will have access to that property
+// Insaan3.prototype.species = 'homo sapiens';
+// console.log(sastiMasti);
+// console.log(testName2);
+// // we can also access these properties
+// console.log(sastiMasti.species, testName2.species);
+// //
+// // there is another thing called OWN PROPERTY
+// // so any object created using a CONSTRUCTOR FUNCTION can have properties which are DECLATED DIRECTLY ON THE OBJECT ITSELF and other properties which it gets from PROTOTYPAL INHERITANCE
+// // the DIRECTLY DECLRARED PROPERTIES ARE CALLED OWN PROPERTIEs - OWN PORPERTIES
+// // there is a way to check it - method - .hasOwnProperty();
+// console.log(sastiMasti.hasOwnProperty('firstName'));
+// console.log(testName2.hasOwnProperty('species'));
+// //
+// //
+///////////////////// lecture finish bsdk
 //
-// we have a way of checking the prototype of an object using - __proto_
-// syntax - console.log(sastiMasti.__proto__);
-console.log(sastiMasti.__proto__);
-// the PROTO property of sastiMasti should be the same as the PROTPTYPE property of Insaan3
-console.log(sastiMasti.__proto__ === Insaan3.prototype);
-// PIMP PIMP PIMP
-// understand INSAAN3 ka PROTO property is different from PROTO of SASTIMASTI
-// we can use a method - isPrototypeOf()
-console.log(Insaan3.prototype === sastiMasti.__proto__);
-console.log(Insaan3.prototype === testName2.__proto__);
-console.log(Insaan3.prototype === Insaan3.__proto__);
-// see why the last console.logg comes false, thats the pimp part
 //
 //
 //
-// this is important to see cause, the function we made CALCAGE
-// earlier we considered we should write it in the CONSTRUCTOR function, then what happens was that each object created with the function would have a copy of the function inside it
-// but in the above we can see, to the constructor function INSAAN3 , we created  a METHOD on it
-// so any object created using this CONSTRUCTOR FUNCTION, will inherit all its methods
-// so you can see that SASTI MASTI And TESTNAME2 both can do CALCAGE because of PROTOTYPAL INHERITANCE
-// and remember THIS keyword will always point to the object calling the method
+///////////////////// Lecture 210 - PROTOTYPAL INHERITANCE AND THE PROTOTYPE CHAIN
 //
-// we learnt earlier that NEW operator has 4 steps,
-// 1) a NEW EMPTY OBJECT {} is created
-// 2) the relevant FUNCTION is called, and in the FUNCTION_CALL the THIS keyword will be set to NEWLY CREATED OBJECT {} ,,,,, this = {}
-// 3) NEWLY CREATED OBJECT {} is linked to PROTOTYPE
-// 4) NEWLY CREATED OBJECT {} in the begining is ATUOMATICALLY returned by the CONSTRUCTOR FUNCTION ----
-// so you can see step 3? thats where the propotype gets linked to the object and hence it has all those properties
 //
-// so the way we we can create methods on PROTOTYPE so that all objects created by the the respective CONSTRUCTOR FUNCTIon will have access to it
-// the same way we can also create PROPERTIES on the prototype, such that all newly created objects will have access to that property
-Insaan3.prototype.species = 'homo sapiens';
-console.log(sastiMasti);
-console.log(testName2);
-// we can also access these properties
-console.log(sastiMasti.species, testName2.species);
-//
-// there is another thing called OWN PROPERTY
-// so any object created using a CONSTRUCTOR FUNCTION can have properties which are DECLATED DIRECTLY ON THE OBJECT ITSELF and other properties which it gets from PROTOTYPAL INHERITANCE
-// the DIRECTLY DECLRARED PROPERTIES ARE CALLED OWN PROPERTIEs - OWN PORPERTIES
-// there is a way to check it - method - .hasOwnProperty();
-console.log(sastiMasti.hasOwnProperty('firstName'));
-console.log(testName2.hasOwnProperty('species'));
-//
+
 //
 //
 ///////////////////// lecture finish bsdk
@@ -222,6 +232,6 @@ console.log(testName2.hasOwnProperty('species'));
 //
 //
 //
-///////////////////// Lecture 20
+///////////////////// Lecture 2
 //
 //
