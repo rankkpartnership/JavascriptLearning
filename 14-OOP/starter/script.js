@@ -147,6 +147,17 @@ console.log(Gandu);
 //
 //
 //
+///////////////////// Lecture 209 PROTOTYPES -
+//
+//
+
+//
+///////////////////// lecture finish bsdk
+//
+//
+//
+//
+//
 ///////////////////// Lecture 20
 //
 //
