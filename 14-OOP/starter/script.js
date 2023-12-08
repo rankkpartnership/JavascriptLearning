@@ -223,7 +223,7 @@
 ///////////////////// Lecture 210 - PROTOTYPAL INHERITANCE AND THE PROTOTYPE CHAIN
 //
 //
-console.log(Insaan3.__proto__);
+// console.log(Insaan3.__proto__);
 // watch lecture to see diagram and understand concept
 // so there is this thing called PROTOTYPE CHAIN
 // its like the scope chain, so like in our example if sastiMasti pe we call hasOwnProperty()
