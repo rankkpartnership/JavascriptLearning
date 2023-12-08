@@ -223,7 +223,15 @@
 ///////////////////// Lecture 210 - PROTOTYPAL INHERITANCE AND THE PROTOTYPE CHAIN
 //
 //
-
+console.log(Insaan3.__proto__);
+// watch lecture to see diagram and understand concept
+// so there is this thing called PROTOTYPE CHAIN
+// its like the scope chain, so like in our example if sastiMasti pe we call hasOwnProperty()
+// then JS looks at sastiMasti to see if it has the method, if it doenst, then it goes to its daddy  - Insaan3, but if Insaan3 also doesnt have it, it looks even more up to  its GRAND DADDY which is objet.prototype
+// and object.prototype has a whole lot of built in methods, and now that JS found it, it can use it on sastiMasti
+// it keeps going up to find what its look for
+// biggest prototype daddy is - OBJET.PROTOTYPE
+// and iska proto if you see, it will show null cause nothing is bigger than this fish
 //
 //
 ///////////////////// lecture finish bsdk
