@@ -243,7 +243,84 @@
 ///////////////////// Lecture 211 Prototypal INHERITANCE on BUILT IN Objects
 //
 //
+const Insaan2 = function (firstName, dobSob) {
+  this.firstName = firstName;
+  this.dobSob = dobSob;
+};
+const gandu = new Insaan2('gaanduLAL101', 1985);
+console.log(gandu);
+Insaan2.prototype.species = 'Homo Sapeins';
+Insaan2.prototype.calcAge = function (dobSob) {
+  console.log(2037 - this.dobSob);
+};
+console.log(gandu.hasOwnProperty('firstName'));
+console.log(gandu.hasOwnProperty('species'));
+console.log(gandu.hasOwnProperty('lastName'));
+gandu.calcAge();
+// so you can CHAIN (like chaining methods in strings and arrays wala stuff) SHIT like we did before
+// to see the difference in the prototype of Insaan and of Gandu
+console.log(gandu.__proto__);
+console.log(gandu.__proto__.__proto__);
+// but we know the TOP (of the cope chain) of the prototype chain is OBJECT
+// and the prototype of object should be NULL
+console.log(gandu.__proto__.__proto__.__proto__);
+// there is another PROPERTY we can use on OBJETS its called CONSTRUCTOR
+// when calling CONSTRUCTOR - we have to use console.dir instead of console.log
+// the constructor property points to the object iteself
+console.dir(gandu.__proto__.constructor);
+console.dir(Insaan2.prototype.constructor);
+// in the above 2 you can see the same result, cause gandu.__proto__ is the same as Insaan2.prototype
+//
+console.dir(gandu.__proto__.__proto__.constructor);
+//console.dir(gandu.__proto__.__proto__.__proto__.constructor); - this will give an error
+//
+//
+// ALL OBJECTS HAVE PROTOTYPES - so functions are also a kind of object,
+// arrays also also kind of objects, so lets see what their prototype is
+const arr = [1, 2, 3, 3, 3, 3, 33, 12, 2, 2, 2, 4, 12];
+console.log(arr.__proto__);
+// THE PROTOTYPE PROPERTY OF THE CONSTRUCTOR IS GOING TO THE PROTOTYPE OF ALL THE OBJECTS CREATED BY THAT CONSTRUCTOR
+console.log(arr.__proto__ === Array.prototype);
 
+console.log(arr.__proto__.__proto__);
+console.log(arr.__proto__.__proto__.__proto__);
+// so again we know that ARRAY isnt  the TOP, so we can climb further up the Scope Chain and go to the TOP which will be OBJECT and its prototype wil be NULL
+// samjha chutiye
+//
+// now think logically
+// all things are objects - like arrays, maps, functions, all the bull shit
+// all of these objects ka big daddy is OBJECT
+// so we know object categorizes shit into arrays, functions, objects,
+// and then each constructor has its own set of methods
+// but we NOW know that on any object we can create new methods
+// so CONCEPTUALLY array is an object
+// so we can add a method which would then be applicable to all ARRAYS
+//
+// in above example, arr exists, if we want to create a method UNIQUE which returns ONLY unique numbers from the array we can logically do this
+Array.prototype.unique = function () {
+  return [...new Set(this)];
+};
+console.log(arr.unique());
+//
+//
+//
+// moving on
+// so now we know that even DOM has elements, which we can select like H1, header, footer, etc
+// but now we know these are also objects
+// that means it will also have a prototype
+const h1 = document.querySelector('h1');
+console.log(h1.__proto__);
+// you can see H1 tag ka prototype is HTML Element, so this also works like a PROTOTYPE chain
+// HTML Element ka baap, ELEMENT, uska baap NODE, uska baap OBJECT and uska baap NULL
+// so all these things are also objects and hence we can use methods on them
+// they work in the same way, so an HTML ELEMENT is a special type of object which inherits methods from ELEMENT and the chain keeps going up
+//
+//
+// movin on further
+// now see prototype of a function, that is also object
+// hence same logic as above we can also call methods on functions
+console.dir(x => x + 1);
+// keep in mind we used CONSOLE.DIR here
 //
 //
 ///////////////////// lecture finish bsdk
