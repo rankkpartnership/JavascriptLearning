@@ -452,10 +452,94 @@
 //
 //
 //
-///////////////////// Lecture 21
+///////////////////// Lecture 213 - OOP GETTERS AND SETTERS
 //
 //
+// so in OOP, all objects have acccess to 3 kinds of properties/methods - 1) GETTER 2) SETTER 3) DATA
+//
+// so GETTER is used with keyword - GET
+// so SETTER is used with keyword - SET
+// these speical properties are called ASSESSER properties, the normal properties are called DATA properties
+//
+// getters and setters are bascially functions that GET and SET a value;
+// BUT BUT BUT on the outside they look like regular properties
+//
+// it basically means - one can be like a getting something ka method
+// and the other could be just setting something ka method
+// but
+// think logically, and understand, you can get something from somewhere, but it does not mean you HAVE TO set the same property
+// so you can have just a getter or a setter for a property, depends on you
+//
+// it is key to understand that these work like properties and NOT methods, so how we normally set properties of objects, we set and get them the same way
+//
+// so using these properties, its like you can make function logics and use more of data alterations like slice,pop,push etc
+// it helps us create everything inside one code block
+//
+//
+const account1 = {
+  name: 'accountHolder1',
+  dob: 1985,
+  movements: [1, 4, 53, 23, 56, 75, 22, 6689],
 
+  get latest() {
+    return this.movements.splice(-1).pop();
+  },
+  // it is important to remember ANY SETTER method has to have EXACTLY 1 PARAMETER, which pass into the function
+  set latest(mov) {
+    return this.movements.push(mov);
+  },
+};
+console.log(account1.latest);
+account1.latest = 50;
+console.log(account1, account1.latest);
+//
+//
+// so this getter setter stuff we can also do in CLASSES, here is how -
+class Insaan1CL {
+  constructor(fullName, dob) {
+    this.fullName = fullName;
+    this.dob = dob;
+  }
+  calcAge() {
+    console.log(2037 - this.dob);
+  }
+  greet() {
+    console.log(`lowdiya sala chavanprash ${this.fullName}`);
+  }
+  get age() {
+    return 2037 - this.dob;
+  }
+  set fullName(name) {
+    if (name.includes(' ')) {
+      return (this._fullName = name);
+    } else {
+      alert('you entered an incorrect full name');
+    }
+  }
+  get fullName() {
+    return this._fullName;
+  }
+}
+const human1 = new Insaan1CL('human1 withSpaceBC', 1985, [1, 5, 10]);
+
+console.log(human1);
+console.log(human1.fullName);
+console.log(human1._fullName);
+console.log(human1.fullName.__proto__);
+console.log(human1._fullName.__proto__);
+//
+// so a pimp kind of learning about SETTER AND GETTER
+// now when you try to SET a property which is already defined in the object
+// it becomes a conflict whenever you are trying to set the same property, so javascript gets confused who should set that property, the constructor function or set method
+// now if you have a set property - with the same name as one of the properties declared in the class, what happens is that,
+// when we try to create an object, and are passing in all the parameters, the set method is invoked
+// so now in the set method, the same thing is passed and we can have a DATA VALIDATION check, like check if its a full name or not
+// so therefore since we want to do this, it is JUGAD, that we use an UNDERSCORE and create a new variable with the correct data, and SIMULTANEOUSLY we use GET method to create the property and compute full name if needed
+//
+// i know brain fuck but try to understand
+// pimp important
+//
+// so there is a convention to solve this problem,
 //
 //
 ///////////////////// lecture finish bsdk
