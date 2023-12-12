@@ -329,6 +329,18 @@ console.dir(x => x + 1);
 //
 //
 //
+///////////////////// Lecture 212 - Coding Challenege 1
+//
+//
+
+//
+//
+///////////////////// lecture finish bsdk
+//
+//
+//
+//
+//
 ///////////////////// Lecture 21
 //
 //
