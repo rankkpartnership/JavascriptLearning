@@ -371,10 +371,88 @@
 ///////////////////// lecture finish bsdk
 //
 //
-//
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
 //
 ///////////////////// Lecture 212 ES6 Classes
+// //
+// //
+// // so this is new shit, so before we learnt how objects work with constructor functions now with ES6 release
+// // they introduced CLASSES into javascript, which is basically abstraction
+// // so even when you use classes, behind the scenes classes use constructor functions only and the NEW operator works the same way
+// //
+// // behend chod, so i said na CLASSES work like constructor FUNCTIONS, yes function
+// // so now we know there are 2 things we can do like chomuz
+// // make FUNCTION DECLRATAION or FUNCTION EXPRESSION
+// // so these ganduz said lets the do the same with cLASSES
+// //
+// //
+// // CLASS EXPRESSION
+// // syntax -
+// // class NameOfClass {
+// //   constructor(
+// //     propertyToBeInObjec1,
+// //     propertyToBeInObjec2,
+// //     propertyToBeInObjec3
+// //   ) {
+// //     this.propertyToBeInObjec1 = propertyToBeInObjec1;
+// //     this.propertyToBeInObjec2 = propertyToBeInObjec2;
+// //     this.propertyToBeInObjec3 = propertyToBeInObjec3;
+// //   }
+// //   // SO THESE METHODS, ARE MADE ON THE PROTOTYPE OF THE CLASS AND NOT ON EACH OBJECT CREATED
+// //   // THERE FOLLOWING PROTOTYPAL INHERITANCE
+// //   nameOfMethod1(){
+// //     console.log('please PUT FUNCTION INSIDE, WHAT YOU WANT THE METHOD TO DO');
+// //   }
+// //   nameOfMethod2(){
+// //     console.log('please PUT FUNCTION INSIDE, WHAT YOU WANT THE METHOD TO DO');
+// //   }
+// // }
+// //
+// //
+// // CLASS EXPRESSION
+// class Insaan1CL {
+//   constructor(firstName, dob) {
+//     this.firstName = firstName;
+//     this.dob = dob;
+
+//     //console.log(firstName, dob);
+//   }
+//   calcAge() {
+//     console.log(2037 - this.dob);
+//   }
+//   // greet() {
+//   //   console.log(`lowdiya sala chavanprash ${this.firstName}`);
+//   // }
+// }
+// const human1 = new Insaan1CL('human1', 1985);
+// console.log(human1);
+// console.log(human1.__proto__);
+// console.log(human1.__proto__ === Insaan1CL.prototype);
+// human1.calcAge();
+// Insaan1CL.prototype.greet = function () {
+//   console.log(`lowdiya sala chavanprash ${this.firstName}`);
+// };
+// human1.greet();
+
+// // classes are pimp points
+// // 1) classes are not hoisted, even if they are class declerations..
+// //  ---- so FUNCTION DECLERATIONS ARE HOISTED - which means we can use them BEFORE they are declared in the code
+// // toh class ke saath same cheese nahi hota bhosadchod
+// // 2) CLASSES  like functions , are also FIRST CLASS CITIZENS
+// //  this means that we CAN pass them INTO functions and also RETURN them from functions
+// // yeh iss liye hota hai cause classes are basically a special type of function only, toh function can return a function na? same logic
+// // 3)) the BODY of a classes executed ONLY IN STRICT mode
+// // so you know at the top of our code, we always activate strictmode, so whatever is inside the code will be executed in STRICT MODE
+// //
+// //
+///////////////////// lecture finish bsdk
+//
+//
+//
+//
+//
+///////////////////// Lecture 21
 //
 //
 
