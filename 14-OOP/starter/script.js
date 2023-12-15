@@ -642,7 +642,50 @@ Insaan1CL.hello();
 //
 ///////////////////// Lecture 216 - OBJECT.CREATE
 //
+//
+// so we studied 2 ways to create objects - via CONSTRUCTOR FUNCTIONS or ES6 CLASSES
+// the third way, is using OBJECT.CREATE
+// so when we use object.create - it is very different from  constructor and ES6 way
+// sowith object.creat -
+// 1) there is still the idea of PROTOTYPAL INHERITANCE
+// 2) NO PROTOTYPE PROPERTIES
+// 3) NO CONSTRUCTOR FUNCTIONS
+// 4) NO NEW OPERATOR
+//
+// so we can use object.create to esentially manually set the prototype of an object to ANY OTHER OBJECT WE WANT
+// PIMP PIMP IMP PIMP
+// THIS IS THE MAIN LEARNING, GOT IT BEHENCHOD?
+//
+// so now we try to create the INSAAN object from before using object.create
+//
+// so first we define an object literal whose properties we want the new instance to have when we create it using object.create
+// so in object literal we can just write methods like calcAge
+//
+const Insaan2Proto = {
+  calcAge() {
+    console.log(2037 - this.dob);
+    // to create properties we can make a function
+  },
+  init(fullName, dob) {
+    this.fullName = fullName;
+    this.dob = dob;
+  },
+};
+const gandu2 = Object.create(Insaan2Proto);
+console.log(gandu2);
+// // this is chutiya way of doing it, we should do it programmatically
+// gandu2.fullName = 'gaandu2';
+// gandu2.dob = 1985;
 
+console.log(gandu2.__proto__);
+console.log(gandu2.__proto__ === Insaan2Proto);
+gandu2.init('gaandu2', 1985);
+gandu2.calcAge();
+console.log(gandu2);
+//
+const gandu3 = Object.create(Insaan2Proto);
+gandu3.init('gaandu3', 1986);
+console.log(gandu3);
 //
 //
 ///////////////////// lecture finish bsdk
@@ -652,5 +695,16 @@ Insaan1CL.hello();
 //
 //
 ///////////////////// Lecture 217
+//
+//
+//
+//
+///////////////////// lecture finish bsdk
+//
+//
+//
+//
+//
+///////////////////// Lecture 218
 //
 //
