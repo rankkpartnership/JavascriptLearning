@@ -760,7 +760,100 @@
 ///////////////////// Lecture 218 - INHERTIANCE BETWEEN CLASSES : CONSTRUCTOR FUNCTIONS
 //
 //
+// so till now, we have done inheritance using the PROTOTYPE property
+// and understood PROTOTYPAL INHERTIANCE
+// but now imagine that there are 2 classes - class1 and class2, we want to learn about inheritance between these two
+// remember we are using the term CLASSES to like categorize shit, but classes dont exist in java script
+//
+// so we have been making INSAAN class, so we will make its CHILD class - STUDENT
+// and then we want STUDENT to inherit from PERSON because student is a type of insaan
+// got it bsdk?
+//
+// this lecture is about doing this bakchodi using CONSTRUCTOR functions
+//
+// so when we are making a child class- like student here
+// we always pass the same parameters as the parentclass (INSAAN) and some additional properties
+// so you can see student has all those properties which insaan has
+//
+const Insaan = function (firstName, dob) {
+  this.firstName = firstName;
+  this.dob = dob;
+};
+Insaan.prototype.calcAge = function () {
+  console.log(2037 - this.dob);
+};
+const Student = function (firstName, dob, studentid, school, course) {
+  // this.firstName = firstName;
+  // this.dob = dob;
+  // now look closely above, the student has code which is repeated from INSAAN
+  // so we want to make student child class of the insaan class, so firstName & dob are not repeated
+  //Insaan(firstName,dob);
+  // the above line will give error because, now Inaan is being called like regular function
+  // and when we call regular function, the THIS keyword is set to undefined, hence it will give an error
+  // we know .call METHOD when used, sets the THIS keyword to the function calling it
+  Insaan.call(this, firstName, dob);
+  this.studentid = studentid;
+  this.school = school;
+  this.course = course;
+};
+// here we manually link the prototype of the child to the parent
+Student.prototype = Object.create(Insaan.prototype);
+// when we set the prototype like this
+Student.prototype.constructor = Student;
+// JS basically tells the code, that the constructor function of student is INSAAN
+// which is incorret, so we need to make sure we again set it correctly;
+// the above line does this bull shit
+Student.prototype.intro = function () {
+  console.log(`Aa gaye college chomuz ${this.firstName}`);
+  console.log(this);
+};
 
+const ganduStudent1 = new Student(
+  'gandu1',
+  1985,
+  201001237,
+  'daiict',
+  'Computer-Science'
+);
+ganduStudent1.intro();
+console.log('gandu ka deets');
+console.log(ganduStudent1.__proto__);
+console.log(ganduStudent1.__proto__.__proto__);
+console.log(ganduStudent1.__proto__.__proto__.__proto__);
+console.log('insaan ka deets');
+console.log(Insaan.__proto__);
+console.log(Insaan.__proto__.__proto__);
+//
+console.log('testing');
+console.log(ganduStudent1.__proto__ === Insaan.prototype);
+console.log(ganduStudent1.prototype === Insaan.__proto__);
+ganduStudent1.calcAge();
+console.log(ganduStudent1);
+//
+console.log(ganduStudent1 instanceof Student);
+console.log(ganduStudent1 instanceof Insaan);
+console.log(ganduStudent1 instanceof Object);
+
+// here we are testing to show all are acutally childrent etc
+//
+// so we want to make the student in such a way, that all students who are created, also have access to all the properties and methods of INSAAN
+// so now think about the CHAIN bull shit
+// so if the proto property of STUDENT is SET to the prototype property of INSAAN it will make it, its child
+// and we have to make this connection mannually , and to do this, we use OBJECT.CREATE becasue creating prototype mannually is what OBJECT.CREATE does
+//
+//
+//
+// extra infor - what a .CALL method looks and works like -
+// const person = {
+//   fullName: function(city, country) {
+//     return this.firstName + " " + this.lastName + "," + city + "," + country;
+//   }
+// }
+// const person1 = {
+//   firstName:"John",
+//   lastName: "Doe"
+// }
+// person.fullName.call(person1, "Oslo", "Norway");
 //
 //
 ///////////////////// lecture finish bsdk
