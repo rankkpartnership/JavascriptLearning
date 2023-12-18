@@ -549,91 +549,91 @@
 //
 //
 ///////////////////// Lecture 215 - Static Methods
-//
-//
-// to understand what a static method is, ARRAY.FROM()
-// this method converts any array like structure to a REAL ARRAY
-// in the console we can write array.from(document.querySelectorAll('h1')); and this will return an array with h1 node
-//
-// so now we know that ARRAY is also a constructor
-// we can make an array [1,2,3]
-// this array is made using the constructor function ARRAY
-//
-// so now we know Array constructor has some properties - like FROM
-// but this is not a method on the PROTOTYPE of the ARRAY CONSTRUCTOR
-// it is LITERALLY STATIC ON the ARRAY CONSTRUCTOR
-// so you can use array.from([any array like structure])
-// but if an existing array is there - [1,2,3] on this you cannot call the method FROM
-// [1,2,3].from() - this will give error
-//
-//
-// we saw this is Internationalization of numbers
-// we saw Number.parseFloat(12) - this is again a STATIC method so it can be called using NUMBER
-// but we cannot just do nameOfVariable.parseFloat(23); - this will give error
-//
-//
-//
-//
-//
-// now that we have this knowledge, we need to use this for CONSTRUCTOR FUNCTIONS AND CLASSES AS WELL GANDU
-//
+// //
+// //
+// // to understand what a static method is, ARRAY.FROM()
+// // this method converts any array like structure to a REAL ARRAY
+// // in the console we can write array.from(document.querySelectorAll('h1')); and this will return an array with h1 node
+// //
+// // so now we know that ARRAY is also a constructor
+// // we can make an array [1,2,3]
+// // this array is made using the constructor function ARRAY
+// //
+// // so now we know Array constructor has some properties - like FROM
+// // but this is not a method on the PROTOTYPE of the ARRAY CONSTRUCTOR
+// // it is LITERALLY STATIC ON the ARRAY CONSTRUCTOR
+// // so you can use array.from([any array like structure])
+// // but if an existing array is there - [1,2,3] on this you cannot call the method FROM
+// // [1,2,3].from() - this will give error
+// //
+// //
+// // we saw this is Internationalization of numbers
+// // we saw Number.parseFloat(12) - this is again a STATIC method so it can be called using NUMBER
+// // but we cannot just do nameOfVariable.parseFloat(23); - this will give error
+// //
+// //
+// //
+// //
+// //
+// // now that we have this knowledge, we need to use this for CONSTRUCTOR FUNCTIONS AND CLASSES AS WELL GANDU
+// //
 
-const Insaan1 = function (naamBSDK, DobSob) {
-  this.naamBSDK = naamBSDK;
-  this.DobSob = DobSob;
-};
-const Gandu = new Insaan1('Gaandu101', 1985);
+// const Insaan1 = function (naamBSDK, DobSob) {
+//   this.naamBSDK = naamBSDK;
+//   this.DobSob = DobSob;
+// };
+// const Gandu = new Insaan1('Gaandu101', 1985);
 
-//static methods in CONSTRUCTOR FUNCTIONS
-Insaan1.hello = function () {
-  console.log(' hello alpha');
-  console.log(this);
-  // this is the rule, remember whatever object is calling the method, the THIS keyword will point to that inside that METHOD
-};
-Insaan1.hello();
-// Gandu.hello(); - this will not work because HELLO is a static function and not made on the INSAAN1 PROTOTYPE
-// so an INSTANCE of INSAAN1 will not INHERIT the property of HELLO
-// samjha crappy
-//
-console.log(Gandu);
+// //static methods in CONSTRUCTOR FUNCTIONS
+// Insaan1.hello = function () {
+//   console.log(' hello alpha');
+//   console.log(this);
+//   // this is the rule, remember whatever object is calling the method, the THIS keyword will point to that inside that METHOD
+// };
+// Insaan1.hello();
+// // Gandu.hello(); - this will not work because HELLO is a static function and not made on the INSAAN1 PROTOTYPE
+// // so an INSTANCE of INSAAN1 will not INHERIT the property of HELLO
+// // samjha crappy
+// //
+// console.log(Gandu);
 
-// so this STATIC METHODS if we can also do in CLASSES, here is how -
-class Insaan1CL {
-  constructor(fullName, dob) {
-    this.fullName = fullName;
-    this.dob = dob;
-  }
-  calcAge() {
-    console.log(2037 - this.dob);
-  }
-  greet() {
-    console.log(`lowdiya sala chavanprash ${this.fullName}`);
-  }
-  get age() {
-    return 2037 - this.dob;
-  }
-  set fullName(name) {
-    if (name.includes(' ')) {
-      return (this._fullName = name);
-    } else {
-      alert('you entered an incorrect full name');
-    }
-  }
-  get fullName() {
-    return this._fullName;
-  }
+// // so this STATIC METHODS if we can also do in CLASSES, here is how -
+// class Insaan1CL {
+//   constructor(fullName, dob) {
+//     this.fullName = fullName;
+//     this.dob = dob;
+//   }
+//   calcAge() {
+//     console.log(2037 - this.dob);
+//   }
+//   greet() {
+//     console.log(`lowdiya sala chavanprash ${this.fullName}`);
+//   }
+//   get age() {
+//     return 2037 - this.dob;
+//   }
+//   set fullName(name) {
+//     if (name.includes(' ')) {
+//       return (this._fullName = name);
+//     } else {
+//       alert('you entered an incorrect full name');
+//     }
+//   }
+//   get fullName() {
+//     return this._fullName;
+//   }
 
-  // static methods can be written using STATIC KEYWORD
-  static hello() {
-    console.log(' hello alpha');
-    console.log(this);
-  }
-}
-const human1 = new Insaan1CL('human1 withSpaceBC', 1985, [1, 5, 10]);
-Insaan1CL.hello();
-// human1.hello(); - this will give error as hello is a static function
-//
-//
+//   // static methods can be written using STATIC KEYWORD
+//   static hello() {
+//     console.log(' hello alpha');
+//     console.log(this);
+//   }
+// }
+// const human1 = new Insaan1CL('human1 withSpaceBC', 1985, [1, 5, 10]);
+// Insaan1CL.hello();
+// // human1.hello(); - this will give error as hello is a static function
+// //
+// //
 ///////////////////// lecture finish bsdk
 //
 //
@@ -641,62 +641,63 @@ Insaan1CL.hello();
 //
 //
 ///////////////////// Lecture 216 - OBJECT.CREATE
-//
-//
-// so we studied 2 ways to create objects - via CONSTRUCTOR FUNCTIONS or ES6 CLASSES
-// the third way, is using OBJECT.CREATE
-// so when we use object.create - it is very different from  constructor and ES6 way
-// sowith object.creat -
-// 1) there is still the idea of PROTOTYPAL INHERITANCE
-// 2) NO PROTOTYPE PROPERTIES
-// 3) NO CONSTRUCTOR FUNCTIONS
-// 4) NO NEW OPERATOR
-//
-// so we can use object.create to esentially manually set the prototype of an object to ANY OTHER OBJECT WE WANT
-// PIMP PIMP IMP PIMP
-// THIS IS THE MAIN LEARNING, GOT IT BEHENCHOD?
-//
-// so now we try to create the INSAAN object from before using object.create
-//
-// so first we define an object literal whose properties we want the new instance to have when we create it using object.create
-// so in object literal we can just write methods like calcAge
-//
-const Insaan2Proto = {
-  calcAge() {
-    console.log(2037 - this.dob);
-    // to create properties we can make a function
-  },
-  init(fullName, dob) {
-    this.fullName = fullName;
-    this.dob = dob;
-  },
-};
-const gandu2 = Object.create(Insaan2Proto);
-console.log(gandu2);
-// // this is chutiya way of doing it, we should do it programmatically
-// gandu2.fullName = 'gaandu2';
-// gandu2.dob = 1985;
+// //
+// //
+// // so we studied 2 ways to create objects - via CONSTRUCTOR FUNCTIONS or ES6 CLASSES
+// // the third way, is using OBJECT.CREATE
+// // so when we use object.create - it is very different from  constructor and ES6 way
+// // sowith object.creat -
+// // 1) there is still the idea of PROTOTYPAL INHERITANCE
+// // 2) NO PROTOTYPE PROPERTIES
+// // 3) NO CONSTRUCTOR FUNCTIONS
+// // 4) NO NEW OPERATOR
+// //
+// // so we can use object.create to esentially manually set the prototype of an object to ANY OTHER OBJECT WE WANT
+// // PIMP PIMP IMP PIMP
+// // THIS IS THE MAIN LEARNING, GOT IT BEHENCHOD?
+// //
+// // so now we try to create the INSAAN object from before using object.create
+// //
+// // so first we define an object literal whose properties we want the new instance to have when we create it using object.create
+// // so in object literal we can just write methods like calcAge
+// //
+// const Insaan2Proto = {
+//   calcAge() {
+//     console.log(2037 - this.dob);
+//     // to create properties we can make a function
+//   },
+//   init(fullName, dob) {
+//     this.fullName = fullName;
+//     this.dob = dob;
+//   },
+// };
+// const gandu2 = Object.create(Insaan2Proto);
+// console.log(gandu2);
+// // // this is chutiya way of doing it, we should do it programmatically
+// // gandu2.fullName = 'gaandu2';
+// // gandu2.dob = 1985;
 
-console.log(gandu2.__proto__);
-console.log(gandu2.__proto__ === Insaan2Proto);
-gandu2.init('gaandu2', 1985);
-gandu2.calcAge();
-console.log(gandu2);
-//
-const gandu3 = Object.create(Insaan2Proto);
-gandu3.init('gaandu3', 1986);
-console.log(gandu3);
-//
-//
+// console.log(gandu2.__proto__);
+// console.log(gandu2.__proto__ === Insaan2Proto);
+// gandu2.init('gaandu2', 1985);
+// gandu2.calcAge();
+// console.log(gandu2);
+// //
+// const gandu3 = Object.create(Insaan2Proto);
+// gandu3.init('gaandu3', 1986);
+// console.log(gandu3);
+// //
+// //
 ///////////////////// lecture finish bsdk
 //
 //
 //
 //
 //
-///////////////////// Lecture 217
+///////////////////// Lecture 217 - Coding Challenge 2
 //
 //
+
 //
 //
 ///////////////////// lecture finish bsdk
