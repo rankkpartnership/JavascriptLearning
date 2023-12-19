@@ -865,3 +865,15 @@ console.log(ganduStudent1 instanceof Object);
 ///////////////////// Lecture 219
 //
 //
+
+//
+//
+///////////////////// lecture finish bsdk
+//
+//
+//
+//
+//
+///////////////////// Lecture 220
+//
+//
