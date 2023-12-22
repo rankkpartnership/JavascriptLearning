@@ -928,85 +928,95 @@
 //
 //
 ///////////////////// Lecture 220 - INHERITANCE BETWEEN CLASSES IN ES6 CLASSES
-//
-//
-// so we know that ES6 classes just provides a layer of abstraction on how JS actually works behind the scenes
-// to make a class inherit from other classes we need 2 things- EXTENDS keyword & SUPER function
-//
-// syntax
-// class NameOfChildClass extends NameOfParentClass {
-//                                            consturctor (parametersOfParent1,parametersOfParent2,parametersOfParent3, parametersOfStudent1,parametersOfStudent2) {
-//                                                        // this super thing HAS TO HAPPEN FIRST, because it is responsible to link the THIS keyword to the SUB-CLASS
-//                                                        super (parametersOfParent1,parametersOfParent2,parametersOfParent3){
-//                                                                                                                            }
-//                                                                                                                                                                  }
-//                                                  }
-//
+// //
+// //
+// // so we know that ES6 classes just provides a layer of abstraction on how JS actually works behind the scenes
+// // to make a class inherit from other classes we need 2 things- EXTENDS keyword & SUPER function
+// //
+// // syntax
+// // class NameOfChildClass extends NameOfParentClass {
+// //                                            consturctor (parametersOfParent1,parametersOfParent2,parametersOfParent3, parametersOfStudent1,parametersOfStudent2) {
+// //                                                        // this super thing HAS TO HAPPEN FIRST, because it is responsible to link the THIS keyword to the SUB-CLASS
+// //                                                        super (parametersOfParent1,parametersOfParent2,parametersOfParent3){
+// //                                                                                                                            }
+// //                                                                                                                                                                  }
+// //                                                  }
+// //
 
+// //
+// class Insaan1CL {
+//   constructor(fullName, dob) {
+//     this.fullName = fullName;
+//     this.dob = dob;
+//   }
+//   calcAge() {
+//     console.log(2037 - this.dob);
+//   }
+//   greet() {
+//     console.log(`heelo madarchod ${this.fullName}`);
+//   }
+//   get age() {
+//     return 2037 - this.dob;
+//   }
+//   set fullName(name) {
+//     if (name.includes(' ')) {
+//       return (this._fullName = name);
+//     } else {
+//       alert('you entered an incorrect full name');
+//     }
+//   }
+//   get fullName() {
+//     return this._fullName;
+//   }
+
+//   // static methods can be written using STATIC KEYWORD
+//   static hello() {
+//     console.log(`hello alpha ${this.fullName}`);
+//     console.log(this);
+//   }
+// }
+// const human1 = new Insaan1CL('human1 withSpaceBC', 1985);
+// Insaan1CL.hello();
+// console.log(human1);
+// const gandu1 = new Insaan1CL('gandu101 NoSpace', 1991);
+// human1.hello;
+// gandu1.hello;
+// gandu1.calcAge();
+
+// class StudentCL extends Insaan1CL {
+//   constructor(fullName, dob, course) {
+//     super(fullName, dob);
+//     this.course = course;
+//   }
+//   introduce() {
+//     console.log(
+//       `heelo newbi, this is from child class ka method ${this.fullName} `
+//     );
+//   }
+//   calcAge() {
+//     console.log(
+//       `this is from CHILD CLASS overriding the PARENT CLASS ka method - so student name ${this.fullName}`
+//     );
+//   }
+// }
+// const laundiya1 = new StudentCL('laundiya1 chaman', 1991, 'compsci');
+// console.log(laundiya1);
+// laundiya1.greet();
+// laundiya1.introduce();
+// laundiya1.calcAge();
+// // human1.hello(); - this will give error as hello is a static function
+// //
+// //
+///////////////////// lecture finish bsdk
 //
-class Insaan1CL {
-  constructor(fullName, dob) {
-    this.fullName = fullName;
-    this.dob = dob;
-  }
-  calcAge() {
-    console.log(2037 - this.dob);
-  }
-  greet() {
-    console.log(`heelo madarchod ${this.fullName}`);
-  }
-  get age() {
-    return 2037 - this.dob;
-  }
-  set fullName(name) {
-    if (name.includes(' ')) {
-      return (this._fullName = name);
-    } else {
-      alert('you entered an incorrect full name');
-    }
-  }
-  get fullName() {
-    return this._fullName;
-  }
-
-  // static methods can be written using STATIC KEYWORD
-  static hello() {
-    console.log(`hello alpha ${this.fullName}`);
-    console.log(this);
-  }
-}
-const human1 = new Insaan1CL('human1 withSpaceBC', 1985);
-Insaan1CL.hello();
-console.log(human1);
-const gandu1 = new Insaan1CL('gandu101 NoSpace', 1991);
-human1.hello;
-gandu1.hello;
-gandu1.calcAge();
-
-class StudentCL extends Insaan1CL {
-  constructor(fullName, dob, course) {
-    super(fullName, dob);
-    this.course = course;
-  }
-  introduce() {
-    console.log(
-      `heelo newbi, this is from child class ka method ${this.fullName} `
-    );
-  }
-  calcAge() {
-    console.log(
-      `this is from CHILD CLASS overriding the PARENT CLASS ka method - so student name ${this.fullName}`
-    );
-  }
-}
-const laundiya1 = new StudentCL('laundiya1 chaman', 1991, 'compsci');
-console.log(laundiya1);
-laundiya1.greet();
-laundiya1.introduce();
-laundiya1.calcAge();
-
-// human1.hello(); - this will give error as hello is a static function
 //
+//
+//
+//
+///////////////////// Lecture 221 - inheitance between classes using OBJECT.CREATE 
+//
+//
+const Insaan
 //
 //
 ///////////////////// lecture finish bsdk
@@ -1015,6 +1025,6 @@ laundiya1.calcAge();
 //
 //
 //
-///////////////////// Lecture 221
+///////////////////// Lecture 22
 //
 //
