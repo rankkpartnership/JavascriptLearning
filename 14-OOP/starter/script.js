@@ -1059,10 +1059,73 @@
 //
 //
 //
-//
 ///////////////////// Lecture 222 - another class example
 //
+// so we have learnt about classes, now we know when you write a class, you write all the properties which are passed into the constructor function as arguements
+// BUT BUT BUT we can also make the class have PROPERTIES that require NO INPUT
+// so you can see below, the constructor function is passed only 3 arguements, but  the ACCOUNT class has 5 properties
 //
+// also a key thing to remember is that, on this class, you have properties,
+// you should NEVER interact/change/modify these properties DIRECTLY, you should use METHODS to interact with these properties
+// got it bc
+//
+class Account {
+  constructor(owner, currency, pin) {
+    this.owner = owner;
+    this.currency = currency;
+    this.pin = pin;
+    this.movements = [];
+    this.locale = navigator.language;
+    console.log(`thanks for opening account bhosidike ${this.owner}`);
+    console.log(this);
+  }
+  // public interface
+  // so now you can see above that there is an object, and like written above,
+  // we should NEVER interact with properties DIRECTLY
+  // so we have created methods - what do these methods do ?
+  // these methods INTERACT with our OBJECT and change/modify/edit it
+  // PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+  // PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+  // PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+  // PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+  // PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+  // PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+  // PIMP PIMP PIMP PIMP PIMP PIMP PIMP
+  // THESE ARE CALLED API
+  // SO whenever we have an object, we make methods to interact with its properties, its called making an api
+  //
+  // PUBLIC INTERFACE
+  deposit(value) {
+    this.movements.push(value);
+  }
+  withdraw(value) {
+    this.deposit(-value);
+  }
+  // so now to understand why classes need private methods
+  // so if a bank wants to approve a loan, only bank should have access to this method approveLOAN
+  // but requestLOAN method ,all account holders should have access to
+  // so you see there is a difference, and thats why we need
+  // DATA PRIVACT or DATA ENCAPSULATION
+  // next lecture padho chutiyo
+  approveLoan(value) {
+    return true;
+  }
+  requestLoan(value) {
+    if (this.approveLoan(value)) {
+      this.movements.push(value);
+      console.log(`congrats you got a loan of ${value}`);
+      console.log(this);
+    } else {
+      console.log('gand marra');
+    }
+  }
+}
+const abcd = new Account('abcd', 'Rupees', 1111);
+abcd.deposit(250);
+abcd.withdraw(140);
+console.log(abcd);
+abcd.requestLoan(2000);
+abcd.approveLoan(2000);
 //
 //
 ///////////////////// lecture finish bsdk
@@ -1071,6 +1134,14 @@
 //
 //
 //
+///////////////////// Lecture 223
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
 ///////////////////// Lecture 22
-//
-//
