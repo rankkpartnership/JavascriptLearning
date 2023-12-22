@@ -1137,13 +1137,30 @@
 //
 // DATA ENCAPSULATION basically means to keep some PROPERTIES & METHODS private INSIDE the CLASS
 // soooo they are NOT ACCESSIBLE from OUTSIDE of the CLASS
+// then the rest of the methods are basically exposed as A PUBLIC INTERFACE, which we can also call API
+//
+// so this is essential to do, in ANYTHING which is more than a toy application
+// there are 2 reasons we use DATA ENCAPSULATION AND DATA PRIVACY
+// 1 - it is to PREVENT code from outside of a CLASS to accidentally manipulate our data INSIDE the class
+// 2 - we want to make APIs so that we bundle some methods which we use to change the data, but that gives us the FREEDOM to play with internal methods, because we know external code is not dependant on private code,
+// so changes in the code will not break our entire code
+//
+// this entire thing is a CONVENTION
+// in JAVASCRIPT there is no REAL DATA PRIVACY
+// it is basically faking
+// cause private methods dont really exist
 //
 class Account {
   constructor(owner, currency, pin) {
     this.owner = owner;
     this.currency = currency;
-    this.pin = pin;
-    this.movements = [];
+    // movements is a super PIMP property, and we need to mkae sure people dont fuck with it
+    // but this is a convention between coders, that we just use an UNDERSCORE before the name
+    // and this stands for PROTECTED PROPERTY
+    this._movements = [];
+    this._pin = pin;
+
+    //this.movements = [];
     this.locale = navigator.language;
     console.log(`thanks for opening account bhosidike ${this.owner}`);
     console.log(this);
@@ -1151,18 +1168,20 @@ class Account {
 
   // PUBLIC INTERFACE
   deposit(value) {
-    this.movements.push(value);
+    this._movements.push(value);
   }
   withdraw(value) {
     this.deposit(-value);
   }
-
-  approveLoan(value) {
+  getMovements() {
+    return this._movements;
+  }
+  _approveLoan(value) {
     return true;
   }
   requestLoan(value) {
-    if (this.approveLoan(value)) {
-      this.movements.push(value);
+    if (this._approveLoan(value)) {
+      this._movements.push(value);
       console.log(`congrats you got a loan of ${value}`);
       console.log(this);
     } else {
@@ -1171,12 +1190,27 @@ class Account {
   }
 }
 const abcd = new Account('abcd', 'Rupees', 1111);
+//
+// abcd._movements.push(250);
+// abcd._movements.push(-140);
+// we shouldnt do this above bullshit cause you can see the UNDERSCORE
 abcd.deposit(250);
 abcd.withdraw(140);
 console.log(abcd);
 abcd.requestLoan(2000);
-abcd.approveLoan(2000);
+//abcd.approveLoan(2000);
+console.log(abcd.getMovements());
 //
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 22
+//
+//
+
 //
 /////////////////// lecture finish bsdk
 //
