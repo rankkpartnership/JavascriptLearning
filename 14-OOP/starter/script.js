@@ -1013,10 +1013,45 @@
 //
 //
 //
-///////////////////// Lecture 221 - inheitance between classes using OBJECT.CREATE 
+///////////////////// Lecture 221 - inheitance between classes using OBJECT.CREATE
 //
+// so in this we again see the same PROTOTYPE chain being formed,
+// if you see code below, first a class  in made INSAAN,
+// then uska bacha class is made STUDENT
+// there is an INIT function in both classes, so when gandu calls it then student wall method is used - polymorphism
+// but when gaandu calls greet, it goes up the prototype chain and finds greet method in INSAAN class - PROTOTYPAL INHERITANCE
 //
-const Insaan
+const Insaan1CL = {
+  init(firstName, dob, lastName) {
+    this.firstName = firstName;
+    this.dob = dob;
+    this.lastName = lastName;
+  },
+
+  calcAge() {
+    console.log(2037 - this.dob);
+  },
+  greet() {
+    console.log(`heelo madarchod ${this.firstName}`);
+  },
+};
+const StudentCL = Object.create(Insaan1CL);
+const gandu202 = Object.create(StudentCL);
+console.log(gandu202);
+StudentCL.init = function (firstName, dob, lastName, course) {
+  Insaan1CL.init.call(this, firstName, dob, lastName);
+  this.course = course;
+};
+gandu202.init('gaandu', 1985, 'nohoneynomoney', 'MSC-BSC');
+console.log(gandu202);
+gandu202.greet();
+gandu202.calcAge();
+console.log(gandu202.__proto__);
+console.log(gandu202.__proto__ === Insaan1CL.prototype);
+console.log(gandu202.__proto__.__proto__ === Insaan1CL.__proto__);
+console.log(gandu202.__proto__.__proto__.__proto__ === Insaan1CL.__proto__);
+console.log(StudentCL.__proto__ === Insaan1CL.__proto__);
+console.log(StudentCL.__proto__.__proto__ === Insaan1CL.__proto__);
 //
 //
 ///////////////////// lecture finish bsdk
