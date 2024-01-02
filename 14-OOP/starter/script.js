@@ -1150,38 +1150,145 @@
 // it is basically faking
 // cause private methods dont really exist
 //
+// class Account {
+//   constructor(owner, currency, pin) {
+//     this.owner = owner;
+//     this.currency = currency;
+//     // movements is a super PIMP property, and we need to mkae sure people dont fuck with it
+//     // but this is a convention between coders, that we just use an UNDERSCORE before the name
+//     // and this stands for PROTECTED PROPERTY
+//     this._movements = [];
+//     this._pin = pin;
+
+//     //this.movements = [];
+//     this.locale = navigator.language;
+//     console.log(`thanks for opening account bhosidike ${this.owner}`);
+//     console.log(this);
+//   }
+
+//   // PUBLIC INTERFACE
+//   deposit(value) {
+//     this._movements.push(value);
+//   }
+//   withdraw(value) {
+//     this.deposit(-value);
+//   }
+//   getMovements() {
+//     return this._movements;
+//   }
+//   _approveLoan(value) {
+//     return true;
+//   }
+//   requestLoan(value) {
+//     if (this._approveLoan(value)) {
+//       this._movements.push(value);
+//       console.log(`congrats you got a loan of ${value}`);
+//       console.log(this);
+//     } else {
+//       console.log('gand marra');
+//     }
+//   }
+// }
+// const abcd = new Account('abcd', 'Rupees', 1111);
+// //
+// // abcd._movements.push(250);
+// // abcd._movements.push(-140);
+// // we shouldnt do this above bullshit cause you can see the UNDERSCORE
+// abcd.deposit(250);
+// abcd.withdraw(140);
+// console.log(abcd);
+// abcd.requestLoan(2000);
+// //abcd.approveLoan(2000);
+// console.log(abcd.getMovements());
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 224 - ENCAPSULATION - PRIVATE CLASS FIELDS AND METHODS
+//
+//
+// so like earlier i told you that in JS classes are fake
+// and NOT like real classes from JAVA , cause class are basically a layer of abstraction over CONSTRUCTOR functions
+// but this is changing, so in JS if CLASS FIELDS are introduced,
+// then classes will have new POWERS which the CONSTRUCTOR functions dont have
+// hence it is SORTA important
+// kya pata - important thing to remember is - understand how prototypal inheritance works, and how constructor functions work
+// that is bc
+//
+// so CLASS FIELDS ARE -
+// 1) public fields
+// 2) private fields
+// 3) private methods
+// 4) private methods - this has not yet been implemented, only google chrome does it
+// and even google chrome looks at this like a private field and NOT A method yet
+
+//
+// so as you can see the above are difference things you can do inside a class
+// we learnt in the earlier video, that we can make a static method on a class
+// so basically all of the options you see above, also have a STATIC equivalent of them
+// and it works the same way, just add the word STATIC before it
+
+//
+// we can think of a field like a PROPERTY that will be on ALL INSTANCES
+// so we can also call it PUBLIC INSTANCE FIELD
+// syntax
+// class NameOfClass {
+//public fields
+//   nameOfField = dataOfField;
+//   locale = navigator.language;
+//   _movements = [];
+// }
+//
+
 class Account {
+  // PUBLIC FIELDS (INSTANCES)
+  // public instance field - these properties will be present on all instances created from this OBJECT
+  // this means that they ARE NOT on the prototype
+  // remember - methods are on the prototype
+  // remember - public feilds are on instances
+  locale = navigator.language;
+
+  // PIRVATE FIELDS (INSTANCES)
+  // so this is a way, in which we can make the PROPERTIES inside a CLASS can be kept TRUELY private
+  // and cannot be accessed by methods or functions from outside the class
+  // syntax  - using the HASHTAG before the property name
+  // #nameOfPrivateField = dataOfPrivateField
+  // again remember these are available on the INSTANCES and NOT on the PROTOTYPE
+  #movements = [];
+  #pin;
+  // so the pin number for a bank must be kept private
+  // but you can see that we are receiving the pin number from the function and SETTING it
+  // so here we just declare the pin, which gets is treated as UNDEFINED variable, but when you look below, later the #pin then gets set
   constructor(owner, currency, pin) {
     this.owner = owner;
     this.currency = currency;
-    // movements is a super PIMP property, and we need to mkae sure people dont fuck with it
-    // but this is a convention between coders, that we just use an UNDERSCORE before the name
-    // and this stands for PROTECTED PROPERTY
-    this._movements = [];
-    this._pin = pin;
-
-    //this.movements = [];
-    this.locale = navigator.language;
+    this.#pin = pin;
     console.log(`thanks for opening account bhosidike ${this.owner}`);
     console.log(this);
   }
 
-  // PUBLIC INTERFACE
+  // PUBLIC INTERFACE & PUBLIC METHODS
   deposit(value) {
-    this._movements.push(value);
+    this.#movements.push(value);
   }
   withdraw(value) {
     this.deposit(-value);
   }
   getMovements() {
-    return this._movements;
+    return this.#movements;
   }
   _approveLoan(value) {
+//#approveLoan(value) { ------ this is the way to do it, once PRIVATE METHODS come into existance in JS
     return true;
   }
   requestLoan(value) {
     if (this._approveLoan(value)) {
-      this._movements.push(value);
+//  if (this.#approveLoan(value)) { ------ this is the way to do it, once PRIVATE METHODS come into existance in JS
+
+      this.#movements.push(value);
       console.log(`congrats you got a loan of ${value}`);
       console.log(this);
     } else {
@@ -1199,18 +1306,12 @@ abcd.withdraw(140);
 console.log(abcd);
 abcd.requestLoan(2000);
 //abcd.approveLoan(2000);
-console.log(abcd.getMovements());
 //
+// these two results will show that #MOVEMENT & #PIN are PRIVATE FIELDS
+// console.log(abcd.getMovements());
+//console.log(abcd.#pin);
+//console.log(abcd.#movements);
 //
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-///////////////////// Lecture 224 - ENCAPSULATION - PRIVATE CLASS FIELDS AND METHODS
-//
-//
-
 //
 /////////////////// lecture finish bsdk
 //
