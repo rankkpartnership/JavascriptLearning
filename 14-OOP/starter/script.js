@@ -170,7 +170,7 @@
 // console.log(sastiMasti);
 // testName2.calcAge();
 // //
-// // we have a way of checking the prototype of an object using - __proto_
+// // we have a way of checking the prototype of an object using - .__proto__
 // // syntax - console.log(sastiMasti.__proto__);
 // console.log(sastiMasti.__proto__);
 // // the PROTO property of sastiMasti should be the same as the PROTPTYPE property of Insaan3
@@ -646,7 +646,7 @@
 // // so we studied 2 ways to create objects - via CONSTRUCTOR FUNCTIONS or ES6 CLASSES
 // // the third way, is using OBJECT.CREATE
 // // so when we use object.create - it is very different from  constructor and ES6 way
-// // sowith object.creat -
+// // sowith object.create -
 // // 1) there is still the idea of PROTOTYPAL INHERITANCE
 // // 2) NO PROTOTYPE PROPERTIES
 // // 3) NO CONSTRUCTOR FUNCTIONS
@@ -788,7 +788,7 @@
 //   // now look closely above, the student has code which is repeated from INSAAN
 //   // so we want to make student child class of the insaan class, so firstName & dob are not repeated
 //   //Insaan(firstName,dob);
-//   // the above line will give error because, now Inaan is being called like regular function
+//   // the above line will give error because, now Insaan is being called like regular function
 //   // and when we call regular function, the THIS keyword is set to undefined, hence it will give an error
 //   // we know .call METHOD when used, sets the THIS keyword to the function calling it
 //   Insaan.call(this, firstName, dob);
@@ -843,7 +843,7 @@
 // //
 // //
 // //
-// // extra infor - what a .CALL method looks and works like -
+// // extra info - what a .CALL method looks and works like -
 // // const person = {
 // //   fullName: function(city, country) {
 // //     return this.firstName + " " + this.lastName + "," + city + "," + country;
@@ -1207,7 +1207,7 @@ console.log(abcd.getMovements());
 //
 //
 //
-///////////////////// Lecture 22
+///////////////////// Lecture 224 - ENCAPSULATION - PRIVATE CLASS FIELDS AND METHODS
 //
 //
 
