@@ -1415,6 +1415,77 @@
 //
 //
 //
-///////////////////// Lecture 22
+///////////////////// Lecture 227 ///////////////////////////////////////// Coding Challenge #4
 //
 //
+/*
+1. Re-create challenge #3, but this time using ES6 classes: create an 'EVCl' child class of the 'CarCl' class
+2. Make the 'charge' property private;
+3. Implement the ability to chain the 'accelerate' and 'chargeBattery' methods of this class, and also update the 'brake' method in the 'CarCl' class. They experiment with chining!
+
+DATA CAR 1: 'Rivian' going at 120 km/h, with a charge of 23%
+
+GOOD LUCK 😀
+*/
+//  Coding Challenge #3
+/*
+// 1. Use a constructor function to implement an Electric Car (called EV) as a CHILD "class" of Car. Besides a make and current speed, the EV also has the current battery charge in % ('charge' property);
+// 2. Implement a 'chargeBattery' method which takes an argument 'chargeTo' and sets the battery charge to 'chargeTo';
+// 3. Implement an 'accelerate' method that will increase the car's speed by 20, and decrease the charge by 1%. Then log a message like this: 'Tesla going at 140 km/h, with a charge of 22%';
+// 4. Create an electric car object and experiment with calling 'accelerate', 'brake' and 'chargeBattery' (charge to 90%). Notice what happens when you 'accelerate'! HINT: Review the definiton of polymorphism 😉
+
+// DATA CAR 1: 'Tesla' going at 120 km/h, with a charge of 23%
+// GOOD LUCK 😀
+// */
+//
+class CarMakerCL {
+  constructor(carMake, currentSpeed) {
+    this.carMake = carMake;
+    this.currentSpeed = currentSpeed;
+  }
+  accelerate() {
+    this.currentSpeed += 10;
+    console.log(`the ${this.carMake} is now driving at ${this.currentSpeed}`);
+    return this;
+  }
+  brake() {
+    this.currentSpeed -= 10;
+    return this;
+  }
+}
+class EVCar extends CarMakerCL {
+  #batteryCharge;
+  yearModel;
+  batteryUnit;
+  constructor(carMake, currentSpeed, batteryCharge, yearModel, batteryUnit) {
+    super(carMake, currentSpeed);
+    this.#batteryCharge = batteryCharge;
+    this.yearModel = yearModel;
+    this.batteryUnit = 'Percentage';
+  }
+  accelerate() {
+    this.currentSpeed += 20;
+    this.#batteryCharge -= 1;
+    console.log(
+      `the ${this.carMake} is now driving at ${
+        this.currentSpeed
+      }, with a current charge of ${this.#batteryCharge} ${this.batteryUnit}`
+    );
+    return this;
+  }
+  chargeTo(val) {
+    this.#batteryCharge = val;
+    return this;
+  }
+}
+const EVCar1 = new EVCar('Rivian', 120, 23, 2023);
+console.log(EVCar1);
+EVCar1.accelerate().brake().chargeTo(80).accelerate();
+console.log(EVCar1.__proto__);
+console.log(EVCar1.__proto__.__proto__);
+console.log(CarMakerCL.__proto__);
+console.log(EVCar1.__proto__.__proto__ === CarMakerCL.prototype);
+// console.log(EVCar1.#batteryCharge);
+//
+//
+/////////////////// lecture finish bsdk
