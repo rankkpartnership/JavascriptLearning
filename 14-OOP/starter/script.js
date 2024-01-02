@@ -1374,6 +1374,7 @@
 //     }
 //   }
 //   // so we can have public as well as private static methods
+// // so a static method is available ONLY on the class---- so it cannot access the instance PROPERTIES NOR the METHODS
 //   static helper() {
 //     console.log('helper static method');
 //   }
@@ -1402,10 +1403,11 @@
 
 //
 //
-///////////////////// Lecture 22
+///////////////////// Lecture 226 - Classes summary
 //
 //
-
+// things to remember - constructor functions, classes, prototypal inheritance, classes inheriting from other classes, methods in classes, creating methods in constructor functions, creating methods in classes
+// terms - class, constructor, console.dir, prototype, .__proto__ , get, set, public, private, _convention, chaining methods, static methods, extends, constructor, super
 //
 //
 /////////////////// lecture finish bsdk
