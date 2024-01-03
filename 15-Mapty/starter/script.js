@@ -57,6 +57,16 @@ const inputElevation = document.querySelector('.form__input--elevation');
 //
 ///////////////////// Lecture 233 - USNING A THIRD PARTY LIBRARY - LEAFLET
 //
+// a third party library is something which is developped by other developpers, and they allow us to use it
+// leaflet is a third party library which allows us to display maps
+// so when we go to any THIRD party library, we can either download the whole library and store it on our computer
+// or we can look for a HOSTED library, this means this is hosted somewhere by someone and we only access it
+// or we can use a PACKAGE manager, and use NPM and directly install the library into our application (we will do this later)
+// the EASIEST way is to use something that is already hosted using CDN (content delivery network) - and when we use this - we will NEED a CSS FILE AND A JAVASCRIPT FILE
+// so when we paste a hosted third party library, and we need the JAVASCRIPT file, we need to copy paste the link in out HTML file HEAD
+// and we need to ensure to paste it before the line of code which links our OWN JAVASCRIPT (script) file
+// so before our JAVASCRIPT file loads, the browser would have already downloaded the LEAFLET library, otherwise our code will NOT be able to work with that library
+// DEFER attribute is important to add when adding a third party library, cause it is important that we specify in our HEAD - whether we want DEFER, ASYNCHORNUS etc
 //
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
@@ -66,12 +76,77 @@ if (navigator.geolocation) {
       console.log(position, latitude, longitude);
       console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
       console.log('ho gaya');
+      const coords = [latitude, longitude];
+      // over here, L.map('map') the second map is the HTML ELEMENT ID name,
+      // so this tells the library, that ON THIS HTML ELEMENT ID, we want to display the map
+      // so the L is the nameSpace that the LEAFLET library gives us
+      // now, imagine, like INTERNATIONALIZATION  we had Intl. and then we could use methods on that
+      // so lesson is different APIs can have DIFFERENT NAMESPACES and we can use it to call different methods
+      // the L is similar for the MAPS, and we have a few methods we can call on it
+      // methods of L - 1)map 2)tileLayer 3)marker
+      // so the L variable that is created by this API, we can see it is available in the SCRIPT file
+      // as well as L variable is available on BROWSER
+      // this means L is a global variable
+      // PIMP PIMP PIMP PIMP PIMP
+      //
+      // PIMP PIMP PIMP PIMP PIMP
+      //
+      // PIMP PIMP PIMP PIMP PIMP
+      //  ALWYAS REMEMBER, A GOBAL VAIRABLE IS AVAILABLE TO ANY OF THE SCRIPS PRESENT IN OUR APPLICATION
+      // so we have to see in which ORDER at the SCRIPT files writtne because, if there is a global variable in ANY of the scripts,
+      // then that GLOBAL VARIABLE is available to all the other scripts that come after it
+      // hence the second SCRIPT FILE MUST come after the first script in the HEADER section
+
+      // map TRAINING AND DETAILS
+
+      //   const map = L.map('htmlElementID').setView(
+      // // setView  - we pass in an ARRAY with the latitude and longitude co ordinates
+      //     [Lattitude, Longitude],
+      // // so the next number is a the zoom we want from our position
+      //     ZoomLevelNumber
+      //   );
+      // //  so the map that we see on the page, is basically made up of SMALL tiles
+      // // so these tiles from the URL written below
+      // // so we can see below we are using OPENSTREETMAP but LEAFLET works with all maps
+      // // so we can use google maps here also, if we want
+      // //
+      //   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      //     attribution:
+      //       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      //   }).addTo('htmlElementID');
+      //   L.marker([Lattitude, Longitude])
+      //     .addTo('htmlElementID')
+      //     .bindPopup('A pretty CSS popup.<br> Easily customizable.')
+      //     .openPopup();
+
+      const map = L.map('map').setView(coords, 17);
+
+      L.tileLayer('https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(map);
+
+      L.marker(coords)
+        .addTo(map)
+        .bindPopup('A pretty CSS popup.<br> Easily customizable.')
+        .openPopup();
     },
     function () {
       alert('could not get POSITION chomu');
     }
   );
 }
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 234
+//
+//
+
 //
 //
 /////////////////// lecture finish bsdk
