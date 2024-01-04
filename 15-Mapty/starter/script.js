@@ -145,6 +145,13 @@ const inputElevation = document.querySelector('.form__input--elevation');
 //
 ///////////////////// Lecture 234 - displaying a marker on MAP
 //
+// so now we want a marker and a workout to be placed on the map, every time a user clicks on it
+// but we cannot use our traditional addEventListner on the entire map ELEMENT becasue, it will tell us there was a click, but wont tell us the GPS coordinates of that clicked point
+// so this LEAFLET library, and from the MAP we will get the CoOrdinates and not from the ELEMENT
+// so when we get the map, you can see we have stored it in a variable called MAP
+// LEAFLET Library has a method called ON - this is like an addEventListener, but its called by the LEAFLET library
+// go and read the DOCS section of LEAFLET  library
+
 //
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
@@ -157,16 +164,54 @@ if (navigator.geolocation) {
       const coords = [latitude, longitude];
 
       const map = L.map('map').setView(coords, 17);
+      console.log(map);
+      // here below, see the methods - .ON - bascially is like looking for a click on the map, like an addEventListener
+      // L.marker - this is METHOD which creates a marker
+      // .addTo - this is another METHOD which adds the marker to the UI of the map
+      // .bindPopup - this method binds a Pop Up to the marker with a string text
+      //
+      //
+      map.on('click', function (mapEvent) {
+        console.log(mapEvent);
+        const { lat, lng } = mapEvent.latlng;
+        console.log(lat, lng);
+
+        L.marker([lat, lng], {
+          zIndexOffSet: 10,
+          riseOffset: 200,
+          riseOnHover: true,
+          shadowPane: 'shadowPane',
+          pane: 'markerPane',
+          opacity: 0.75,
+        })
+          .addTo(map)
+          // .bindPopup('Exercise KIYA')
+          // first we used to do this because we only knew to pass string into pop up
+          // but INSTEAD OF SPECIFYING A STRING, WE CAN ALSO SPECIFY A BRAND NEW POPUP OBJECT which will then contain a couple of options
+          // so when we say options - it means that, we can tell the function quite a few details of how we want it to behave
+          // so like the popup that is created, we do the following by placing all these things inside the object which we pass to the method as OPTIONS
+          // read the documentation
+          // last is class name, here we can specify the class name, we want the pop up to take
+          // so here we can make the pop up designed in CSS just how we want it
+          //
+          .bindPopup(
+            L.popup({
+              maxWidth: 250,
+              minWidth: 100,
+              keepInView: true,
+              autoClose: false,
+              closeOnClick: false,
+              className: 'running-popup',
+            })
+          )
+          .setPopupContent('workout BC')
+          .openPopup();
+      });
 
       L.tileLayer('https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
-
-      L.marker(coords)
-        .addTo(map)
-        .bindPopup('A pretty CSS popup.<br> Easily customizable.')
-        .openPopup();
     },
     function () {
       alert('could not get POSITION chomu');
@@ -174,6 +219,16 @@ if (navigator.geolocation) {
   );
 }
 //
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 235 Rendering a WORKOUT FORM
+//
+//
+
 //
 /////////////////// lecture finish bsdk
 //
