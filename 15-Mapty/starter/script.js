@@ -376,6 +376,11 @@ const inputElevation = document.querySelector('.form__input--elevation');
 /////////////////// lecture finish bsdk
 //
 //
+//
+//
+///////////////////// Lecture 237
+//
+//
 let map, mapEvent;
 
 if (navigator.geolocation) {
@@ -453,7 +458,7 @@ inputType.addEventListener('change', function () {
 //
 //
 //
-///////////////////// Lecture 237
+///////////////////// Lecture 23
 //
 //
 //
