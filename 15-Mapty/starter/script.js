@@ -362,6 +362,20 @@ const inputElevation = document.querySelector('.form__input--elevation');
 ///////////////////// Lecture 236 Project Archietecture
 //
 //
+// so in project archietecture
+// it is the first time we are working on ana application and want to use CLASSES and OBJECTS
+// so lets look at our project
+// we have work outs, and there are two kinds of work outs- 1) running 2) cycling
+// but they both are workouts, so we can be SMART, we create an object called workout, and then add 2 children to the class - RUNNING and CYCLING
+//
+// so there are 4/5 different functionalities, we want to execute- loading a page, loading the map, clicking on the map, adding a workout, storing a workout , placing marker on makeout
+// so we can create a CLASS called APP - and we can write all these functions as METHODS of that CLASS
+// here we can use the UNDERSCORE convention to protect our methods, so other people cannot access it
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
 let map, mapEvent;
 
 if (navigator.geolocation) {
@@ -436,5 +450,27 @@ inputType.addEventListener('change', function () {
 //
 //
 /////////////////// lecture finish bsdk
+//
+//
+//
+///////////////////// Lecture 237
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+///////////////////// Lecture 23
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+///////////////////// Lecture 238
 //
 //
