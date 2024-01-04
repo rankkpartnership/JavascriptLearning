@@ -228,6 +228,12 @@ const inputElevation = document.querySelector('.form__input--elevation');
 ///////////////////// Lecture 235 Rendering a WORKOUT FORM
 //
 //
+// so what we did till now, was when you clicked on the map, we imiediately put the marker on the map
+// but we want to show a workout form when someone clicks, only after he loggs the workout, we want the marker to be displayed
+// there is HTML section called SIDEBAR
+// and there is already an HTML FORM - which has been selected by document.querySelector('.form')
+// so now on this selected item there is already a class called HIDDEN so we just remove it
+let map, mapEvent;
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
     function (position) {
@@ -238,34 +244,39 @@ if (navigator.geolocation) {
       console.log('ho gaya');
       const coords = [latitude, longitude];
 
-      const map = L.map('map').setView(coords, 17);
+      map = L.map('map').setView(coords, 17);
       console.log(map);
-      map.on('click', function (mapEvent) {
-        console.log(mapEvent);
-        const { lat, lng } = mapEvent.latlng;
-        console.log(lat, lng);
+      map.on('click', function (mapE) {
+        mapEvent = mapE;
+        form.classList.remove('hidden');
+        // inputDistance is already selected using document.querySelector
+        // the focus method just makes sure that the cursor is in this particular input field of the form
+        inputDistance.focus();
+        // console.log(mapEvent);
+        // const { lat, lng } = mapEvent.latlng;
+        // console.log(lat, lng);
 
-        L.marker([lat, lng], {
-          zIndexOffSet: 10,
-          riseOffset: 200,
-          riseOnHover: true,
-          shadowPane: 'shadowPane',
-          pane: 'markerPane',
-          opacity: 0.75,
-        })
-          .addTo(map)
-          .bindPopup(
-            L.popup({
-              maxWidth: 250,
-              minWidth: 100,
-              keepInView: true,
-              autoClose: false,
-              closeOnClick: false,
-              className: 'running-popup',
-            })
-          )
-          .setPopupContent('workout BC')
-          .openPopup();
+        // L.marker([lat, lng], {
+        //   zIndexOffSet: 10,
+        //   riseOffset: 200,
+        //   riseOnHover: true,
+        //   shadowPane: 'shadowPane',
+        //   pane: 'markerPane',
+        //   opacity: 0.75,
+        // })
+        //   .addTo(map)
+        //   .bindPopup(
+        //     L.popup({
+        //       maxWidth: 250,
+        //       minWidth: 100,
+        //       keepInView: true,
+        //       autoClose: false,
+        //       closeOnClick: false,
+        //       className: 'running-popup',
+        //     })
+        //   )
+        //   .setPopupContent('workout BC')
+        //   .openPopup();
       });
 
       L.tileLayer('https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
@@ -278,6 +289,76 @@ if (navigator.geolocation) {
     }
   );
 }
+form.addEventListener('submit', function (e) {
+  // the default BEHAVIOUR of form is that, when form is submitted, page is reloaded
+  // but we want to prevent default so the marker can be rendered on the map
+  e.preventDefault();
+  //clearing all input fields
+  // we need to speccify value, cause we dont want to clear the HTML element, we want to clear the value it has
+  inputDistance.value =
+    inputCadence.value =
+    inputDuration.value =
+    inputElevation.value =
+      '';
+
+  // displaying marker after form submission
+  console.log(mapEvent);
+  const { lat, lng } = mapEvent.latlng;
+  console.log(lat, lng);
+
+  L.marker([lat, lng], {
+    zIndexOffSet: 10,
+    riseOffset: 200,
+    riseOnHover: true,
+    // shadowPane: 'shadowPane',
+    // pane: 'markerPane',
+    opacity: 0.75,
+  })
+    .addTo(map)
+    .bindPopup(
+      L.popup({
+        maxWidth: 250,
+        minWidth: 100,
+        keepInView: true,
+        autoClose: false,
+        closeOnClick: false,
+        className: 'running-popup',
+      })
+    )
+    .setPopupContent('workout BC')
+    .openPopup();
+});
+
+// so on the form, there is a drop down selection - RUNNING OR CYCLINg
+// so whichever is selected, an event is created, so we should listen for this event
+// go up and see all the elements selected
+// see this element is called --- const inputType = document.querySelector('.form__input--type');
+// so now the closest parent to this form__input--type is ------ form__row
+
+// think one by one
+// we have an event generated when the selection is made
+// when the selection is made, a call back function is called
+// when the selection is made, we want the form to have a particular field which is based on the selection made
+// so if person is cycling, then show this
+// if person is running, the show this
+// so based on the selection, we want to TOGGLE the hidden class on both of them, so one will hide and the other will show
+// but did you understand why we went to CLOSEST to select its parent
+//
+inputType.addEventListener('change', function () {
+  inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
+  inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
+});
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 236 Project Archietecture
+//
+//
+
 //
 //
 /////////////////// lecture finish bsdk
