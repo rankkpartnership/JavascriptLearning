@@ -518,18 +518,161 @@ const inputElevation = document.querySelector('.form__input--elevation');
 //
 //
 ///////////////////// Lecture 238 - MANAGING WORKOUT DATA, SO RUNNING AND CYCLING CLASS STRUCTURE
+// //
+// //
+// // so now that we have re factored the code for the app using classes
+// // we want to make the workout - running and cycling both with classes too
+// // so workout will be the parent class, and running + cycling will be the child classes
+// // so we can use prototype inheritance
+// class Workout {
+//   date = new Date();
+//   //creating a UNIQUE id for every object CREATED is SUPER SUPER IMP
+//   // mostly we use THIRD PARTY LIBRARY to create ID
+//   // but jugad we will do here,
+//   // so we take a date, then convert it to a string, and take the last 10 charaters of that
+//   id = (Date.now() + '').slice(-20);
+// // we use Date.now() because it gives us a time stamp
+// // but think long term, if there are many user, it is possible that two uer might create a workout at the exact same tim
+// // hence this logic wont work for bigger applications, we should consider a third party library to create this UNIQUE id
+//   constructor(distance, duration, coords) {
+//     this.coords = coords; // so this has to be an array of latitude and longtitude [lat,lng]
+//     this.distance = distance; // this should be in KM
+//     this.duration = duration; // this should be in MINUTES
+//   }
+// }
+
+// class Running extends Workout {
+//   constructor(distance, duration, coords, cadence, pace) {
+//     super(distance, duration, coords);
+//     this.cadence = cadence;
+//     // so this is the consturctor function, and inside it, we call the method pace, so that at the very start, the pace is calculated and stored
+//     // we can just be smart and call the method in the CONSTRUCTOR,
+//     // so again, every time an INSTANCE of this class is CREATED, the new OBJECT is returned and the CONSTRUCTOR function is called
+//     this.calcPace();
+//   }
+//   calcPace() {
+//     // unit of this is MINUTES PER KM
+//     this.pace = this.duration / this.distance;
+//     return this.pace;
+//   }
+// }
+// class Cycling extends Workout {
+//   constructor(distance, duration, coords, elevationGain, speed) {
+//     super(distance, duration, coords);
+
+//     this.elevationGain = elevationGain;
+//     this.calcSpeed();
+//     // so this is the consturctor function, and inside it, we call the method speed, so that at the very start, the speed is calculated and stored
+//     // we can just be smart and call the method in the CONSTRUCTOR,
+//     // so again, every time an INSTANCE of this class is CREATED, the new OBJECT is returned and the CONSTRUCTOR function is called
+//   }
+//   calcSpeed() {
+//     // unit of this is KM PER HOUR
+//     this.speed = this.distance / (this.duration / 60);
+//     return this.speed;
+//   }
+// }
+
+// const run1 = new Running(10, 65, [74, 15], 'running', 2);
+// console.log(run1);
+// const cycling1 = new Cycling(10, 65, [74, 15], 'cycling', 2);
+// console.log(cycling1);
+
+// //
+// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// // APPLICATION - ARCHIETECTURE USING CLASSES
+// class App {
+//   #map;
+//   #mapEvent;
+//   constructor() {
+//     this._getPosition();
+//     form.addEventListener('submit', this._newWorkout.bind(this));
+//     inputType.addEventListener('change', this._toggleElevationField);
+//   }
+//   _getPosition() {
+//     if (navigator.geolocation) {
+//       navigator.geolocation.getCurrentPosition(
+//         this._loadMap.bind(this),
+//         function () {
+//           alert('could not get POSITION chomu');
+//         }
+//       );
+//     }
+//   }
+//   _loadMap(position) {
+//     const { latitude } = position.coords;
+//     const { longitude } = position.coords;
+//     console.log(position, latitude, longitude);
+//     console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
+//     console.log('ho gaya');
+//     const coords = [latitude, longitude];
+//     this.#map = L.map('map').setView(coords, 17);
+//     this.#map.on('click', this._showForm.bind(this));
+
+//     L.tileLayer('https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+//       attribution:
+//         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+//     }).addTo(this.#map);
+//   }
+//   _showForm(mapE) {
+//     this.#mapEvent = mapE;
+//     form.classList.remove('hidden');
+//     inputDistance.focus();
+//   }
+//   _toggleElevationField() {
+//     inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
+//     inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
+//   }
+//   _newWorkout(e) {
+//     e.preventDefault();
+//     console.log(this);
+//     //clearing all input fields
+//     inputDistance.value =
+//       inputCadence.value =
+//       inputDuration.value =
+//       inputElevation.value =
+//         '';
+
+//     // displaying marker after form submission
+//     console.log(this.#mapEvent);
+//     const { lat, lng } = this.#mapEvent.latlng;
+//     console.log(lat, lng);
+
+//     L.marker([lat, lng], {
+//       zIndexOffSet: 10,
+//       riseOffset: 200,
+//       riseOnHover: true,
+//       // shadowPane: 'shadowPane',
+//       // pane: 'markerPane',
+//       opacity: 0.75,
+//     })
+//       .addTo(this.#map)
+//       .bindPopup(
+//         L.popup({
+//           maxWidth: 250,
+//           minWidth: 100,
+//           keepInView: true,
+//           autoClose: false,
+//           closeOnClick: false,
+//           className: 'running-popup',
+//         })
+//       )
+//       .setPopupContent('workout BC')
+//       .openPopup();
+//   }
+// }
+// const app = new App();
+// //
+// //
+/////////////////// lecture finish bsdk
 //
 //
-// so now that we have re factored the code for the app using classes
-// we want to make the workout - running and cycling both with classes too
-// so workout will be the parent class, and running + cycling will be the child classes
-// so we can use prototype inheritance
+//
+///////////////////// Lecture 239 - Creating a NEW WORKOUT
+//
+//
 class Workout {
   date = new Date();
-  //creating a UNIQUE id for every object CREATED is SUPER SUPER IMP
-  // mostly we use THIRD PARTY LIBRARY to create ID
-  // but jugad we will do here,
-  // so we take a date, then convert it to a string, and take the last 10 charaters of that
   id = (Date.now() + '').slice(-20);
   constructor(distance, duration, coords) {
     this.coords = coords; // so this has to be an array of latitude and longtitude [lat,lng]
@@ -542,9 +685,6 @@ class Running extends Workout {
   constructor(distance, duration, coords, cadence, pace) {
     super(distance, duration, coords);
     this.cadence = cadence;
-    // so this is the consturctor function, and inside it, we call the method pace, so that at the very start, the pace is calculated and stored
-    // we can just be smart and call the method in the CONSTRUCTOR,
-    // so again, every time an INSTANCE of this class is CREATED, the new OBJECT is returned and the CONSTRUCTOR function is called
     this.calcPace();
   }
   calcPace() {
@@ -559,9 +699,6 @@ class Cycling extends Workout {
 
     this.elevationGain = elevationGain;
     this.calcSpeed();
-    // so this is the consturctor function, and inside it, we call the method speed, so that at the very start, the speed is calculated and stored
-    // we can just be smart and call the method in the CONSTRUCTOR,
-    // so again, every time an INSTANCE of this class is CREATED, the new OBJECT is returned and the CONSTRUCTOR function is called
   }
   calcSpeed() {
     // unit of this is KM PER HOUR
@@ -659,15 +796,6 @@ class App {
   }
 }
 const app = new App();
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-///////////////////// Lecture 23
-//
-//
 //
 //
 /////////////////// lecture finish bsdk
