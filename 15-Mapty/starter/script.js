@@ -378,7 +378,7 @@ const inputElevation = document.querySelector('.form__input--elevation');
 //
 //
 //
-///////////////////// Lecture 237
+///////////////////// Lecture 237 - RE FACTORING CODE - FOR PROJECT ARCHIETECTURE
 //
 //
 let map, mapEvent;
@@ -452,6 +452,7 @@ inputType.addEventListener('change', function () {
   inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
   inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
 });
+//
 //
 //
 /////////////////// lecture finish bsdk
