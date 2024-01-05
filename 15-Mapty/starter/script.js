@@ -379,61 +379,158 @@ const inputElevation = document.querySelector('.form__input--elevation');
 //
 //
 ///////////////////// Lecture 237 - RE FACTORING CODE - FOR PROJECT ARCHIETECTURE
+// //
+// //
+// //let map, mapEvent;
+// // now that the entire code is RE FACTORED into a CLASS
+// // we no longer need this global variables
+// class App {
+//   // we need to make a CLASS - APP
+//   // and it should have all the methods which are its planned functions
+//   // now think logically, you re factor all the code and make it a class
+//   // but like the example, think - the CLASS creates a BLUEPRINT but it does not create an actual object
+//   // so we can to CREATE the objet using the NEW keyword
+//   #map;
+//   #mapEvent;
+//   // we need the map and mapEvent variables, but we want them to be global variables,
+//   // the reason they are global is because, they need to get used by different methods,
+//   // but THINK
+//   // these are two variables, which we dont want to show lots of people, just need it to be used by methods inside the CLASS
+//   // that is the reason we make them private
+//   // and since they are always used ONLY by the CLASS, we can use both of these are PRIVATE INSTANCE PROPERTIES of the class
+//   // now when we define these two as PROPERTIES, we need to call them inside the CLASS also like PROPERTIES and not a REGULAR variable
+//   constructor() {
+//     // also once object is created, we need the method, _getPosition to get triggered so it can fetch the location from the user
+//     // REMEMBER whenever an object is created using a class, the CONSTRUCTOR method/function inside the CLASS is ALWAYS triggered first
+//     // so like INITIALIZATION, we can call the required methods in the CONSTRUCTOR function
+//     // but inside the CONSTRUCTOR function, if we need to call a method which is inside the class, we can call it using the THIS keyword
+//     //
+//     this._getPosition();
+//     //
+//     //
+//     form.addEventListener('submit', this._newWorkout.bind(this));
+//     // PIMP PIMP PIMP PIMP PIMP PIMP
+//     // PIMP PIMP PIMP PIMP PIMP PIMP
+//     // PIMP PIMP PIMP PIMP PIMP PIMP
+
+//     // now this is an EVENTHANDLER
+//     // the this._newWorkout is a function call of an EVENT HANDLER
+//     // do you know what the THIS keyword points to inside of an EVENT HANDLER function?
+//     // the THIS keyword in an EVENTHANDLER function, always points to the DOM ELEMENT on which it is attached
+//     // so here in this case, the DOM ELEMENT === FORM
+//     // so this is a REAL PAIN POINT of working with EVENT HANDLERS inside CLASSES
+//     // so the solution to this is again .BIND()
+//     // so we bind the THIS keyword to the OBJECT calling it, and also REMEMBER, the THIS keyword returns a new function
+
+//     inputType.addEventListener('change', this._toggleElevationField);
+//     // in this one, we do not use the THIS keyword at all
+//     // so it doesnt matter to use the .BIND() method
+//     //
+//   }
+//   _getPosition() {
+//     if (navigator.geolocation) {
+//       navigator.geolocation.getCurrentPosition(
+//         // when this is called above, it is a callBACK function so its a regular function call
+//         // and when we have a regular function call, the THIS keyword inside the FUNCTION is set to UNDEFINED
+//         // and we use the .BIND() method, which points the THIS keyword to the object calling it
+//         // REMEMBER BIND METHOD, REUTNS A NEW FUNCTION, THATS WHY WE CAN USE IT, CAUSE IN THAT SPOT, WE NEED A FUNCTION CALL AND NOT A FUNCTION EXPRESSION
+//         this._loadMap.bind(this),
+//         function () {
+//           alert('could not get POSITION chomu');
+//         }
+//       );
+//     }
+//   }
+//   _loadMap(position) {
+//     const { latitude } = position.coords;
+//     const { longitude } = position.coords;
+//     console.log(position, latitude, longitude);
+//     console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
+//     console.log('ho gaya');
+//     const coords = [latitude, longitude];
+//     this.#map = L.map('map').setView(coords, 17);
+//     this.#map.on('click', this._showForm.bind(this));
+
+//     L.tileLayer('https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+//       attribution:
+//         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+//     }).addTo(this.#map);
+//   }
+//   _showForm(mapE) {
+//     // this function is being called by .ON method on the LEAFLET library
+//     // which is basically like an EVENTHANDLER function
+//     // and again, the same problem, the THIS keyword, will be set on the DOM ELEMENT calling it
+//     // the way to correct this would be again .BIND() method
+//     // so we bind the THIS keyword to the FUNCTION
+//     // so this is a REAL PAIN POINT of working with EVENT HANDLERS inside CLASSES
+//     this.#mapEvent = mapE;
+//     form.classList.remove('hidden');
+//     inputDistance.focus();
+//   }
+//   _toggleElevationField() {
+//     inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
+//     inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
+//   }
+//   _newWorkout(e) {
+//     e.preventDefault();
+//     console.log(this);
+//     //clearing all input fields
+//     inputDistance.value =
+//       inputCadence.value =
+//       inputDuration.value =
+//       inputElevation.value =
+//         '';
+
+//     // displaying marker after form submission
+//     console.log(this.#mapEvent);
+//     const { lat, lng } = this.#mapEvent.latlng;
+//     console.log(lat, lng);
+
+//     L.marker([lat, lng], {
+//       zIndexOffSet: 10,
+//       riseOffset: 200,
+//       riseOnHover: true,
+//       // shadowPane: 'shadowPane',
+//       // pane: 'markerPane',
+//       opacity: 0.75,
+//     })
+//       .addTo(this.#map)
+//       .bindPopup(
+//         L.popup({
+//           maxWidth: 250,
+//           minWidth: 100,
+//           keepInView: true,
+//           autoClose: false,
+//           closeOnClick: false,
+//           className: 'running-popup',
+//         })
+//       )
+//       .setPopupContent('workout BC')
+//       .openPopup();
+//   }
+// }
+// const app = new App();
+// //
+// //
+// //
+/////////////////// lecture finish bsdk
 //
 //
-//let map, mapEvent;
-// now that the entire code is RE FACTORED into a CLASS
-// we no longer need this global variables
+//
+///////////////////// Lecture 238 - MANAGING WORKOUT DATA, SO RUNNING AND CYCLING CLASS STRUCTURE
+//
+//
 class App {
-  // we need to make a CLASS - APP
-  // and it should have all the methods which are its planned functions
-  // now think logically, you re factor all the code and make it a class
-  // but like the example, think - the CLASS creates a BLUEPRINT but it does not create an actual object
-  // so we can to CREATE the objet using the NEW keyword
   #map;
   #mapEvent;
-  // we need the map and mapEvent variables, but we want them to be global variables,
-  // the reason they are global is because, they need to get used by different methods,
-  // but THINK
-  // these are two variables, which we dont want to show lots of people, just need it to be used by methods inside the CLASS
-  // that is the reason we make them private
-  // and since they are always used ONLY by the CLASS, we can use both of these are PRIVATE INSTANCE PROPERTIES of the class
-  // now when we define these two as PROPERTIES, we need to call them inside the CLASS also like PROPERTIES and not a REGULAR variable
   constructor() {
-    // also once object is created, we need the method, _getPosition to get triggered so it can fetch the location from the user
-    // REMEMBER whenever an object is created using a class, the CONSTRUCTOR method/function inside the CLASS is ALWAYS triggered first
-    // so like INITIALIZATION, we can call the required methods in the CONSTRUCTOR function
-    // but inside the CONSTRUCTOR function, if we need to call a method which is inside the class, we can call it using the THIS keyword
-    //
     this._getPosition();
-    //
-    //
     form.addEventListener('submit', this._newWorkout.bind(this));
-    // PIMP PIMP PIMP PIMP PIMP PIMP
-    // PIMP PIMP PIMP PIMP PIMP PIMP
-    // PIMP PIMP PIMP PIMP PIMP PIMP
-
-    // now this is an EVENTHANDLER
-    // the this._newWorkout is a function call of an EVENT HANDLER
-    // do you know what the THIS keyword points to inside of an EVENT HANDLER function?
-    // the THIS keyword in an EVENTHANDLER function, always points to the DOM ELEMENT on which it is attached
-    // so here in this case, the DOM ELEMENT === FORM
-    // so this is a REAL PAIN POINT of working with EVENT HANDLERS inside CLASSES
-    // so the solution to this is again .BIND()
-    // so we bind the THIS keyword to the OBJECT calling it, and also REMEMBER, the THIS keyword returns a new function
-
     inputType.addEventListener('change', this._toggleElevationField);
-    // in this one, we do not use the THIS keyword at all
-    // so it doesnt matter to use the .BIND() method
-    //
   }
   _getPosition() {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        // when this is called above, it is a callBACK function so its a regular function call
-        // and when we have a regular function call, the THIS keyword inside the FUNCTION is set to UNDEFINED
-        // and we use the .BIND() method, which points the THIS keyword to the object calling it
-        // REMEMBER BIND METHOD, REUTNS A NEW FUNCTION, THATS WHY WE CAN USE IT, CAUSE IN THAT SPOT, WE NEED A FUNCTION CALL AND NOT A FUNCTION EXPRESSION
         this._loadMap.bind(this),
         function () {
           alert('could not get POSITION chomu');
@@ -457,12 +554,6 @@ class App {
     }).addTo(this.#map);
   }
   _showForm(mapE) {
-    // this function is being called by .ON method on the LEAFLET library
-    // which is basically like an EVENTHANDLER function
-    // and again, the same problem, the THIS keyword, will be set on the DOM ELEMENT calling it
-    // the way to correct this would be again .BIND() method
-    // so we bind the THIS keyword to the FUNCTION
-    // so this is a REAL PAIN POINT of working with EVENT HANDLERS inside CLASSES
     this.#mapEvent = mapE;
     form.classList.remove('hidden');
     inputDistance.focus();
@@ -510,16 +601,6 @@ class App {
   }
 }
 const app = new App();
-//
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-///////////////////// Lecture 23
-//
-//
 //
 //
 /////////////////// lecture finish bsdk
