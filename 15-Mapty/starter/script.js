@@ -520,6 +520,64 @@ const inputElevation = document.querySelector('.form__input--elevation');
 ///////////////////// Lecture 238 - MANAGING WORKOUT DATA, SO RUNNING AND CYCLING CLASS STRUCTURE
 //
 //
+// so now that we have re factored the code for the app using classes
+// we want to make the workout - running and cycling both with classes too
+// so workout will be the parent class, and running + cycling will be the child classes
+// so we can use prototype inheritance
+class Workout {
+  date = new Date();
+  //creating a UNIQUE id for every object CREATED is SUPER SUPER IMP
+  // mostly we use THIRD PARTY LIBRARY to create ID
+  // but jugad we will do here,
+  // so we take a date, then convert it to a string, and take the last 10 charaters of that
+  id = (Date.now() + '').slice(-20);
+  constructor(distance, duration, coords) {
+    this.coords = coords; // so this has to be an array of latitude and longtitude [lat,lng]
+    this.distance = distance; // this should be in KM
+    this.duration = duration; // this should be in MINUTES
+  }
+}
+
+class Running extends Workout {
+  constructor(distance, duration, coords, cadence, pace) {
+    super(distance, duration, coords);
+    this.cadence = cadence;
+    // so this is the consturctor function, and inside it, we call the method pace, so that at the very start, the pace is calculated and stored
+    // we can just be smart and call the method in the CONSTRUCTOR,
+    // so again, every time an INSTANCE of this class is CREATED, the new OBJECT is returned and the CONSTRUCTOR function is called
+    this.calcPace();
+  }
+  calcPace() {
+    // unit of this is MINUTES PER KM
+    this.pace = this.duration / this.distance;
+    return this.pace;
+  }
+}
+class Cycling extends Workout {
+  constructor(distance, duration, coords, elevationGain, speed) {
+    super(distance, duration, coords);
+
+    this.elevationGain = elevationGain;
+    this.calcSpeed();
+    // so this is the consturctor function, and inside it, we call the method speed, so that at the very start, the speed is calculated and stored
+    // we can just be smart and call the method in the CONSTRUCTOR,
+    // so again, every time an INSTANCE of this class is CREATED, the new OBJECT is returned and the CONSTRUCTOR function is called
+  }
+  calcSpeed() {
+    // unit of this is KM PER HOUR
+    this.speed = this.distance / (this.duration / 60);
+    return this.speed;
+  }
+}
+
+const run1 = new Running(10, 65, [74, 15], 'running', 2);
+console.log(run1);
+const cycling1 = new Cycling(10, 65, [74, 15], 'cycling', 2);
+console.log(cycling1);
+
+//
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// APPLICATION - ARCHIETECTURE USING CLASSES
 class App {
   #map;
   #mapEvent;
