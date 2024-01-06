@@ -959,6 +959,32 @@ class Workout {
     this.distance = distance; // this should be in KM
     this.duration = duration; // this should be in MINUTES
   }
+  _setDescription() {
+    // prettier-ignore;
+    // this method even though defined on this WORKOUT Class
+    // it cannot be called on WORKOUT
+    // because it will not have access to the variable workout.TYPE
+    // and that is NOT A PROBLEM, cause do NOT create any new WORKOUT objects
+
+    const months = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    this.description = `${this.type[0].toUpperCase()}${this.type.slice(1)} on ${
+      months[this.date.getMonth()]
+    } on ${this.date.getDate()}`;
+    console.log(this.description);
+  }
 }
 
 class Running extends Workout {
@@ -967,6 +993,7 @@ class Running extends Workout {
     super(distance, duration, coords);
     this.cadence = cadence;
     this.calcPace();
+    this._setDescription();
   }
   calcPace() {
     // unit of this is MINUTES PER KM
@@ -981,6 +1008,7 @@ class Cycling extends Workout {
 
     this.elevationGain = elevationGain;
     this.calcSpeed();
+    this._setDescription();
   }
   calcSpeed() {
     // unit of this is KM PER HOUR
@@ -1038,6 +1066,23 @@ class App {
     this.#mapEvent = mapE;
     form.classList.remove('hidden');
     inputDistance.focus();
+  }
+  _hideForm(workout) {
+    //clearing all input fields
+    inputDistance.value =
+      inputCadence.value =
+      inputDuration.value =
+      inputElevation.value =
+        '';
+    // adding the HIDDEN class to the form again
+    // but there is a hidden classs ANIMATION which happens
+    // so you have to go the CSS file and see
+    // the form CSS has a property called DISPLAY
+    // so we need to make display=== none, then add the HIDDEN class, then again make display===grid
+    // so we do the last STEP using a TIMEOUT
+    form.style.display === 'none';
+    form.classList.add('hidden');
+    setTimeout(() => (form.style.display = 'grid'), 1000);
   }
   _toggleElevationField() {
     inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
@@ -1108,14 +1153,8 @@ class App {
 
     this._renderWorkoutMarker(workout);
 
-    // 8) HIDE FORM + clear INPUT FIELDS
-    //clearing all input fields
-    inputDistance.value =
-      inputCadence.value =
-      inputDuration.value =
-      inputElevation.value =
-        '';
     // 7) render WORKOUT on the LIST
+    this._renderWorkout(workout);
   }
   // 6) render WOROKOUT as MARKER on the MAP
   _renderWorkoutMarker(workout) {
@@ -1141,16 +1180,134 @@ class App {
         })
       )
       .setPopupContent(
-        'workout'
+        `${workout.type === 'running' ? '🏃‍♂️' : '🚴‍♀️'}${workout.description}`
+        //'workout'
         //  `${inputType.value} on ${workout.date}\n Distance: ${inputDistance.value} kms,  Duration: ${inputDuration.value} mins, Pace: ${workout.pace}`
       )
       .openPopup();
   }
+  _renderWorkout(workout) {
+    // so in this, we are going to do DOM MANIPULATION
+    // we are now creating workout objects, which have all the data we need to display
+    // hence we will create an HTML element and ask the ELEMENT to get their data from the OBJECT
+    // as you can see below, there is a DESCRIPTION
+    // so in our WORKOUT CLASS we create a method called _SETDESCRIPTION
+    // no because WORKOUT has that METHOD, both running and cycling can call that method whenever an object is created,
+    // the description for that object is set
+    // but even tho the method is in WORKOUT class, its RUNNING AND CYCLING both can call it because of PROTOTYPAL INHERTIANCE
+    //
+    // the reason we call the _setDescription method in the CHILD classes of  - RUNNING AND CYCling
+    // becasue the workout.type - VARIABLE is present inside them, and that VALUE is needed for important calculations
+    //
+    let html = `
+        <li class="workout workout--${workout.type} " data-id="${workout.id}">
+        <h2 class="workout__title">${workout.description}</h2>
+        <div class="workout__details">
+        <span class="workout__icon">${
+          workout.type === 'running' ? '🏃‍♂️' : '🚴‍♀️'
+        }</span>
+        <span class="workout__value">${workout.distance}</span>
+        <span class="workout__unit">km</span>
+        </div>
+        <div class="workout__details">
+        <span class="workout__icon">⏱</span>
+        <span class="workout__value">${workout.duration}</span>
+        <span class="workout__unit">min</span>
+        </div>`;
+    if (workout.type === 'running') {
+      html += `<div class="workout__details">
+          <span class="workout__icon">⚡️</span>
+          <span class="workout__value">${workout.pace.toFixed(1)}</span>
+          <span class="workout__unit">min/km</span>
+          </div>
+          <div class="workout__details">
+          <span class="workout__icon">🦶🏼</span>
+          <span class="workout__value">${workout.cadence}</span>
+          <span class="workout__unit">spm</span>
+          </div>
+          </li>`;
+    }
+    if (workout.type === 'cycling') {
+      html += `<div class="workout__details">
+          <span class="workout__icon">⚡️</span>
+          <span class="workout__value">${workout.speed.toFixed(1)}</span>
+          <span class="workout__unit">km/h</span>
+          </div>
+          <div class="workout__details">
+          <span class="workout__icon">⛰</span>
+          <span class="workout__value">${workout.elevationGain}</span>
+          <span class="workout__unit">m</span>
+          </div>
+          </li>`;
+    }
+    form.insertAdjacentHTML('afterend', html);
+    this._hideForm();
+  }
+  // 8) HIDE FORM + clear INPUT FIELDS
 }
 const app = new App();
 //
 //
 /////////////////// lecture finish bsdk
 //
+//
+//
+//
+///////////////////// Lecture 24
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 24
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 24
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 24
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 24
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 24
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
 //
 //
