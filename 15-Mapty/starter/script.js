@@ -682,13 +682,273 @@ const months = [
 //
 //
 ///////////////////// Lecture 239 - Creating a NEW WORKOUT
+// //
+// // so the CLASSES flow chart is the HOW to implement a part of the project
+// // and the NOWMAL FLOWCHART is the WHAT to implement next in the project
+// // here we project  to what to build when the workout form is submitted
+// // so what happens -
+// // 1) the input fields are validated 2) form is hidden 3) new workout rendered in list 4) new workout rendered on MAP
+// // the first point is also called DATA VALIDATION, this is SUPER PIMP
+// //
+// //
+// class Workout {
+//   date = new Date();
+//   id = (Date.now() + '').slice(-20);
+//   constructor(distance, duration, coords) {
+//     this.coords = coords; // so this has to be an array of latitude and longtitude [lat,lng]
+//     this.distance = distance; // this should be in KM
+//     this.duration = duration; // this should be in MINUTES
+//   }
+// }
+
+// class Running extends Workout {
+//   type = 'running';
+//   constructor(distance, duration, coords, cadence, pace) {
+//     super(distance, duration, coords);
+//     this.cadence = cadence;
+//     this.calcPace();
+//   }
+//   calcPace() {
+//     // unit of this is MINUTES PER KM
+//     this.pace = this.duration / this.distance;
+//     return this.pace;
+//   }
+// }
+// class Cycling extends Workout {
+//   type = 'cycling';
+//   constructor(distance, duration, coords, elevationGain, speed) {
+//     super(distance, duration, coords);
+
+//     this.elevationGain = elevationGain;
+//     this.calcSpeed();
+//   }
+//   calcSpeed() {
+//     // unit of this is KM PER HOUR
+//     this.speed = this.distance / (this.duration / 60);
+//     return this.speed;
+//   }
+// }
+
+// // const run1 = new Running(10, 65, [74, 15], 'running', 2);
+// // console.log(run1);
+// // const cycling1 = new Cycling(10, 65, [74, 15], 'cycling', 2);
+// // console.log(cycling1);
+
+// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// // Selectors
+// // so when we have selectos, why can be not put them in the CLASS of APPLICATION?
+// // but if we do this, we will have to always using THIS and BIND
+// //
+// const form = document.querySelector('.form');
+// const containerWorkouts = document.querySelector('.workouts');
+// const inputType = document.querySelector('.form__input--type');
+// const inputDistance = document.querySelector('.form__input--distance');
+// const inputDuration = document.querySelector('.form__input--duration');
+// const inputCadence = document.querySelector('.form__input--cadence');
+// const inputElevation = document.querySelector('.form__input--elevation');
+
+// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// // APPLICATION - ARCHIETECTURE USING CLASSES
+// class App {
+//   #map;
+//   #mapEvent;
+//   #workouts = [];
+//   constructor() {
+//     this._getPosition();
+//     form.addEventListener('submit', this._newWorkout.bind(this));
+//     inputType.addEventListener('change', this._toggleElevationField);
+//   }
+//   _getPosition() {
+//     if (navigator.geolocation) {
+//       navigator.geolocation.getCurrentPosition(
+//         this._loadMap.bind(this),
+//         function () {
+//           alert('could not get POSITION chomu');
+//         }
+//       );
+//     }
+//   }
+//   _loadMap(position) {
+//     const { latitude } = position.coords;
+//     const { longitude } = position.coords;
+//     // console.log(position, latitude, longitude);
+//     // console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
+//     console.log('ho gaya');
+//     const coords = [latitude, longitude];
+//     this.#map = L.map('map').setView(coords, 17);
+//     this.#map.on('click', this._showForm.bind(this));
+
+//     L.tileLayer('https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+//       attribution:
+//         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+//     }).addTo(this.#map);
+//   }
+//   _showForm(mapE) {
+//     this.#mapEvent = mapE;
+//     form.classList.remove('hidden');
+//     inputDistance.focus();
+//   }
+//   _toggleElevationField() {
+//     inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
+//     inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
+//   }
+//   _newWorkout(e) {
+//     e.preventDefault();
+//     //
+//     // HELPER FUNCTION 1 - to check if all form field inputs are FINITE NUMBERS
+//     // helper function to check if ALL data is valid
+//     // in the below line, see the (...inputs) that is using the REST parameter and it RETURNS an ARRAY
+//     // so inputs is an ARRAY and we want to loop over the array and see if all the numbers are positive or ACUTAL numbers or not
+//     // there  is a PRE DEFINED method in JS for that
+//     // the method - .every()
+//     // this method, loops over all the individual elements of the array and checks for a condition and ONLY if all elements of the ARRAY satisfy the condition it will return TRUE
+//     // the .every() method RETURNS a BOOLEAN Value
+//     const validInputs = (...inputs) =>
+//       inputs.every(inp => Number.isFinite(inp));
+//     // the above line was soo confusing, it is 2 arrow functions,
+//     // first function puts all inputs into an array,
+//     // second arrow function, LOOPs over this array using .EVERY()
+//     // and then it checks for the data validation
+//     //
+//     // HELPER FUNCTION 2 - to check if all form field inputs are POSITIVE numbers EXCEPT ELEVATION GAIN
+//     const allPositive = (...inputs) => inputs.every(inp => inp > 0);
+
+//     //
+//     // 1) get data from form
+//     // so now to get the data from the form, we see the HTML and which elements are receiving data from the USER
+//     // and do you remember, from our before application, we can use HTML elements - to get VALUE of the ELEMENT or set TEXT CONTENT of the element
+//     // so while we get the data, be smart
+//     // whenever you get the value from an ELEMENT, it is always returned as a STRING
+//     // so as yo ucan see we add the plus sign to convert it to a NUMBER
+//     //
+//     // but now think again, depending on the input type, we will get to know where it is cadence or elevation gain
+//     // so we should use IF statement to see what the TYPE is
+//     //
+//     // to check if if field of the form the data needs to be validated
+//     // the way to validate the data is to check if user is gandu and entering bull shit
+//     // so GUARD CLAUSE - what we actually want, we check for the opposite
+//     const type = inputType.value;
+//     const duration = +inputDuration.value;
+//     const distance = +inputDistance.value;
+//     // when create an array which will contain all the workouts registered, we need the co ordinates
+//     // hence we get it from the mapEvent
+//     const { lat, lng } = this.#mapEvent.latlng;
+//     // we need an array to be defined outside, becasue we want CYCLING workout to be able to push objects in it
+//     // and we also want RUNNING workout to be able to push objects in it
+//     //
+//     let workout;
+//     // we define workout herem because it is a variable that we RUNNING & CYCLING TO USE inside their BLOCKS
+
+//     // 2) check if data is valid
+//     // 3) if WORKOUT is RUNNING, create RUNNING object
+//     // so this is a big step, cause as you READ THE LINE ABOVE, this part is suppose to create the object,
+//     // so inside this IF statement, we should check if ALL the data in the FORM is VALID, before creating the object
+//     if (type === 'running') {
+//       const cadence = +inputCadence.value;
+//       if (
+//         // !Number.isFinite(distance) ||
+//         // !Number.isFinite(duration) ||
+//         // !Number.isFinite(cadence)
+//         // but this is the OLD WAY to do shit,
+//         // casue we can RE FACTOR the code, and put this bull shit of data validation inside a FUNCTION
+//         // now we have a new function we have defined uptop, so we just call the function and pass in the arguments
+//         !validInputs(distance, duration, cadence) ||
+//         !allPositive(distance, duration, cadence)
+//       )
+//         return alert('BSDK inputs have to be Positive Number');
+//       workout = new Running(
+//         inputDistance.value,
+//         inputDuration.value,
+//         [lat, lng],
+//         inputCadence.value
+//       );
+
+//       console.log(workout);
+//     }
+//     // 4) if WORKOUT is CYCLING, create CYCLING object
+//     if (type === 'cycling') {
+//       const elevationGain = +inputElevation.value;
+//       // so elevationgain is the ONLY field which should be allowed to have negative values, cause poeple may go down hill while cycling
+//       if (
+//         !validInputs(distance, duration, elevationGain) ||
+//         !allPositive(distance, duration)
+//       )
+//         return alert('BSDK inputs have to be Positive Number');
+//       workout = new Cycling(
+//         inputDistance.value,
+//         inputDuration.value,
+//         [lat, lng],
+//         elevationGain.value
+//       );
+//       console.log(workout);
+//     }
+//     //
+//     // 5) add new OBJECT to WORKOUT ARRAYYYYYYYYYY
+//     // now either of the two - running or cycling, will write into the variable WORKOUT, and each time it is submitted, as OBJECT will be created
+//     // now this object is pushed into an ARRAY -
+//     // so #workouts is an ARRAY of OBJECTS
+//     this.#workouts.push(workout);
+//     //
+//     //
+//     //
+//     //
+
+//     // 7) render WORKOUT on the LIST
+//     // here you can see, that we use the THIS keyword
+//     // but this is NOT a callBackFunction, it is a REGULAR METHOD CALL
+//     // and hence if you look at the method on the INSIDE, you will realize
+//     // the THIS keyword present inside the method also will point to the WORKOUT object that is created
+//     this._renderWorkoutMarker(workout);
+
+//     // 8) HIDE FORM + clear INPUT FIELDS
+
+//     //clearing all input fields
+//     inputDistance.value =
+//       inputCadence.value =
+//       inputDuration.value =
+//       inputElevation.value =
+//         '';
+//     // 6) render WOROKOUT as MARKER on the MAP
+//     // displaying marker after form submission
+//     // rendering workout on MAP - MARKER
+//   }
+//   _renderWorkoutMarker(workout) {
+//     console.log(this.#mapEvent);
+
+//     L.marker(workout.coords, {
+//       zIndexOffSet: 10,
+//       riseOffset: 200,
+//       riseOnHover: true,
+//       // shadowPane: 'shadowPane',
+//       // pane: 'markerPane',
+//       opacity: 0.75,
+//     })
+//       .addTo(this.#map)
+//       .bindPopup(
+//         L.popup({
+//           maxWidth: 250,
+//           minWidth: 100,
+//           keepInView: true,
+//           autoClose: false,
+//           closeOnClick: false,
+//           className: `${workout.type}-popup`,
+//         })
+//       )
+//       .setPopupContent(
+//         'workout'
+//         //  `${inputType.value} on ${workout.date}\n Distance: ${inputDistance.value} kms,  Duration: ${inputDuration.value} mins, Pace: ${workout.pace}`
+//       )
+//       .openPopup();
+//   }
+// }
+// const app = new App();
+// //
+// //
+/////////////////// lecture finish bsdk
 //
-// so the CLASSES flow chart is the HOW to implement a part of the project
-// and the NOWMAL FLOWCHART is the WHAT to implement next in the project
-// here we project  to what to build when the workout form is submitted
-// so what happens -
-// 1) the input fields are validated 2) form is hidden 3) new workout rendered in list 4) new workout rendered on MAP
-// the first point is also called DATA VALIDATION, this is SUPER PIMP
+//
+//
+///////////////////// Lecture 240 - Rendering Workout in SIDEBAR
 //
 //
 class Workout {
@@ -729,15 +989,8 @@ class Cycling extends Workout {
   }
 }
 
-// const run1 = new Running(10, 65, [74, 15], 'running', 2);
-// console.log(run1);
-// const cycling1 = new Cycling(10, 65, [74, 15], 'cycling', 2);
-// console.log(cycling1);
-
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Selectors
-// so when we have selectos, why can be not put them in the CLASS of APPLICATION?
-// but if we do this, we will have to always using THIS and BIND
 //
 const form = document.querySelector('.form');
 const containerWorkouts = document.querySelector('.workouts');
@@ -771,8 +1024,6 @@ class App {
   _loadMap(position) {
     const { latitude } = position.coords;
     const { longitude } = position.coords;
-    // console.log(position, latitude, longitude);
-    // console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
     console.log('ho gaya');
     const coords = [latitude, longitude];
     this.#map = L.map('map').setView(coords, 17);
@@ -796,66 +1047,32 @@ class App {
     e.preventDefault();
     //
     // HELPER FUNCTION 1 - to check if all form field inputs are FINITE NUMBERS
-    // helper function to check if ALL data is valid
-    // in the below line, see the (...inputs) that is using the REST parameter and it RETURNS an ARRAY
-    // so inputs is an ARRAY and we want to loop over the array and see if all the numbers are positive or ACUTAL numbers or not
-    // there  is a PRE DEFINED method in JS for that
-    // the method - .every()
-    // this method, loops over all the individual elements of the array and checks for a condition and ONLY if all elements of the ARRAY satisfy the condition it will return TRUE
-    // the .every() method RETURNS a BOOLEAN Value
     const validInputs = (...inputs) =>
       inputs.every(inp => Number.isFinite(inp));
-    // the above line was soo confusing, it is 2 arrow functions,
-    // first function puts all inputs into an array,
-    // second arrow function, LOOPs over this array using .EVERY()
-    // and then it checks for the data validation
-    //
     // HELPER FUNCTION 2 - to check if all form field inputs are POSITIVE numbers EXCEPT ELEVATION GAIN
     const allPositive = (...inputs) => inputs.every(inp => inp > 0);
-
     //
     // 1) get data from form
-    // so now to get the data from the form, we see the HTML and which elements are receiving data from the USER
-    // and do you remember, from our before application, we can use HTML elements - to get VALUE of the ELEMENT or set TEXT CONTENT of the element
-    // so while we get the data, be smart
-    // whenever you get the value from an ELEMENT, it is always returned as a STRING
-    // so as yo ucan see we add the plus sign to convert it to a NUMBER
-    //
-    // but now think again, depending on the input type, we will get to know where it is cadence or elevation gain
-    // so we should use IF statement to see what the TYPE is
-    //
-    // to check if if field of the form the data needs to be validated
-    // the way to validate the data is to check if user is gandu and entering bull shit
     // so GUARD CLAUSE - what we actually want, we check for the opposite
     const type = inputType.value;
     const duration = +inputDuration.value;
     const distance = +inputDistance.value;
-    // when create an array which will contain all the workouts registered, we need the co ordinates
-    // hence we get it from the mapEvent
     const { lat, lng } = this.#mapEvent.latlng;
-    // we need an array to be defined outside, becasue we want CYCLING workout to be able to push objects in it
-    // and we also want RUNNING workout to be able to push objects in it
     //
     let workout;
-    // we define workout herem because it is a variable that we RUNNING & CYCLING TO USE inside their BLOCKS
 
     // 2) check if data is valid
-    // 3) if WORKOUT is RUNNING, create RUNNING object
-    // so this is a big step, cause as you READ THE LINE ABOVE, this part is suppose to create the object,
-    // so inside this IF statement, we should check if ALL the data in the FORM is VALID, before creating the object
     if (type === 'running') {
       const cadence = +inputCadence.value;
       if (
         // !Number.isFinite(distance) ||
         // !Number.isFinite(duration) ||
         // !Number.isFinite(cadence)
-        // but this is the OLD WAY to do shit,
-        // casue we can RE FACTOR the code, and put this bull shit of data validation inside a FUNCTION
-        // now we have a new function we have defined uptop, so we just call the function and pass in the arguments
         !validInputs(distance, duration, cadence) ||
         !allPositive(distance, duration, cadence)
       )
         return alert('BSDK inputs have to be Positive Number');
+      // 3) if WORKOUT is RUNNING, create RUNNING object
       workout = new Running(
         inputDistance.value,
         inputDuration.value,
@@ -884,34 +1101,23 @@ class App {
     }
     //
     // 5) add new OBJECT to WORKOUT ARRAYYYYYYYYYY
-    // now either of the two - running or cycling, will write into the variable WORKOUT, and each time it is submitted, as OBJECT will be created
-    // now this object is pushed into an ARRAY -
-    // so #workouts is an ARRAY of OBJECTS
     this.#workouts.push(workout);
     //
-    //
-    //
-    //
 
-    // 7) render WORKOUT on the LIST
-    // here you can see, that we use the THIS keyword
-    // but this is NOT a callBackFunction, it is a REGULAR METHOD CALL
-    // and hence if you look at the method on the INSIDE, you will realize
-    // the THIS keyword present inside the method also will point to the WORKOUT object that is created
+    // 6) render WOROKOUT as MARKER on the MAP
+
     this._renderWorkoutMarker(workout);
 
     // 8) HIDE FORM + clear INPUT FIELDS
-
     //clearing all input fields
     inputDistance.value =
       inputCadence.value =
       inputDuration.value =
       inputElevation.value =
         '';
-    // 6) render WOROKOUT as MARKER on the MAP
-    // displaying marker after form submission
-    // rendering workout on MAP - MARKER
+    // 7) render WORKOUT on the LIST
   }
+  // 6) render WOROKOUT as MARKER on the MAP
   _renderWorkoutMarker(workout) {
     console.log(this.#mapEvent);
 
@@ -942,11 +1148,9 @@ class App {
   }
 }
 const app = new App();
-
 //
 //
 /////////////////// lecture finish bsdk
 //
 //
 //
-///////////////////// Lecture 238
