@@ -1677,13 +1677,42 @@ class App {
   #map;
   #mapEvent;
   #workouts = [];
-  #mapZoomLevel = 15;
+  #mapZoomLevel = 13;
   constructor() {
+    // Get Users Position
     this._getPosition();
+
+    // Get Data from Local Storage
+    this._getLocalStorage();
+
+    // Attach Event Handlers
     form.addEventListener('submit', this._newWorkout.bind(this));
     inputType.addEventListener('change', this._toggleElevationField);
     // implementing move to marker on click
     containerWorkouts.addEventListener('click', this._moveToPopup.bind(this));
+  }
+
+  _getLocalStorage() {
+    // so we know that we always store information in the form of STRINGs, even if it is an object, we convert it and store it as string
+    // but now we are GETTING the data from LOAL STORAGE
+    // so this data also comes as STRING
+    // but we can use this METHOD called JSON.PARSE()
+    // this method takes in a string, and converts it back to an OBJECT
+    const data = JSON.parse(localStorage.getItem('workouts'));
+    //console.log(data);
+
+    //Guard Clause, that if there is no data then simply return
+    if (!data) return;
+    this.#workouts = data;
+    // console.log(this.#workouts);
+    this.#workouts.forEach(work => this._renderWorkout(work));
+    //
+    // the reason we cannot use the line below, because of ASYNCHORNUS javascript
+    // so constructor is called first, and all these methods will be executed
+    // but the map takes time to load, as you have seen, so we cannot render markers on the map before it is loaded, therefore it gives error
+    // what would the CORRECT place to render markers on the map?
+    // in the load map method, cause once the map is loaded, then we can render the WORKOUTS from local storage
+    // this.#workouts.forEach(work => this._renderWorkoutMarker(work));
   }
   _moveToPopup(e) {
     const workoutEl = e.target.closest('.workout');
@@ -1698,7 +1727,7 @@ class App {
       animate: true,
       pan: { duration: 5 },
     });
-    workout.click();
+    //workout.click();
     //console.log(workout);
   }
 
@@ -1712,6 +1741,8 @@ class App {
       );
     }
   }
+  //
+  //
   _loadMap(position) {
     const { latitude } = position.coords;
     const { longitude } = position.coords;
@@ -1724,12 +1755,18 @@ class App {
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(this.#map);
+    //
+    this.#workouts.forEach(work => this._renderWorkoutMarker(work));
   }
+  //
+  //
   _showForm(mapE) {
     this.#mapEvent = mapE;
     form.classList.remove('hidden');
     inputDistance.focus();
   }
+  //
+  //
   _hideForm(workout) {
     //clearing all input fields
     inputDistance.value =
@@ -1741,11 +1778,87 @@ class App {
     form.classList.add('hidden');
     setTimeout(() => (form.style.display = 'grid'), 1000);
   }
+  //
+  //
   _toggleElevationField() {
     inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
     inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
   }
+  //
+  //
   _newWorkout(e) {
+    // so LOCAL STORAGE
+    // everytime, the user CREATES a NEW WORKOUT, we want to store it in local storage
+    // everytime, the user reloads the page - we load, the list of previous workout,
+    // everytime, the user reloads the page - we render the workout list on the MAP
+    // since everytime, a new workout is created, we need to save the workout in local storage
+    // hence we do this shit in this method
+    //
+    // LOCAL STORAGE IS VERY HEAVY, AND WE SHOULD NOT USE IT TO STORE LARGE AMOUNTS OF DATA
+    // BECAUSE IT WILL MASSIVELY SLOW DOWN YOUR APPLICATION
+    //
+    // LOCAL STORAGE IS AN API THAT THE BROWSER PROVIDES FOR US
+    // AND WE CAN USE IT
+    //
+    // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+    // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+    // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+    // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+    // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+    // so when we are working with LOCAL STORAGE
+    // all the objects are that are stored in local storage, are stored as strings and then again converted to objects
+    // PROTOTYPAL inheritance, the objects are able to inherit methods and functionality which are created from their PARENT object or via EXTENDS keyword from classes
+    // and since these are just objects, converted, THEY DONT INERIHIT SHIT
+    // so when using local storage you loose all this
+    // a solution would be - to re create all of these objects using the DATA that is fetched
+    // but its a lot of work
+    // therefore we remove the CLICK method so that the APPLICATION can run without errors
+    //
+    // IN SHORT, OBJECTS COMING FROM LOCAL STORAGE, WILL NOT INHERIT ALL THE METHODS AS THEY DID PREVIOUSLY WHEN BEING CREATED
+    //
+
+    //     // READ LOCAL STORAGE API DOCUMENTATION
+    //     The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.
+    //   localStorage is similar to sessionStorage, except that while localStorage data has no expiration time, sessionStorage data gets cleared when the page session ends — that is, when the page is closed. (localStorage data for a document loaded in a "private browsing" or "incognito" session is cleared when the last "private" tab is closed.)
+
+    // Value
+    // A Storage object which can be used to access the current origin's local storage space.
+
+    // Exceptions
+    // SecurityError
+    // Thrown in one of the following cases:
+
+    // The origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example.
+    // The request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data.
+    // Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.
+
+    // Description
+    // The keys and the values stored with localStorage are always in the UTF-16 string format, which uses two bytes per character. As with objects, integer keys are automatically converted to strings.
+
+    // localStorage data is specific to the protocol of the document. In particular, for a site loaded over HTTP (e.g., http://example.com), localStorage returns a different object than localStorage for the corresponding site loaded over HTTPS (e.g., https://example.com).
+
+    // For documents loaded from file: URLs (that is, files opened in the browser directly from the user's local filesystem, rather than being served from a web server) the requirements for localStorage behavior are undefined and may vary among different browsers.
+
+    // In all current browsers, localStorage seems to return a different object for each file: URL. In other words, each file: URL seems to have its own unique local-storage area. But there are no guarantees about that behavior, so you shouldn't rely on it because, as mentioned above, the requirements for file: URLs remain undefined. So it's possible that browsers may change their file: URL handling for localStorage at any time. In fact some browsers have changed their handling for it over time.
+
+    // Examples
+    // The following snippet accesses the current domain's local Storage object and adds a data item to it using Storage.setItem().
+
+    // JS
+    // localStorage.setItem("myCat", "Tom");
+    // The syntax for reading the localStorage item is as follows:
+
+    // JS
+    // const cat = localStorage.getItem("myCat");
+    // The syntax for removing the localStorage item is as follows:
+
+    // JS
+    // localStorage.removeItem("myCat");
+    // The syntax for removing all the localStorage items is as follows:
+
+    // JS
+    // localStorage.clear();
+
     e.preventDefault();
     //
     // HELPER FUNCTION 1 - to check if all form field inputs are FINITE NUMBERS
@@ -1781,7 +1894,6 @@ class App {
         [lat, lng],
         inputCadence.value
       );
-
       //console.log(workout);
     }
     // 4) if WORKOUT is CYCLING, create CYCLING object
@@ -1812,6 +1924,15 @@ class App {
 
     // 7) render WORKOUT on the LIST
     this._renderWorkout(workout);
+
+    // Store WORKOUT in local STORAGE
+    this._setLocalStorage();
+  }
+  _setLocalStorage() {
+    //console.log(this.#workouts);
+    localStorage.setItem('workouts', JSON.stringify(this.#workouts));
+    //console.log(localStorage);
+    //
   }
   // 6) render WOROKOUT as MARKER on the MAP
   _renderWorkoutMarker(workout) {
@@ -1888,38 +2009,15 @@ class App {
     form.insertAdjacentHTML('afterend', html);
     this._hideForm();
   }
+  reset() {
+    localStorage.removeItem('workouts');
+    // location is basically, a LARGE object on the BROWSER
+    // it contains a LOT of METHODS
+    // and we can use one of them to RELOAD the page
+    location.reload();
+  }
 }
 const app = new App();
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-///////////////////// Lecture 24
-//
-//
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-///////////////////// Lecture 24
-//
-//
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-///////////////////// Lecture 24
-//
-//
 //
 //
 /////////////////// lecture finish bsdk
