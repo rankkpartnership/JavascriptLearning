@@ -1254,6 +1254,343 @@ const months = [
 //
 //
 ///////////////////// Lecture 241 - MOVE marker on CLICK
+// //
+// //
+// class Workout {
+//   date = new Date();
+//   id = (Date.now() + '').slice(-20);
+//   clicks = 0;
+//   constructor(distance, duration, coords) {
+//     this.coords = coords; // so this has to be an array of latitude and longtitude [lat,lng]
+//     this.distance = distance; // this should be in KM
+//     this.duration = duration; // this should be in MINUTES
+//   }
+//   click() {
+//     // this is to show USER INTERFACE
+//     this.clicks++;
+//   }
+//   _setDescription() {
+//     // prettier-ignore;
+
+//     const months = [
+//       'January',
+//       'February',
+//       'March',
+//       'April',
+//       'May',
+//       'June',
+//       'July',
+//       'August',
+//       'September',
+//       'October',
+//       'November',
+//       'December',
+//     ];
+//     this.description = `${this.type[0].toUpperCase()}${this.type.slice(1)} on ${
+//       months[this.date.getMonth()]
+//     } on ${this.date.getDate()}`;
+//     console.log(this.description);
+//   }
+// }
+
+// class Running extends Workout {
+//   type = 'running';
+//   constructor(distance, duration, coords, cadence, pace) {
+//     super(distance, duration, coords);
+//     this.cadence = cadence;
+//     this.calcPace();
+//     this._setDescription();
+//   }
+//   calcPace() {
+//     // unit of this is MINUTES PER KM
+//     this.pace = this.duration / this.distance;
+//     return this.pace;
+//   }
+// }
+// class Cycling extends Workout {
+//   type = 'cycling';
+//   constructor(distance, duration, coords, elevationGain, speed) {
+//     super(distance, duration, coords);
+
+//     this.elevationGain = elevationGain;
+//     this.calcSpeed();
+//     this._setDescription();
+//   }
+//   calcSpeed() {
+//     // unit of this is KM PER HOUR
+//     this.speed = this.distance / (this.duration / 60);
+//     return this.speed;
+//   }
+// }
+
+// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// // Selectors
+// //
+// const form = document.querySelector('.form');
+// const containerWorkouts = document.querySelector('.workouts');
+// const inputType = document.querySelector('.form__input--type');
+// const inputDistance = document.querySelector('.form__input--distance');
+// const inputDuration = document.querySelector('.form__input--duration');
+// const inputCadence = document.querySelector('.form__input--cadence');
+// const inputElevation = document.querySelector('.form__input--elevation');
+
+// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// // API
+// // so till now we have made all the methods that are being USED ONLY by the APP object
+// // we want to count the number of clicks that will happen on the workout, now we will not display the number anywhere
+// // ESSENTIALLY IT IS TO MAKE THE PUBLIC INTERFACE OF THESE CLASSES A LITTLE BIT MORE COMPLETE
+// // BECAUSE WE ARE NOT CALLING ANY OF THE METHODS, OUTSIDE OF THE CLASSES THEMSELVES
+// // SO WE ARE NOT USING ANY PUBLIC INTERFACE HERE ON ANY OF THESE OBJECTS
+// // HENCE WE CHANGE IT, TO SEE HOW IT WOULD WORK
+// // Sooooooooooooooooo
+// // in the WORKOUT class we define a property called CLICK and set it to zero 0
+// // and then in the workout method, we just increase the counter
+// //
+// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// // APPLICATION - ARCHIETECTURE USING CLASSES
+// class App {
+//   #map;
+//   #mapEvent;
+//   #workouts = [];
+//   #mapZoomLevel = 15;
+//   constructor() {
+//     this._getPosition();
+//     form.addEventListener('submit', this._newWorkout.bind(this));
+//     inputType.addEventListener('change', this._toggleElevationField);
+//     // implementing move to marker on click
+//     // so here we want that the MAP moves to the location of the workout
+//     // but when we first load the page, there are zero workouts
+//     // SITUATION - we want to ATTACH the EVENTHANDLER on the ELEMENT WHICH HAS NOT BEEN CREATED YET
+//     // so where can we attach the EVENTHANDLER?
+//     // we use EVENT DELEGATION - and attach it to its PARENT ELEMENT
+//     // so now you go to the HTML file, and see THE PARENT ELEMENT of cycling/running is WORKOUT ELEMENT
+//     // you can also go to the website, and do inspect, and select console, and see the element which will CONTAIN the RUNNING/CYCLING
+//     // also we have already selected the element with document.querySelector()
+//     // so now that we are in the WORKOUT CLASS, where do we attach the EVENT HANDLER???
+//     // ALWAYS - in the CONSTRUCTOR function, so it is called as soon as the object is created
+//     containerWorkouts.addEventListener('click', this._moveToPopup.bind(this));
+//     // now remember, we called the ADDEVENTLISTENER on an ELEMENT which is returning to a METHOD/CALLbackFUNCTION
+//     // hence we need the THIS keywork to access the WORKOUT DATA,
+//     // the WORKOUT data is PRIVATE using #
+//     // therefore we have to BIND the THIS Keyword to the method
+//   }
+//   _moveToPopup(e) {
+//     const workoutEl = e.target.closest('.workout');
+//     //console.log(workoutEl);
+//     if (!workoutEl) return;
+//     // .find() - this is a method that can be called on an array, and it goes through the array and checks and returns the FIRST ELEMENT that satisfies the CONDITION
+//     const workout = this.#workouts.find(
+//       work => work.id === workoutEl.dataset.id
+//     );
+//     //console.log(workout);
+//     // so we are able to get all the data from that WORKOUT object
+//     // we now want to move the map to that location
+//     // so we have an MAP element
+//     // and using the LEAFLET library, they have a method which can already do this - SET VIEW
+//     this.#map.setView(workout.coords, this.#mapZoomLevel, {
+//       animate: true,
+//       pan: { duration: 5 },
+//     });
+//     workout.click();
+//     //console.log(workout);
+//   }
+
+//   _getPosition() {
+//     if (navigator.geolocation) {
+//       navigator.geolocation.getCurrentPosition(
+//         this._loadMap.bind(this),
+//         function () {
+//           alert('could not get POSITION chomu');
+//         }
+//       );
+//     }
+//   }
+//   _loadMap(position) {
+//     const { latitude } = position.coords;
+//     const { longitude } = position.coords;
+//     console.log('ho gaya');
+//     const coords = [latitude, longitude];
+//     this.#map = L.map('map').setView(coords, this.#mapZoomLevel);
+//     this.#map.on('click', this._showForm.bind(this));
+
+//     L.tileLayer('https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+//       attribution:
+//         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+//     }).addTo(this.#map);
+//   }
+//   _showForm(mapE) {
+//     this.#mapEvent = mapE;
+//     form.classList.remove('hidden');
+//     inputDistance.focus();
+//   }
+//   _hideForm(workout) {
+//     //clearing all input fields
+//     inputDistance.value =
+//       inputCadence.value =
+//       inputDuration.value =
+//       inputElevation.value =
+//         '';
+//     form.style.display === 'none';
+//     form.classList.add('hidden');
+//     setTimeout(() => (form.style.display = 'grid'), 1000);
+//   }
+//   _toggleElevationField() {
+//     inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
+//     inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
+//   }
+//   _newWorkout(e) {
+//     e.preventDefault();
+//     //
+//     // HELPER FUNCTION 1 - to check if all form field inputs are FINITE NUMBERS
+//     const validInputs = (...inputs) =>
+//       inputs.every(inp => Number.isFinite(inp));
+//     // HELPER FUNCTION 2 - to check if all form field inputs are POSITIVE numbers EXCEPT ELEVATION GAIN
+//     const allPositive = (...inputs) => inputs.every(inp => inp > 0);
+//     //
+//     // 1) get data from form
+//     // so GUARD CLAUSE - what we actually want, we check for the opposite
+//     const type = inputType.value;
+//     const duration = +inputDuration.value;
+//     const distance = +inputDistance.value;
+//     const { lat, lng } = this.#mapEvent.latlng;
+//     //
+//     let workout;
+
+//     // 2) check if data is valid
+//     if (type === 'running') {
+//       const cadence = +inputCadence.value;
+//       if (
+//         // !Number.isFinite(distance) ||
+//         // !Number.isFinite(duration) ||
+//         // !Number.isFinite(cadence)
+//         !validInputs(distance, duration, cadence) ||
+//         !allPositive(distance, duration, cadence)
+//       )
+//         return alert('BSDK inputs have to be Positive Number');
+//       // 3) if WORKOUT is RUNNING, create RUNNING object
+//       workout = new Running(
+//         inputDistance.value,
+//         inputDuration.value,
+//         [lat, lng],
+//         inputCadence.value
+//       );
+
+//       //console.log(workout);
+//     }
+//     // 4) if WORKOUT is CYCLING, create CYCLING object
+//     if (type === 'cycling') {
+//       const elevationGain = +inputElevation.value;
+//       // so elevationgain is the ONLY field which should be allowed to have negative values, cause poeple may go down hill while cycling
+//       if (
+//         !validInputs(distance, duration, elevationGain) ||
+//         !allPositive(distance, duration)
+//       )
+//         return alert('BSDK inputs have to be Positive Number');
+//       workout = new Cycling(
+//         inputDistance.value,
+//         inputDuration.value,
+//         [lat, lng],
+//         elevationGain.value
+//       );
+//       console.log(workout);
+//     }
+//     //
+//     // 5) add new OBJECT to WORKOUT ARRAYYYYYYYYYY
+//     this.#workouts.push(workout);
+//     //
+
+//     // 6) render WOROKOUT as MARKER on the MAP
+
+//     this._renderWorkoutMarker(workout);
+
+//     // 7) render WORKOUT on the LIST
+//     this._renderWorkout(workout);
+//   }
+//   // 6) render WOROKOUT as MARKER on the MAP
+//   _renderWorkoutMarker(workout) {
+//     //console.log(this.#mapEvent);
+
+//     L.marker(workout.coords, {
+//       zIndexOffSet: 10,
+//       riseOffset: 200,
+//       riseOnHover: true,
+//       // shadowPane: 'shadowPane',
+//       // pane: 'markerPane',
+//       opacity: 0.75,
+//     })
+//       .addTo(this.#map)
+//       .bindPopup(
+//         L.popup({
+//           maxWidth: 250,
+//           minWidth: 100,
+//           //keepInView: true,
+//           autoClose: false,
+//           closeOnClick: false,
+//           className: `${workout.type}-popup`,
+//         })
+//       )
+//       .setPopupContent(
+//         `${workout.type === 'running' ? '🏃‍♂️' : '🚴‍♀️'}${workout.description}`
+//         //'workout'
+//       )
+//       .openPopup();
+//   }
+//   _renderWorkout(workout) {
+//     // so in this, we are going to do DOM MANIPULATION
+//     let html = `
+//         <li class="workout workout--${workout.type} " data-id="${workout.id}">
+//         <h2 class="workout__title">${workout.description}</h2>
+//         <div class="workout__details">
+//         <span class="workout__icon">${
+//           workout.type === 'running' ? '🏃‍♂️' : '🚴‍♀️'
+//         }</span>
+//         <span class="workout__value">${workout.distance}</span>
+//         <span class="workout__unit">km</span>
+//         </div>
+//         <div class="workout__details">
+//         <span class="workout__icon">⏱</span>
+//         <span class="workout__value">${workout.duration}</span>
+//         <span class="workout__unit">min</span>
+//         </div>`;
+//     if (workout.type === 'running') {
+//       html += `<div class="workout__details">
+//           <span class="workout__icon">⚡️</span>
+//           <span class="workout__value">${workout.pace.toFixed(1)}</span>
+//           <span class="workout__unit">min/km</span>
+//           </div>
+//           <div class="workout__details">
+//           <span class="workout__icon">🦶🏼</span>
+//           <span class="workout__value">${workout.cadence}</span>
+//           <span class="workout__unit">spm</span>
+//           </div>
+//           </li>`;
+//     }
+//     if (workout.type === 'cycling') {
+//       html += `<div class="workout__details">
+//           <span class="workout__icon">⚡️</span>
+//           <span class="workout__value">${workout.speed.toFixed(1)}</span>
+//           <span class="workout__unit">km/h</span>
+//           </div>
+//           <div class="workout__details">
+//           <span class="workout__icon">⛰</span>
+//           <span class="workout__value">${workout.elevationGain}</span>
+//           <span class="workout__unit">m</span>
+//           </div>
+//           </li>`;
+//     }
+//     form.insertAdjacentHTML('afterend', html);
+//     this._hideForm();
+//   }
+// }
+// const app = new App();
+// //
+// //
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 242 - working with LOCAL STORAGE
 //
 //
 class Workout {
@@ -1335,18 +1672,6 @@ const inputCadence = document.querySelector('.form__input--cadence');
 const inputElevation = document.querySelector('.form__input--elevation');
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// API
-// so till now we have made all the methods that are being USED ONLY by the APP object
-// we want to count the number of clicks that will happen on the workout, now we will not display the number anywhere
-// ESSENTIALLY IT IS TO MAKE THE PUBLIC INTERFACE OF THESE CLASSES A LITTLE BIT MORE COMPLETE
-// BECAUSE WE ARE NOT CALLING ANY OF THE METHODS, OUTSIDE OF THE CLASSES THEMSELVES
-// SO WE ARE NOT USING ANY PUBLIC INTERFACE HERE ON ANY OF THESE OBJECTS
-// HENCE WE CHANGE IT, TO SEE HOW IT WOULD WORK
-// Sooooooooooooooooo
-// in the WORKOUT class we define a property called CLICK and set it to zero 0
-// and then in the workout method, we just increase the counter
-//
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // APPLICATION - ARCHIETECTURE USING CLASSES
 class App {
   #map;
@@ -1358,34 +1683,16 @@ class App {
     form.addEventListener('submit', this._newWorkout.bind(this));
     inputType.addEventListener('change', this._toggleElevationField);
     // implementing move to marker on click
-    // so here we want that the MAP moves to the location of the workout
-    // but when we first load the page, there are zero workouts
-    // SITUATION - we want to ATTACH the EVENTHANDLER on the ELEMENT WHICH HAS NOT BEEN CREATED YET
-    // so where can we attach the EVENTHANDLER?
-    // we use EVENT DELEGATION - and attach it to its PARENT ELEMENT
-    // so now you go to the HTML file, and see THE PARENT ELEMENT of cycling/running is WORKOUT ELEMENT
-    // you can also go to the website, and do inspect, and select console, and see the element which will CONTAIN the RUNNING/CYCLING
-    // also we have already selected the element with document.querySelector()
-    // so now that we are in the WORKOUT CLASS, where do we attach the EVENT HANDLER???
-    // ALWAYS - in the CONSTRUCTOR function, so it is called as soon as the object is created
     containerWorkouts.addEventListener('click', this._moveToPopup.bind(this));
-    // now remember, we called the ADDEVENTLISTENER on an ELEMENT which is returning to a METHOD/CALLbackFUNCTION
-    // hence we need the THIS keywork to access the WORKOUT DATA,
-    // the WORKOUT data is PRIVATE using #
-    // therefore we have to BIND the THIS Keyword to the method
   }
   _moveToPopup(e) {
     const workoutEl = e.target.closest('.workout');
-    //console.log(workoutEl);
+
     if (!workoutEl) return;
     // .find() - this is a method that can be called on an array, and it goes through the array and checks and returns the FIRST ELEMENT that satisfies the CONDITION
     const workout = this.#workouts.find(
       work => work.id === workoutEl.dataset.id
     );
-    //console.log(workout);
-    // so we are able to get all the data from that WORKOUT object
-    // we now want to move the map to that location
-    // so we have an MAP element
     // and using the LEAFLET library, they have a method which can already do this - SET VIEW
     this.#map.setView(workout.coords, this.#mapZoomLevel, {
       animate: true,
@@ -1583,16 +1890,6 @@ class App {
   }
 }
 const app = new App();
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-///////////////////// Lecture 24
-//
-//
 //
 //
 /////////////////// lecture finish bsdk
