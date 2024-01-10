@@ -1,8 +1,5 @@
 'use strict';
 
-const btn = document.querySelector('.btn-country');
-const countriesContainer = document.querySelector('.countries');
-
 ///////////////////////////////////////
 //
 //
@@ -91,7 +88,90 @@ const countriesContainer = document.querySelector('.countries');
 ///////////////////// Lecture 249 - FIRST AJAX call: XML HTTP request
 //
 //
-
+const btn = document.querySelector('.btn-country');
+const countriesContainer = document.querySelector('.countries');
+//
+//
+const getCountryData = function (country) {
+  // the oldest way to do AJAX call in JAVASCRIPT - XML HTTP request FUNCTION,
+  // and then you can store it in a variable
+  //
+  const request = new XMLHttpRequest();
+  //
+  // we want to see how AJAX calls used to HANDLED with EVENTS and CALLBACK functions
+  // when you see public APIs on GITHUB you need to see these 3 things
+  // 1) AUTH 2) HTTPS 3) CORS- Cross Origin Resource Sharing
+  // API ENDPOINT - is basically another name that we will need
+  //
+  // syntax
+  // nameOfVariableWithXMLRequest.open('TypeOfRequest','StringContainingURL_ToWhichRequestIsToBeMAde')
+  // TypeOfRequest - this could be 'GET' (this is the request to get data) or other shit like that
+  request.open(
+    'GET',
+    `https://countries-api-836d.onrender.com/countries/name/${country}`
+  );
+  // now the way we open the request, we also need to send the request
+  //
+  // data = request.send();
+  // when we send the request, you have to keep in mind, we cannot store it in a variable because, we havent received the data from the request yet
+  // so this is the ASYNCHRONOUS + NON BLOCKING - javascript
+  //let data1;
+  request.send();
+  // console.log(request.responseText);
+  //
+  request.addEventListener('load', function () {
+    console.log(this.responseText);
+    // the THIS keyword here points to the REQUEST variable
+    // so we can also do request.responseText
+    //
+    // the data we are receiving from the API
+    // this DATA is in the form of JSON
+    // and we need it in JAVASCRIPT OBJECTS
+    // so we have to CONVERT it
+    // that is done by JSON.parse()
+    //
+    //   const data = JSON.parse(this.responseText);
+    // so this data we are receving and when we see it, it is an array which has one object
+    // so we just DE-STRUCTURE the array
+    //
+    const [data] = JSON.parse(this.responseText);
+    console.log(data);
+    const html = `
+                <article class="country">
+                    <img class="country__img" src="${data.flag}" />
+                    <div class="country__data">
+                    <h3 class="country__name">${data.name}</h3>
+                    <h4 class="country__region">${data.region}</h4>
+                    <p class="country__row"><span>👫</span>${(
+                      Number(data.population) / 1000000
+                    ).toFixed(2)} m people</p>
+                    <p class="country__row"><span>🗣️</span>${
+                      data.languages[0].name
+                    }</p>
+                    <p class="country__row"><span>💰</span>${
+                      data.currencies[0].name
+                    }</p>
+                    </div>
+                </article>`;
+    countriesContainer.insertAdjacentHTML('beforeend', html);
+    countriesContainer.style.opacity = 1;
+    console.log(html);
+  });
+};
+getCountryData('portugal');
+getCountryData('bharat');
+getCountryData('usa');
+getCountryData('portugal');
+getCountryData('thailand');
+// so now when we keep reloading the page
+// you will see that the countries order keeps changing
+// because we are receiving the data from the API at different times
+// so this is all working ASYNCHRONOUSLY
+//
+// this means - 2 AJAX calls happening at the same time ---- like it is happening PARALLELY
+//
+// if we want the AJAX calls to HAPPEN only ONE AFTER ANOTHER
+// we can do something called CHAINING, so the second AJAX call would happen only after FIRST ONE has completed its work
 //
 //
 /////////////////// lecture finish bsdk
