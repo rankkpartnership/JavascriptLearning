@@ -404,6 +404,7 @@ const getCountryDataNeighbour = function (country) {
   });
 };
 getCountryDataNeighbour('portugal');
+getCountryDataNeighbour('bharat');
 // getCountryDataNeighbour('bharat');
 // getCountryDataNeighbour('usa');
 // getCountryDataNeighbour('portugal');
