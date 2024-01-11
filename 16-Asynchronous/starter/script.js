@@ -179,7 +179,12 @@ getCountryData('thailand');
 //
 //
 //
-///////////////////// Lecture 2
+///////////////////// Lecture 250 - how the web - REQUESTS AND RESPONSES
+//
+//
+// tcp = transmission control protocol
+// ip = internet protocol
+// together they are COMMUNICATION PROTOCOL, that define EXACTLY how DATA TRAVELS across the WEB
 //
 //
 //
