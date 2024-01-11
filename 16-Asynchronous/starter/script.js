@@ -182,14 +182,192 @@ getCountryData('thailand');
 ///////////////////// Lecture 250 - how the web - REQUESTS AND RESPONSES
 //
 //
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+
+// TCP / IP Socket CONNECTION
+//
 // tcp = transmission control protocol
 // ip = internet protocol
 // together they are COMMUNICATION PROTOCOL, that define EXACTLY how DATA TRAVELS across the WEB
+// they are essentially the INTERNETS FUNDAMENTAL CONTROL SYSTEM
+// because they are the ones who set the rules about how data moves on the internet
+//
+//
+// TCP - transmission control protocol -----HOW IT WORKS
+// FIRST --------- the JOB OF TCP IS TO BREAK THE REQUESTS AND RESPONSES, DOWN INTO THOUSANDS OF SMALL CHUNKS CALLED PACKETS BEFORE THEY ARE SENT
+//  -------------- ONCE THE PACKETS ARRIVE AT THEIR FINAL DESTINATION
+//  -------------- TCP WILL RE-ASSEMBLE ALL THE PACKETS INTO THE ORIGINAL REQUEST OR RESPONSE, (this is necessary, so that each packet can take a different route through the internet, because this way, the message arrives at the desitnal as quick as possible)
+//
+//
+// IP - INTERNET PROTOCAL ------
+//  SECOND --------- the JOB of the IP is to actually SEND and ROUTE the packets through the INTERNET
+//  -------------- so it ensures that they  arrive at the destination, they should go using IP ADDRESS on each PACKET
+//
+//
+//
+// HTTP Request - Hyper Text Transfer Protocol
+// so after TCP/IP, HTTP is another TRANSFER PROTOCOL
+//
+// and BTW - a COMMUNICATION PROTOCOL is simply a system of RULES, that allows TWO or MORE parties to COMMUNICATE
+// in the case of HTTP - its just a PROTOCOL that allows CLIENTS and WEB SERVERS to COMMUNICATE
+// that works by sending REQUESTS and RESPONSE messages FROM CLIENT ,,,,, TO SERVER ,,,,,, AND BACK
+//
+//
+// request will look something like this
+//
+//      GET/rest/v2/alpha/PT HTTP/1.1           //START LINE --------- HTTP Method + Request TARGET + HTTP VERSION ------ THIS IS THE MOST IMPORTANT PART
+//      Host: www.google.com
+//      USer-Agent:Mozillla/5.0
+//      Accept-Language: en-US
+//      <body>
+//
+// HTTP METHOD
+//
+// there are lots of HTTP METHODS -
+// the most important ones are -
+// 1) GET - for REQUESTING DATA
+// 2) POST  - for SENDING DATA
+// 3) PUT - for MODIFYING DATA
+// 4) PATCH - for MODIFYING DATA
+//
+// so you can see HTTP request is NOT ONLY for requesting data BUT ALSO for sending data
+//
+//
+//
+// REQUEST TARGET
+// this is where, the WEB SERVER is told, that we need the ACESSS the------ rest/v2/alpha/PT-------- RESOURCE
+// say the target is EMPTY, this means we are accessing the ROOT of the WEBSITE
+//
+//
+//
+// REQUEST HEADERS -
+//      Host: www.google.com
+//      USer-Agent:Mozillla/5.0
+//      Accept-Language: en-US
+//
+// all this crap is is additional information we can send from the client to the webserver when we send a REQUEST
+// what time is it? what browser is being used? which device its being used on?
+//
+//
+//      <body>
+// REQUEST BODY
+// this is used ONLY when SENDING DATA to a SERVER
+// say something, like we are sending the DATA from an HTML form to our server
+//
+//
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//
+// WE DEVELOPPERS DO NOT WRITE HTTP REQUESTS OR RESPONSES
+// WHO WRITES IT?
+// BUT IT IS IMPORTANT TO SEE WHAT A HTTP REQUEST AND RESPONSE LOOK LIKE
+//
+//
+//
+// so you have HTTP and HTTPS
+// the main difference between HTTP and HTTPS is that HTTPS is encrypted using TLS or SSL which are some more protocols
+// but besides that the logic behind HTTP requests and responses still APPLIES to HTTPS
+//
+//
+//
+//
+// so after we have sent the HTTP REQUEST,
+// the server looks for the data that has been requested
+// after it finds the data
+// it sends a  ----------- HTTP RESPONSE
+// an HTTP RESPONSE looks very similar to the request - it also has - 1) START LINE 2) HEADERS 3) BODY
+//
+// RESPONSE will look something like this
+//
+//      HTTP/1.1 200 OK                     //START LINE --------- HTTP VERSION + STATUS CODE + STATUS MESSAGE
+//      Date: Thurs, 11 Jan 2024
+//      Content-Type: text/html
+//      Transfer-Encoding: chunked
+//      <body>
+//
+//
+// START LINE --------- HTTP VERSION + STATUS CODE + STATUS MESSAGE
+// the status code and status message - is to let the client know, whether the REQUEST was successful or failed
+// so you can see 200 OK - is the status code for being OKAY
+// and we know 404 - is for PAGE NOT FOUND
+//
+//
+// RESPONSE HEADERS
+// the response headers are INFORMATION about the RESPONSE ITSELF
+// there are a TON available
+// and we can MAKE our OWN too
+//
+// <body>>
+// this is present in most RESPONSES
+// the body - USUALLY CONTAINS THE JSON DATA COMING BACK FROM AN API, OR THE HTML OF THE WEB PAGE, THAT WE REQUESTED
+//
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//     // PIMP PIMP IMP PIMP IMP PIMP IMP PIMP PIMP IMP
+//
+// in our imaginary example, we did only ONE request to RESTCOUNTRIES.EU and got ONE response back
+// and that how it is going to work when we have to access an API
+//
+// HOWEVER if its a WEBPAGE, that we are accessing then there will be MANY MANY more requests and responses
+// and thats because when we do the first request, ALL we get back is just the INITIAL HTLML file
+// THAT HTML file will then get scanned by the browser for ALL the ASSETS (example- Javascripts, CSS, imagefiles) it needs in order to build the entire webpage
+// thenfor each of them - CSS, JAVASCRIPT, IMAGE FILES, there will be a NEW HTTP Request to the SERVER
+//
+// however there can be MULTIPLE, requests and responses can be happening at the SAME TIME
+// but the amount is limited, because the more number of requests, the server will start to slow down
+// this is OPTIMIZATION of the website
+// once ALL the files FINALLY arrive, the website can be REDNERED in the browser
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+///////////////////// Lecture 25
+//
+//
+
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 25
 //
 //
 //
 //
 /////////////////// lecture finish bsdk
 //
+//
+//
+//
+///////////////////// Lecture 25
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
+//
+//
+///////////////////// Lecture 25
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
 //
 //
