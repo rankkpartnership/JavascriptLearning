@@ -333,125 +333,193 @@
 //
 //
 ///////////////////// Lecture 251 - welcome to callBACK hell
-//
-// in the precvious HTTP request lecture,
-// we put an API call into a function and then called it multiple times, and we could not control, which request we received first
-// so in this lecture, we will create a sequence of AJAX calls that the second one will run only after the first one is finished
-//
-const btn = document.querySelector('.btn-country');
-const countriesContainer = document.querySelector('.countries');
-//
-//
-const renderCountry = function (data, className = '') {
-  const html = `
-    <article class="country ${className}">
-      <img class="country__img" src="${data.flag}" />
-      <div class="country__data">
-      <h3 class="country__name">${data.name}</h3>
-      <h4 class="country__region">${data.region}</h4>
-      <p class="country__row"><span>👫</span>${(
-        Number(data.population) / 1000000
-      ).toFixed(2)} m people</p>
-      <p class="country__row"><span>🗣️</span>${data.languages[0].name}</p>
-      <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
-      </div>
-    </article>`;
-  countriesContainer.insertAdjacentHTML('beforeend', html);
-  countriesContainer.style.opacity = 1;
-  //console.log(html);
-};
-const getCountryDataNeighbour = function (country) {
-  // AJAX CALL --- country 1
-  const request = new XMLHttpRequest();
-  request.open(
-    'GET',
-    `https://countries-api-836d.onrender.com/countries/name/${country}`
-  );
-  request.send();
-  // console.log(request.responseText);
-  //
-  request.addEventListener('load', function () {
-    //console.log(this.responseText);
-    //
-    const [data] = JSON.parse(this.responseText);
-    console.log(data);
-    //
-    // RENDER COUNTRY --- 1
-    renderCountry(data);
-    //
-    // GETTING THE NEIGHBOUR COUNTRY --- 2
-    const neighbour1 = data.borders?.[0];
-    // this is using OPTIONAL CHAINING, to account for countries that have no neighbours
-    console.log(neighbour1);
-    //
-    // AJAX CALL --- country 1
-    const request2 = new XMLHttpRequest();
-    request2.open(
-      'GET',
-      `https://countries-api-836d.onrender.com/countries/alpha/${neighbour1}`
-    );
+// //
+// // in the precvious HTTP request lecture,
+// // we put an API call into a function and then called it multiple times, and we could not control, which request we received first
+// // so in this lecture, we will create a sequence of AJAX calls that the second one will run only after the first one is finished
+// //
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
+// //
+// //
+// const renderCountry = function (data, className = '') {
+//   const html = `
+//     <article class="country ${className}">
+//       <img class="country__img" src="${data.flag}" />
+//       <div class="country__data">
+//       <h3 class="country__name">${data.name}</h3>
+//       <h4 class="country__region">${data.region}</h4>
+//       <p class="country__row"><span>👫</span>${(
+//         Number(data.population) / 1000000
+//       ).toFixed(2)} m people</p>
+//       <p class="country__row"><span>🗣️</span>${data.languages[0].name}</p>
+//       <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
+//       </div>
+//     </article>`;
+//   countriesContainer.insertAdjacentHTML('beforeend', html);
+//   countriesContainer.style.opacity = 1;
+//   //console.log(html);
+// };
+// const getCountryDataNeighbour = function (country) {
+//   // AJAX CALL --- country 1
+//   const request = new XMLHttpRequest();
+//   request.open(
+//     'GET',
+//     `https://countries-api-836d.onrender.com/countries/name/${country}`
+//   );
+//   request.send();
+//   // console.log(request.responseText);
+//   //
+//   request.addEventListener('load', function () {
+//     //console.log(this.responseText);
+//     //
+//     const [data] = JSON.parse(this.responseText);
+//     console.log(data);
+//     //
+//     // RENDER COUNTRY --- 1
+//     renderCountry(data);
+//     //
+//     // GETTING THE NEIGHBOUR COUNTRY --- 2
+//     const neighbour1 = data.borders?.[0];
+//     // this is using OPTIONAL CHAINING, to account for countries that have no neighbours
+//     console.log(neighbour1);
+//     //
+//     // AJAX CALL --- country 1
+//     const request2 = new XMLHttpRequest();
+//     request2.open(
+//       'GET',
+//       `https://countries-api-836d.onrender.com/countries/alpha/${neighbour1}`
+//     );
 
-    request2.send();
-    request2.addEventListener('load', function () {
-      const data2 = JSON.parse(this.responseText);
-      console.log(data2);
-      renderCountry(data2, 'neighbour');
-    });
+//     request2.send();
+//     request2.addEventListener('load', function () {
+//       const data2 = JSON.parse(this.responseText);
+//       console.log(data2);
+//       renderCountry(data2, 'neighbour');
+//     });
 
-    //
+//     //
 
-    //
-  });
-};
-getCountryDataNeighbour('portugal');
-getCountryDataNeighbour('bharat');
-// getCountryDataNeighbour('bharat');
-// getCountryDataNeighbour('usa');
+//     //
+//   });
+// };
 // getCountryDataNeighbour('portugal');
-// getCountryDataNeighbour('thailand');
-setTimeout(() => {
-  console.log('2 seconds passed');
-  setTimeout(() => {
-    console.log('4 seconds passed');
-    setTimeout(() => {
-      console.log('6 seconds passed');
-      setTimeout(() => {
-        console.log('8 seconds passed');
-      }, 2000);
-    }, 2000);
-  }, 2000);
-}, 2000);
-//
-// so when we have a callBACK function inside of a callBACK function and the it can keep getting NESTED
-// THIS is called CALLBACK HELL
-// keep in mind, this EXISTS for ALL ASYNCHRONOUS JAVASCRIPT
-// so we should be able to indentify it very easily
-// an example of CALLBACK HELL is also show with TIMEOUT FUNCTINO ABOVE
-//
-// RULE - CODE THAT IS HARD TO UNDERSTAND, IS BASICALLY BAD CODE BECAUSE IT WILL HAVE MORE BUGS
-// BECASUE THE HARDER IT IS TO UNDERSTAND CODE AND TO REASON ABOUT THE CODE, THE MORE DIFFICULT IT WILL BE TO ADD NEW FEATURES AND FUNCTIONALITY TO THE APPLICATION
-// THE SOLUTION TO CALLBACK HELL IS JAVASCRIPT ES6 RELEASE CALLED PROMISES
-//
-//
+// getCountryDataNeighbour('bharat');
+// // getCountryDataNeighbour('bharat');
+// // getCountryDataNeighbour('usa');
+// // getCountryDataNeighbour('portugal');
+// // getCountryDataNeighbour('thailand');
+// setTimeout(() => {
+//   console.log('2 seconds passed');
+//   setTimeout(() => {
+//     console.log('4 seconds passed');
+//     setTimeout(() => {
+//       console.log('6 seconds passed');
+//       setTimeout(() => {
+//         console.log('8 seconds passed');
+//       }, 2000);
+//     }, 2000);
+//   }, 2000);
+// }, 2000);
+// //
+// // so when we have a callBACK function inside of a callBACK function and the it can keep getting NESTED
+// // THIS is called CALLBACK HELL
+// // keep in mind, this EXISTS for ALL ASYNCHRONOUS JAVASCRIPT
+// // so we should be able to indentify it very easily
+// // an example of CALLBACK HELL is also show with TIMEOUT FUNCTINO ABOVE
+// //
+// // RULE - CODE THAT IS HARD TO UNDERSTAND, IS BASICALLY BAD CODE BECAUSE IT WILL HAVE MORE BUGS
+// // BECASUE THE HARDER IT IS TO UNDERSTAND CODE AND TO REASON ABOUT THE CODE, THE MORE DIFFICULT IT WILL BE TO ADD NEW FEATURES AND FUNCTIONALITY TO THE APPLICATION
+// // THE SOLUTION TO CALLBACK HELL IS JAVASCRIPT ES6 RELEASE CALLED PROMISES
+// //
+// //
 /////////////////// lecture finish bsdk
 //
 //
 //
 //
 ///////////////////// Lecture 252 - Promises and FETCH API
-//
-//
-
-//
-//
+// //
+// //
+// // PROMISES - THIS IS AN ES6 FEATURE
+// // so earlier we say when we are making requests, if they want them to happen sequentially, then it leads to CALLBACK hell
+// // therefore there is a modern javascript feature called PROMISES, which tries to solve this problem
+// // earlier we did the old way to do AJAX calls,
+// // now we learn the modern way - that is by using the FETCH API
+// //
+// //
+// // old way of MAKING AJAX REQUEST
+// // const request = new XMLHttpRequest();
+// //   request.open(
+// //     'GET',
+// //     `https://countries-api-836d.onrender.com/countries/name/${country}`
+// //   );
+// //   request.send();
+// //
+// // so syntax
+// // fetch('url_for_the_API',{we can take an object of options into the FETCH function})
+// // and we can directly store it in a variable too
+// // const nameOfVariableToStoreData = fetch('url_for_the_API',{we can take an object of options into the FETCH function})
+// //
+// //
+// const request3 = fetch(
+//   'https://countries-api-836d.onrender.com/countries/name/portugal'
+// );
+// console.log(request3);
+// // so as soon as we start a REQUEST with FETCH function , it RETURNS a PROMISE
+// // and currently this PROMISE is stored in the request3 variable
+// //
+// // what is a PROMISE? what can we do with it?
+// // PROMISE - formal definition - It is an OBJECT that is used as a PLACEHOLDER for the future result of an ASYNCHRONOUS operation
+// //         - less formal - It is like a container for an ASYNCHRONOUSLY delivered value
+// // the perfect example of a future respone is - the response of an AJAX call
+// // like we saw that india and portugal were loading at different times
+// //
+// // what are the advantages of using PROMISES -
+// // 1) by using PROMISES we no longer need to rely on EVENTS and CALLBACK FUNCTIONS to handle ASYNCHRONOUS results,
+// //    events and callback functions can sometimes produce unexpected results so, PROMISES is a lot better
+// // 2) the MOST IMPORTANT, so instead of NESTING EVENTS and CALLBCK FUNCTIONS, we can CHAIN PROMISES
+// //    this means we can chain PROMISES for a sequence of ASYNCHRONOUS OPERATIONS
+// //
+// // since promises work with ASYNCHRONOUS operations they are TIME SENSITIVE,
+// // this means they change over time,
+// // LITERALLY - this means PROMISES can be in DIFFERENT STATES
+// // this is called LIFE CYCLE OF A PROMISE
+// //
+// // LIFECYCLE OF THE PRMOSE
+// // 1) PENDING
+// // so in the very begnining we say, the PROMISE is PENDING, so this is before ANY VALUE resulting fromthe ASYNCHRONOUS task is available.
+// // keep in mind, during this time, the ASYNCHRONOUS task is still doing its work in the BACKGROUND
+// //
+// // 2) SETTLED
+// //    so when the TASK finally FINISHES, we say the PROMISE is SETTLED
+// //    and there are 2 different types of settled promises ------ 1) FULLFILLED PROMISES 2) REJECTED PROMISES
+// //    i) FULLFILLED PROMISES - a fullfilled promise is a promise that has successfully resulted in a VALUE, for example when we use a promise, to fetch data from an API, a FULLFILLED PROMISE successfully got that DATA
+// //      and then we can store it in a variable and use it
+// //    ii) REJECTED PROMISE - this means there has been an ERROR during the ASYNCHRONOUS TASK - an example, the user trying to use the API is offline, and hence cannot connect to the aPI, hence resulting in ERROR
+// //
+// // now these different states are VERY IMPORTANT to understand because, when we use promises in our code, we will be able to handle these different states.
+// //
+// // another important thing about promises, is that a PROMISE is ONLY SETTLES ONCE
+// // and so from there, the STATE will remain UNCHANGED forever
+// // sOOOOOO the promise was fullfilled or rejected, but its impossible to change that state
+// //
+// // 3) CONSUMT PROMISE
+// // pimp - NOW these different states, that we saw above, are RELEVANT and USEFUL, when we use a PROMISE to get a result --- this is called to CONSUME PROMISE
+// // so we consume a promise, when we already have a promise,
+// // so when we use the FETCH method, the API returns the PROMISE,
+// // so mostly we CONSUME a promise
+// // but sometimes we need to BUILD a PROMISE, and we can ,but we will learn that later
+// //
+// //
 /////////////////// lecture finish bsdk
 //
 //
 //
 //
-///////////////////// Lecture 25
+///////////////////// Lecture 253 - Consuming Promises
 //
-//
+// para didle
 //
 //
 /////////////////// lecture finish bsdk
