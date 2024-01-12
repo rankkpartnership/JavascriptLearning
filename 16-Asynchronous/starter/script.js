@@ -519,7 +519,8 @@
 //
 ///////////////////// Lecture 253 - Consuming Promises
 //
-// para didle
+// para didle --
+
 //
 //
 /////////////////// lecture finish bsdk
