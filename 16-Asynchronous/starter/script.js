@@ -516,11 +516,79 @@
 //
 //
 //
-//
 ///////////////////// Lecture 253 - Consuming Promises
 //
-// para didle --
+// always remember - the FETCH FUNCTION will always return a PROMISE
+// and on ALL promises - we can call the .then() METHOD
+// in the .then() method we pass in a callBack Function which will be called when the PROMISE is FULLFILED
+// the callBACK function will receive 1 arguement,
+// and that ARGUEMENT is the RESULTING VALUE of the fullfilled PROMISE
+//
+// so now, when we look at the RESPONSE, that is what we RECEIVE from the PROMISE
+// and we see that ALL the data we want, is STORED in the BODY of the RESPONSE
+// but we cannot access the DATA yet
+//
+// and to ACCESS the DATA, we need to CALL the JSON method
+// JSON METHOD is AVAILABLE on all RESPONSES OBJECTS that is coming from the FETCH FUNCTION
+//
+// NOW JSON METHOD - is also ASYNCHRONOUS
+// and that basically means, it will also return a new promise
+// and so we have to RETURN the json promise, so that we can ADD a .then() method and take the data from another callBACK
+//
+// and that means we HAVE to CALL the .then() method again on this PROMISE Too
+//
+//
+// SELECTORS -
+const btn = document.querySelector('.btn-country');
+const countriesContainer = document.querySelector('.countries');
+//
+// REDNER COUNTRY FUNCTION
+const renderCountry = function (data, className = '') {
+  const html = `
+      <article class="country ${className}">
+        <img class="country__img" src="${data.flag}" />
+        <div class="country__data">
+        <h3 class="country__name">${data.name}</h3>
+        <h4 class="country__region">${data.region}</h4>
+        <p class="country__row"><span>👫</span>${(
+          Number(data.population) / 1000000
+        ).toFixed(2)} m people</p>
+        <p class="country__row"><span>🗣️</span>${data.languages[0].name}</p>
+        <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
+        </div>
+      </article>`;
+  countriesContainer.insertAdjacentHTML('beforeend', html);
+  countriesContainer.style.opacity = 1;
+  //console.log(html);
+};
 
+// using FETCH(), THEN(), .JSON() to call APIs and get DATA  ----- USING ARROW FUNCTIONS
+const request3 = fetch(
+  'https://countries-api-836d.onrender.com/countries/name/portugal'
+);
+const getCountryData = function (country) {
+  fetch(`https://countries-api-836d.onrender.com/countries/name/${country}`)
+    .then(response => response.json())
+    .then(data => renderCountry(data[0]));
+};
+getCountryData('portugal');
+//
+// using FETCH(), THEN(), .JSON() to call APIs and get DATA --------------- VERY DETAILED WAY
+// const request3 = fetch(
+//   'https://countries-api-836d.onrender.com/countries/name/portugal'
+// );
+// console.log(request3);
+// const getCountryData = function (country) {
+//   fetch(`https://countries-api-836d.onrender.com/countries/name/${country}`)
+//     .then(function (response) {
+//       console.log(response);
+//       return response.json();
+//     })
+//     .then(function (data) {
+//       console.log(data);
+//       renderCountry(data[0]);
+//     });
+// };
 //
 //
 /////////////////// lecture finish bsdk
