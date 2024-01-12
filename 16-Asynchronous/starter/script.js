@@ -599,6 +599,18 @@
 ///////////////////// Lecture 254 - Chaining PROMISES
 //
 //
+// the .then() METHOD, always returns a PROMISE
+// no matter whether we return anything or not
+// BUT BUT BUT if we do return a VALUE, then that value will become the FULLFILLMENT VALUE of the returned PROMISE
+// got it bc?
+//
+//
+// doing shit this way, we ofcourse use CALLBACK FUNCTION,
+// but we AVOID CALLBACK HELL
+//
+// this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
+//
+//
 const btn = document.querySelector('.btn-country');
 const countriesContainer = document.querySelector('.countries');
 //
@@ -627,11 +639,44 @@ const request3 = fetch(
   'https://countries-api-836d.onrender.com/countries/name/portugal'
 );
 const getCountryData = function (country) {
+  // FETCHING country 1
   fetch(`https://countries-api-836d.onrender.com/countries/name/${country}`)
     .then(response => response.json())
-    .then(data => renderCountry(data[0]));
+    .then(function (data) {
+      // REDNERING country1
+      renderCountry(data[0]);
+      //console.log(data);
+      // FETCHING neighbouring country
+      const neighbour = data[0].borders?.[0];
+      //console.log(neighbour);
+      return fetch(
+        `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`
+      );
+      // it is super important to return this here, since we are returning a VALUE, this becomes the response we want to capture and then use CHAINING
+      // the .then() METHOD, always returns a PROMISE
+      // no matter whether we return anything or not
+      // BUT BUT BUT if we do return a VALUE, then that value will become the FULLFILLMENT VALUE of the returned PROMISE
+      // got it bc?
+      //
+      //
+      // doing shit this way, we ofcourse use CALLBACK FUNCTION,
+      // but we AVOID CALLBACK HELL
+      //
+      // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
+      // keeping this logic -
+    })
+    .then(response => response.json())
+    .then(function (data2, clasList) {
+      // rendering NEIGHBOUR country
+      renderCountry(data2, 'neighbour');
+    });
 };
+
 getCountryData('portugal');
+getCountryData('spain');
+getCountryData('bharat');
+getCountryData('usa');
+getCountryData('croatia');
 //
 //
 /////////////////// lecture finish bsdk
