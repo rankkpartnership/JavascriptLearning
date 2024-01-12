@@ -438,9 +438,10 @@ setTimeout(() => {
 //
 //
 //
-///////////////////// Lecture 25
+///////////////////// Lecture 252 - Promises and FETCH API
 //
 //
+
 //
 //
 /////////////////// lecture finish bsdk
