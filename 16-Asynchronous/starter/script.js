@@ -687,6 +687,49 @@
 ///////////////////// Lecture 255 - HANDLING REJECTED PROMISES
 //
 //
+// the only way a .fetch() PROMISE rejects - is when the user loses their INTERNET CONNECTION
+// so for now that will be the only error we will handle here
+// so when a user loses internet, the page is completely lost,
+// but we want to tell him, the page was lost because we lost internet connection,
+//
+// sooooooooooooo in PROMISES
+// there are 2 ways to handle REJECTIONS
+//
+// 1st one - is to pass another callBack FUNCTION in the .then() METHOD
+// the second callBack function that is there in the .then() method is called when the promise is REJECTED
+// keep in mind, handling the error is also called CATCHING THE ERROR
+// so you can see that we can add a callback function to everytime we are expecting a PROMISE,
+// so when we use the CALLBACK FUNCTION, to handle the error, the callBACK function receives the ERROR object as an ARGUEMENT
+// now
+// ERROR is also an object - created by JAVASCRIPT
+// so we know, if it is a TYPE of OBJECT in javascript,
+// can can also use CONSTRUCTOR FUNCTIONS to create ERRRORS
+// this ERROR OBJECT in javascript, has a .message() method
+// and using this, we can get the ERROR MESSAGE
+//
+// so we sorted the error for getting the first country, but when looking for its neighbour, same problem might arise
+// in this way, the way to solve the problem would be to add ANOTHER callBACK to catch the error there
+// but this would become a tedious task
+//
+//
+// 2nd ---- There is another way to handle all the PROMISE REJECTIONS GLOBALLY
+// so we know that we can CHAIN, PROMISES
+// so the way to handle all the REJECTED PROMISES would be to use the .catch() METHOD
+// we HAVE TO add the .CATCH() method at the VERY END of the PROMISES CHAIN
+// so in the .CATCH() method, we can pass in a CALLBACK FUNCTION
+//
+// this CALLBACK function RECEIVES the ERROR OBJECT, as an ARGUEMENT
+// ERROR is also an object - created by JAVASCRIPT
+// so we know, if it is a TYPE of OBJECT in javascript,
+// can can also use CONSTRUCTOR FUNCTIONS to create ERRRORS
+// this ERROR OBJECT in javascript, has a .message() method
+// and using this, we can get the ERROR MESSAGE
+//
+// in other words -
+// this .catch() method here AT THE END OF THE CHAIN, will basically catch ANY ERRORS that occur in ANY place, in this WHOLE PROMISE CHAIN
+// so ERRORS basically propogate DOWN THE CHAIN, till they are CAUGHT using the .catch() METHOD
+//
+//
 
 const btn = document.querySelector('.btn-country');
 const countriesContainer = document.querySelector('.countries');
@@ -707,8 +750,14 @@ const renderCountry = function (data, className = '') {
         </div>
       </article>`;
   countriesContainer.insertAdjacentHTML('beforeend', html);
-  countriesContainer.style.opacity = 1;
+  // countriesContainer.style.opacity = 1;
   //console.log(html);
+};
+//
+// RENDER ERRPR
+const renderError = function (msg) {
+  countriesContainer.insertAdjacentText('beforeend', msg);
+  // countriesContainer.style.opacity = 1;
 };
 
 // using FETCH(), THEN(), .JSON() to call APIs and get DATA  ----- USING ARROW FUNCTIONS
@@ -718,7 +767,16 @@ const request3 = fetch(
 const getCountryData = function (country) {
   // FETCHING country 1
   fetch(`https://countries-api-836d.onrender.com/countries/name/${country}`)
-    .then(response => response.json())
+    .then(
+      response => response.json()
+      // CALL BACK FUNCTION TO HANDLE REJECTED PROMISE
+      // ,
+      // function (error) {
+      //   console.log('internet gaya bhosidike');
+      //   console.log(error);
+      //   alert(error);
+      // }
+    )
     .then(function (data) {
       // REDNERING country1
       renderCountry(data[0]);
@@ -735,14 +793,37 @@ const getCountryData = function (country) {
     .then(function (data2, clasList) {
       // rendering NEIGHBOUR country
       renderCountry(data2, 'neighbour');
+    })
+    // in other words -
+    // this .catch() method here AT THE END OF THE CHAIN, will basically catch ANY ERRORS that occur in ANY place, in this WHOLE PROMISE CHAIN
+    .catch(error => {
+      console.error(`internet not working madarchod because --  ${error}`);
+      renderError(
+        `internet not working madarchod 🔥 🔥🔥🔥🔥🔥🔥  🔥🔥🔥 because --  ${error.message}`
+      );
+    })
+    // .finally() is another method that is RELATED to promises
+    // we know that a promise will return - FULLFILLED or REJECTED
+    // but the .finally() method returns a callBACK function irrespective or FULLFILLMENT OR REJECTION at the VERY END OF THE PROMISE CHAIN
+    // so we can use finally for things which need to happen irrespective of the result of the promise
+    // one use CASE ----- when we click on something, and see that circle loading, like bufferring, we can tell the finally function to stop it once the RESULT OF PROMISE has arrived
+    // in our example, we can see that we are changing the opacity of the Countries Countainer, so we can just do that in the .finally() method
+    //
+    // PIMP PIMP, remember the .finally() method can ONLY be chained, if the result of the thing we are chaining it to is a PROMISE
+    // so you can see, that our .catch() method is also RETURNING a PROMISE, and thats why we can call the finally method
+    //
+    .finally(() => {
+      countriesContainer.style.opacity = 1;
     });
 };
-
-getCountryData('portugal');
-getCountryData('spain');
-getCountryData('bharat');
-getCountryData('usa');
-getCountryData('croatia');
+//
+btn.addEventListener('click', function () {
+  getCountryData('portugal');
+  // getCountryData('spain');
+  // getCountryData('bharat');
+  // getCountryData('usa');
+  // getCountryData('croatia');
+});
 //
 //
 /////////////////// lecture finish bsdk
