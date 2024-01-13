@@ -883,7 +883,7 @@ const getJson = function (url, ErrorMessage = 'Something went wrong') {
 const getCountryData = function (country) {
   // FETCHING country 1
   getJson(
-    'https://countries-api-836d.onrender.com/countries/name/${country}',
+    `https://countries-api-836d.onrender.com/countries/name/${country}`,
     'This country doesnt exist lodu chand 🍅'
   )
     // fetch(`https://countries-api-836d.onrender.com/countries/name/${country}`)
@@ -921,22 +921,19 @@ const getCountryData = function (country) {
       renderCountry(data[0]);
       //console.log(data);
       // FETCHING neighbouring country
-      //const neighbour = data[0].borders?.[0];
-      const neighbour = 'asasddadad';
-      //console.log(neighbour);
-      return fetch(
-        `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`
-      );
-      // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
-    })
-    .then(response => {
-      if (!response.ok) {
-        console.log(response);
-        throw new Error(
-          `This country doesnt exist lodu chand 🍅 ${response.status}`
-        );
+      const neighbour = data[0].borders?.[0];
+      if (!neighbour) {
+        throw new Error('Country has NO neighbours');
       }
-      return response.json();
+
+      //const neighbour = 'asasddadad';
+      //console.log(neighbour);
+      return getJson(
+        `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`,
+        'This country doesnt exist lodu chand 🍅'
+      );
+
+      // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
     })
     .then(function (data2, clasList) {
       // rendering NEIGHBOUR country
@@ -944,7 +941,7 @@ const getCountryData = function (country) {
     })
     // CATCHING ERRORS for whole PROMISE CHAIN
     .catch(error => {
-      console.error(`Something is wrong --  ${error}`);
+      console.error(`Something went wrong --  ${error}`);
       renderError(`Error - ${error.message}`);
     })
     .finally(() => {
@@ -954,12 +951,12 @@ const getCountryData = function (country) {
 //
 btn.addEventListener('click', function () {
   getCountryData('portugal');
-  // getCountryData('spain');
-  // getCountryData('bharat');
-  // getCountryData('usa');
-  // getCountryData('croatia');
+  getCountryData('spain');
+  getCountryData('bharat');
+  getCountryData('usa');
+  getCountryData('croatia');
 });
-//getCountryData('asddd');
+getCountryData('australia');
 //
 //
 /////////////////// lecture finish bsdk
