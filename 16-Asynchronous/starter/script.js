@@ -830,13 +830,142 @@
 //
 //
 //
-///////////////////// Lecture 256 -- THROWING ERRORS MANNUALLY
+///////////////////// Lecture 256 -- THROWING ERRORS MANNUALLY ---- LEARNING
+// //
+// // so in our application, if we look for a country that does not exist, what happens?
+// // we know that the FETCH - returns - 1) FULLFILLED 2) REJECTED
+// // so even if the country is not found, fetch still returns FULLFILLED and we spot that there is another ERROR
+// // this is shown as a 404 error
+// // so we need to learn how to THROW ERRORS MANUALLY
+// //
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
+// //
+// // REDNER COUNTRY FUNCTION
+// const renderCountry = function (data, className = '') {
+//   const html = `
+//       <article class="country ${className}">
+//         <img class="country__img" src="${data.flag}" />
+//         <div class="country__data">
+//         <h3 class="country__name">${data.name}</h3>
+//         <h4 class="country__region">${data.region}</h4>
+//         <p class="country__row"><span>👫</span>${(
+//           Number(data.population) / 1000000
+//         ).toFixed(2)} m people</p>
+//         <p class="country__row"><span>🗣️</span>${data.languages[0].name}</p>
+//         <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
+//         </div>
+//       </article>`;
+//   countriesContainer.insertAdjacentHTML('beforeend', html);
+//   //console.log(html);
+// };
+// //
+// // RENDER ERRPR
+// const renderError = function (msg) {
+//   countriesContainer.insertAdjacentText('beforeend', msg);
+// };
+
+// // REFACTORING THE CODE
+// // HELPER FUNCTION - this function, will fetch the COUNTRY DATA, THROW ERROR if necessary, and ALSO GET JSON
+// const getJson = function (url, ErrorMessage = 'Something went wrong') {
+//   return fetch(url).then(response => {
+//     if (!response.ok) {
+//       throw new Error(`${ErrorMessage} 🍅 ${response.status}`);
+//     }
+//     return response.json();
+//   });
+// };
+
+// // using FETCH(), THEN(), .JSON() to call APIs and get DATA  ----- USING ARROW FUNCTIONS
+// // const request3 = fetch(
+// //   'https://countries-api-836d.onrender.com/countries/name/portugal'
+// // );
+// const getCountryData = function (country) {
+//   // FETCHING country 1
+//   getJson(
+//     `https://countries-api-836d.onrender.com/countries/name/${country}`,
+//     'This country doesnt exist lodu chand 🍅'
+//   )
+//     // fetch(`https://countries-api-836d.onrender.com/countries/name/${country}`)
+//     //   .then(response => {
+//     //     console.log(response);
+//     //     // so whene we look at the response, it is also an OBJECT and it has many properties
+//     //     // two important properties are - 1) ok 2) status
+//     //     // ok - if ok is TRUE, then we are able to find the country
+//     //     // of - if ok is FALSE, then we are NOT able to find the country
+//     //     //
+//     //     // status - if STATUS - is 200, that means that the page was found, and country was found
+//     //     // status - is STATUS - is 404, that means that the page was NOT found, and the country we searched does not exist
+//     //     // soooooo
+//     //     //
+//     //     // since we now know, these two PROPERTIES - OK and STATUS, we can use them to THROW error MANUALLY,
+//     //     // ALSO in this place, we added a CODE BLOCK, and hence we HAVE TO EXPLICITLY return the response.json() because we need a promise returned to continue CHAINING
+//     //     //
+//     //     // syntax
+//     //     // throw new Error(errorMessageToBeShown)
+//     //     // throw - this is a KEYWORD, which tells the promise, to immediately terminate the promise and show REJECTION
+//     //     // then this REJECTED promises, propagates down all the way to the .catch() method and shows the determined error
+//     //     //
+//     //     // the new KEYWORD is basically a CONSTRUCTOR function, which creates a NEW OBJECT of the type ERROR
+//     //     // and therefore we can use all the ERROR properties such as MESSAGE
+//     //     //
+//     //     if (!response.ok) {
+//     //       throw new Error(
+//     //         `This country doesnt exist lodu chand 🍅 ${response.status}`
+//     //       );
+//     //     }
+//     //     return response.json();
+//     //   })
+//     .then(function (data) {
+//       // REDNERING country1
+//       renderCountry(data[0]);
+//       //console.log(data);
+//       // FETCHING neighbouring country
+//       const neighbour = data[0].borders?.[0];
+//       if (!neighbour) {
+//         throw new Error('Country has NO neighbours');
+//       }
+
+//       //const neighbour = 'asasddadad';
+//       //console.log(neighbour);
+//       return getJson(
+//         `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`,
+//         'This country doesnt exist lodu chand 🍅'
+//       );
+
+//       // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
+//     })
+//     .then(function (data2, clasList) {
+//       // rendering NEIGHBOUR country
+//       renderCountry(data2, 'neighbour');
+//     })
+//     // CATCHING ERRORS for whole PROMISE CHAIN
+//     .catch(error => {
+//       console.error(`Something went wrong --  ${error}`);
+//       renderError(`Error - ${error.message}`);
+//     })
+//     .finally(() => {
+//       countriesContainer.style.opacity = 1;
+//     });
+// };
+// //
+// btn.addEventListener('click', function () {
+//   getCountryData('portugal');
+//   getCountryData('spain');
+//   getCountryData('bharat');
+//   getCountryData('usa');
+//   getCountryData('croatia');
+// });
+// getCountryData('australia');
+// //
+// //
+/////////////////// lecture finish bsdk
 //
-// so in our application, if we look for a country that does not exist, what happens?
-// we know that the FETCH - returns - 1) FULLFILLED 2) REJECTED
-// so even if the country is not found, fetch still returns FULLFILLED and we spot that there is another ERROR
-// this is shown as a 404 error
-// so we need to learn how to THROW ERRORS MANUALLY
+//
+//
+//
+///////////////////// Lecture 256 - CLEAN CODE
+//
 //
 const btn = document.querySelector('.btn-country');
 const countriesContainer = document.querySelector('.countries');
@@ -865,8 +994,8 @@ const renderError = function (msg) {
   countriesContainer.insertAdjacentText('beforeend', msg);
 };
 
-// REFACTORING THE CODE
-// HELPER FUNCTION - this function, will fetch the COUNTRY DATA, THROW ERROR if necessary, and ALSO GET JSON
+// REFACTORING THE CODE - HELPER FUNCTION
+// this function, will fetch the COUNTRY DATA, THROW ERROR if necessary, and ALSO GET JSON
 const getJson = function (url, ErrorMessage = 'Something went wrong') {
   return fetch(url).then(response => {
     if (!response.ok) {
@@ -876,63 +1005,25 @@ const getJson = function (url, ErrorMessage = 'Something went wrong') {
   });
 };
 
-// using FETCH(), THEN(), .JSON() to call APIs and get DATA  ----- USING ARROW FUNCTIONS
-// const request3 = fetch(
-//   'https://countries-api-836d.onrender.com/countries/name/portugal'
-// );
 const getCountryData = function (country) {
   // FETCHING country 1
   getJson(
     `https://countries-api-836d.onrender.com/countries/name/${country}`,
     'This country doesnt exist lodu chand 🍅'
   )
-    // fetch(`https://countries-api-836d.onrender.com/countries/name/${country}`)
-    //   .then(response => {
-    //     console.log(response);
-    //     // so whene we look at the response, it is also an OBJECT and it has many properties
-    //     // two important properties are - 1) ok 2) status
-    //     // ok - if ok is TRUE, then we are able to find the country
-    //     // of - if ok is FALSE, then we are NOT able to find the country
-    //     //
-    //     // status - if STATUS - is 200, that means that the page was found, and country was found
-    //     // status - is STATUS - is 404, that means that the page was NOT found, and the country we searched does not exist
-    //     // soooooo
-    //     //
-    //     // since we now know, these two PROPERTIES - OK and STATUS, we can use them to THROW error MANUALLY,
-    //     // ALSO in this place, we added a CODE BLOCK, and hence we HAVE TO EXPLICITLY return the response.json() because we need a promise returned to continue CHAINING
-    //     //
-    //     // syntax
-    //     // throw new Error(errorMessageToBeShown)
-    //     // throw - this is a KEYWORD, which tells the promise, to immediately terminate the promise and show REJECTION
-    //     // then this REJECTED promises, propagates down all the way to the .catch() method and shows the determined error
-    //     //
-    //     // the new KEYWORD is basically a CONSTRUCTOR function, which creates a NEW OBJECT of the type ERROR
-    //     // and therefore we can use all the ERROR properties such as MESSAGE
-    //     //
-    //     if (!response.ok) {
-    //       throw new Error(
-    //         `This country doesnt exist lodu chand 🍅 ${response.status}`
-    //       );
-    //     }
-    //     return response.json();
-    //   })
     .then(function (data) {
       // REDNERING country1
       renderCountry(data[0]);
       //console.log(data);
-      // FETCHING neighbouring country
       const neighbour = data[0].borders?.[0];
       if (!neighbour) {
         throw new Error('Country has NO neighbours');
       }
-
-      //const neighbour = 'asasddadad';
-      //console.log(neighbour);
+      // FETCHING neighbouring country
       return getJson(
         `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`,
         'This country doesnt exist lodu chand 🍅'
       );
-
       // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
     })
     .then(function (data2, clasList) {
@@ -957,16 +1048,6 @@ btn.addEventListener('click', function () {
   getCountryData('croatia');
 });
 getCountryData('australia');
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-///////////////////// Lecture 25
-//
-//
 //
 //
 /////////////////// lecture finish bsdk
