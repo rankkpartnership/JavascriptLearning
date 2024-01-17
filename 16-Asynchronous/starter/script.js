@@ -1085,14 +1085,6 @@ TEST COORDINATES 2: -33.933, 18.474
 GOOD LUCK 😀
 */
 
-const whereAmI = function (latitude, longitude) {
-  const test1 = fetch(
-    `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
-  ).then(response => {
-    console.log(response);
-  });
-};
-whereAmI(122, 123);
 const btn = document.querySelector('.btn-country');
 const countriesContainer = document.querySelector('.countries');
 //
@@ -1168,12 +1160,49 @@ const getCountryData = function (country) {
 //
 btn.addEventListener('click', function () {
   getCountryData('portugal');
-  getCountryData('spain');
+  //getCountryData('spain');
   getCountryData('bharat');
-  getCountryData('usa');
-  getCountryData('croatia');
+  //getCountryData('usa');
+  //getCountryData('croatia');
 });
+//
+//
 
+//
+const whereAmI = function (latitude, longitude) {
+  const test1 = fetch(
+    `http://maps.googleapis.com/maps/api/geocode/json?sensor=false&language=en&latlng=${latitude},${longitude}`
+  )
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(
+          `Some problem has occurred with Geocoding ${response.status}`
+        );
+      }
+      console.log(response);
+      response.json();
+    })
+    .then(data => {
+      console.log(
+        `you are currently in ${data} and in this chutiya city - ${data}`
+      );
+      return fetch(
+        `https://countries-api-836d.onrender.com/countries/name/${data}`
+      );
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Country not Found ${response.status}`);
+      }
+      return response.getJson();
+    })
+    .then(data => renderCountry(data[0]))
+    .catch(err => console.error(`${err.message}🦠`))
+    .finally((countriesContainer.style.opacity = 1));
+};
+whereAmI(52.508, 13.381);
+//whereAmI(52.508, 13.381);
+//whereAmI(52.508, 13.381);
 //
 //
 /////////////////// lecture finish bsdk
