@@ -1213,7 +1213,20 @@ whereAmI(52.508, 13.381);
 ///////////////////// Lecture 258 - ASYNCHRONOUS behind the scene - THE EVENT LOOP
 //
 //
+// MICRO TASKS - come from PROMISES
+// MICRO TASKS take priority oover REGULAR CALL BACKS
+// REGULAR CALL BACKS follow the CALL BACK QUEUE
 //
+// if i MICRO TASKS returns another MICRO TASK, even that will take priorty over CALL BACK QUEUE
+//
+// when you are loading and image, the LOADING takes place in the WEB API environment
+// then it is pushed to callBACK Queue
+//
+// the EVENT LOOP, sees if CALL STACK is empty, then it pushes from the CALLBACK QUEUE to GLOBAL EXECUTION ENVIRONTMENT (or the CALL STACK)
+//
+//
+// SO PROMISES ARE A SPECIAL KIND OF CALL BAKCS AND THEY EARN PRIORTY ----- CAUSE THEY GO TO MICRO TASKS QUEUE
+// samjha bhosidike
 //
 /////////////////// lecture finish bsdk
 //
