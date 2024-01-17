@@ -1210,6 +1210,13 @@ whereAmI(52.508, 13.381);
 //
 //
 //
-///////////////////// Lecture 25
+///////////////////// Lecture 258 - ASYNCHRONOUS behind the scene - THE EVENT LOOP
+//
+//
+//
+//
+/////////////////// lecture finish bsdk
+//
+//
 //
 //
