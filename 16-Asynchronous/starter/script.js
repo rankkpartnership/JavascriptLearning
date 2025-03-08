@@ -1228,8 +1228,18 @@ whereAmI(52.508, 13.381);
 // SO PROMISES ARE A SPECIAL KIND OF CALL BAKCS AND THEY EARN PRIORTY ----- CAUSE THEY GO TO MICRO TASKS QUEUE
 // samjha bhosidike
 //
+//
+//
+//
 /////////////////// lecture finish bsdk
 //
 //
+//
+//
+//
+//
+//
+//
+///////////////////// Lecture 25
 //
 //
