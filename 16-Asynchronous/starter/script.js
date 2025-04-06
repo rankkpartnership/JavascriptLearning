@@ -1245,5 +1245,9 @@ whereAmI(52.508, 13.381);
 //
 console.log('chuddy');
 console.log('chuddy2');
+console.log('chuddy3');
+console.log('chuddy4');
+
+//
 //
 //
