@@ -1240,6 +1240,10 @@ whereAmI(52.508, 13.381);
 //
 //
 //
-///////////////////// Lecture 259 // final starting
+///////////////////// Lecture 259 // final starting/// laptop Setup ///
+//
+//
+console.log('chuddy');
+console.log('chuddy2');
 //
 //
