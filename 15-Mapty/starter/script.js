@@ -2043,6 +2043,7 @@ class Workout {
   }
   _setDescription() {
     // prettier-ignore;
+    // this place has ignored prettier for a reason
 
     const months = [
       'January',
