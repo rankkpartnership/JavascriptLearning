@@ -1363,3 +1363,6 @@ console.log('live-server testing root folder 1');
 // test 3
 // cl
 console.log('testing on new macbook and vscode update');
+// test3
+//
+console.log('testing gitupload1');
