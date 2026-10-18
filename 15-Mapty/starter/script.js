@@ -2473,10 +2473,10 @@ if (navigator.geolocation) {
           .addTo(map)
           .bindPopup(
             L.popup({
-              maxwidth: 250,
-              micwidth: 10,
+              maxWidth: 250,
+              miWidth: 10,
               maxheight: 20,
-              autoclose: false,
+              autoClose: false,
             }),
           )
           .openPopup();
