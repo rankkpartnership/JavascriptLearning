@@ -2453,21 +2453,28 @@ if (navigator.geolocation) {
       const { latitude } = position.coords;
       const { longitude } = position.coords;
       const coords = [latitude, longitude];
+      // latitude = 15;
+      // longitude = 21;
       console.log(latitude);
       console.log(longitude);
+      console.log(coords);
       console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
       console.log(playerFirstName);
-      const map = L.map('map').setView([coords], 20);
+      const map = L.map('map').setView(coords, 13);
 
-      L.tileLayer('https://{s}tile.openstreetmap.fr/hot{z}/{x}/{y}.png', {
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
-      L.marker([coords])
-        .addTo(map)
-        .bindPopup('A pretty CSS popup.<br> Easily customizable.')
-        .openPopup();
+      map.on('click', function (mapEvent) {
+        console.log(mapEvent);
+        const { lat, lng } = mapEvent.latlng;
+        L.marker([coords])
+          .addTo(map)
+          .bindPopup('A pretty CSS popup.<br> Easily customizable.')
+          .openPopup();
+      });
     },
     function () {
       alert('could not get your position');
