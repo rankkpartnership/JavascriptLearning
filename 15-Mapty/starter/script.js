@@ -2450,6 +2450,11 @@ if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
     function (position) {
       console.log(position);
+      const { latitude } = position.coords;
+      const { longitude } = position.coords;
+      console.log(latitude);
+      console.log(longitude);
+      console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
     },
     function () {
       alert('could not get your position');
