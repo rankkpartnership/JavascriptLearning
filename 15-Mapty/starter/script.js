@@ -2457,9 +2457,9 @@ if (navigator.geolocation) {
       console.log(longitude);
       console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
       console.log(playerFirstName);
-      const map = L.map('map').setView([coords], 10);
+      const map = L.map('map').setView([coords], 20);
 
-      L.tileLayer('https://tile.openstreetmap.fr/hot{z}/{x}/{y}.png', {
+      L.tileLayer('https://{s}tile.openstreetmap.fr/hot{z}/{x}/{y}.png', {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
