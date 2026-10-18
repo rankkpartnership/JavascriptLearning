@@ -2445,6 +2445,7 @@ const inputDistance = document.querySelector('.form__input--distance');
 const inputDuration = document.querySelector('.form__input--duration');
 const inputCadence = document.querySelector('.form__input--cadence');
 const inputElevation = document.querySelector('.form__input--elevation');
+let map, mapEvent;
 
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
@@ -2459,27 +2460,19 @@ if (navigator.geolocation) {
       console.log(coords);
       console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
       console.log(playerFirstName);
-      const map = L.map('map').setView(coords, 13);
+      const map = L.map('map').setView(coords, 27);
 
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
-      map.on('click', function (mapEvent) {
-        console.log(mapEvent);
+      map.on('click', function (mapE) {
+        console.log(mapE);
+        mapEvent = mapE;
         const { lat, lng } = mapEvent.latlng;
-        L.marker([lat, lng])
-          .addTo(map)
-          .bindPopup(
-            L.popup({
-              maxWidth: 250,
-              miWidth: 10,
-              maxheight: 20,
-              autoClose: false,
-            }),
-          )
-          .openPopup();
+        form.classList.remove('hidden');
+        inputDistance.focus();
       });
     },
     function () {
@@ -2489,3 +2482,20 @@ if (navigator.geolocation) {
 } else {
   console.log('tum se na ho payega, now load login page');
 }
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  L.marker([lat, lng])
+    .addTo(map)
+    .bindPopup(
+      L.popup({
+        maxWidth: 250,
+        miWidth: 10,
+        //maxheight: 20,
+        autoClose: false,
+        closeOnClick: false,
+        className: 'running-popup',
+      }),
+    )
+    .setPopupContent('Workout')
+    .openPopup();
+});
