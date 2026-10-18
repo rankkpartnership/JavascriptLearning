@@ -2150,7 +2150,7 @@ class App {
     if (!workoutEl) return;
     // .find() - this is a method that can be called on an array, and it goes through the array and checks and returns the FIRST ELEMENT that satisfies the CONDITION
     const workout = this.#workouts.find(
-      work => work.id === workoutEl.dataset.id
+      work => work.id === workoutEl.dataset.id,
     );
     // and using the LEAFLET library, they have a method which can already do this - SET VIEW
     this.#map.setView(workout.coords, this.#mapZoomLevel, {
@@ -2167,7 +2167,7 @@ class App {
         this._loadMap.bind(this),
         function () {
           alert('could not get POSITION chomu');
-        }
+        },
       );
     }
   }
@@ -2250,7 +2250,7 @@ class App {
         inputDistance.value,
         inputDuration.value,
         [lat, lng],
-        inputCadence.value
+        inputCadence.value,
       );
       //console.log(workout);
     }
@@ -2267,7 +2267,7 @@ class App {
         inputDistance.value,
         inputDuration.value,
         [lat, lng],
-        elevationGain.value
+        elevationGain.value,
       );
       console.log(workout);
     }
@@ -2313,10 +2313,10 @@ class App {
           autoClose: false,
           closeOnClick: false,
           className: `${workout.type}-popup`,
-        })
+        }),
       )
       .setPopupContent(
-        `${workout.type === 'running' ? '🏃‍♂️' : '🚴‍♀️'}${workout.description}`
+        `${workout.type === 'running' ? '🏃‍♂️' : '🚴‍♀️'}${workout.description}`,
         //'workout'
       )
       .openPopup();
@@ -2381,3 +2381,8 @@ const app = new App();
 /////////////////// lecture finish bsdk
 //
 //
+// lecture mapty restarting //
+// restarting on 18th october 2026, compound affect//
+//
+const abcdeghijk = 123;
+console.log(abcdeghijk);
