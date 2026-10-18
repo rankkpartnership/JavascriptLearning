@@ -2453,8 +2453,7 @@ if (navigator.geolocation) {
       const { latitude } = position.coords;
       const { longitude } = position.coords;
       const coords = [latitude, longitude];
-      // latitude = 15;
-      // longitude = 21;
+
       console.log(latitude);
       console.log(longitude);
       console.log(coords);
@@ -2470,9 +2469,16 @@ if (navigator.geolocation) {
       map.on('click', function (mapEvent) {
         console.log(mapEvent);
         const { lat, lng } = mapEvent.latlng;
-        L.marker([coords])
+        L.marker([lat, lng])
           .addTo(map)
-          .bindPopup('A pretty CSS popup.<br> Easily customizable.')
+          .bindPopup(
+            L.popup({
+              maxwidth: 250,
+              micwidth: 10,
+              maxheight: 20,
+              autoclose: false,
+            }),
+          )
           .openPopup();
       });
     },
