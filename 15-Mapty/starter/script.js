@@ -2445,7 +2445,8 @@ const inputDistance = document.querySelector('.form__input--distance');
 const inputDuration = document.querySelector('.form__input--duration');
 const inputCadence = document.querySelector('.form__input--cadence');
 const inputElevation = document.querySelector('.form__input--elevation');
-let map, mapEvent;
+let map;
+let mapEvent;
 
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
@@ -2470,7 +2471,6 @@ if (navigator.geolocation) {
       map.on('click', function (mapE) {
         console.log(mapE);
         mapEvent = mapE;
-        const { lat, lng } = mapEvent.latlng;
         form.classList.remove('hidden');
         inputDistance.focus();
       });
@@ -2479,23 +2479,22 @@ if (navigator.geolocation) {
       alert('could not get your position');
     },
   );
-} else {
-  console.log('tum se na ho payega, now load login page');
-}
-form.addEventListener('submit', function (e) {
-  e.preventDefault();
-  L.marker([lat, lng])
-    .addTo(map)
-    .bindPopup(
-      L.popup({
-        maxWidth: 250,
-        miWidth: 10,
-        //maxheight: 20,
-        autoClose: false,
-        closeOnClick: false,
-        className: 'running-popup',
-      }),
-    )
-    .setPopupContent('Workout')
-    .openPopup();
-});
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    console.log(mapEvent);
+    const { lat, lng } = mapEvent.latlng;
+    L.marker(lat, lng)
+      .addTo(map)
+      .bindPopup(
+        L.popup({
+          maxWidth: 250,
+          miWidth: 10,
+          //maxheight: 20,
+          autoClose: false,
+          closeOnClick: false,
+          className: 'running-popup',
+        }),
+      )
+      .setPopupContent('Workout')
+      .openPopup();
+  });
