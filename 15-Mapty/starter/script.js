@@ -2433,6 +2433,24 @@ class Workout {
     this.duration = duration;
     this.distance = distance;
   }
+  _setDescription() {
+//    prettier - ignore;
+    const months = [
+      'january',
+      'february',
+      'march',
+      'april',
+      'may',
+      'june',
+      'july',
+      'august',
+      'september,',
+      'october',
+      'november',
+      'december',
+    ];
+    this._setDescription = `${this.workout.type[0].toUpperCase()} ${this.type.slice(1)} on ${months[{this.date.getMonth()}]} ${this.date.getDate()} `;
+  }
 }
 
 class Running extends Workout {
@@ -2441,6 +2459,7 @@ class Running extends Workout {
     super(coords, duration, distance);
     this.cadence = cadence;
     this.calPace();
+    this._setDescription();
   }
   calPace() {
     this.pace = this.duration / this.distance;
@@ -2453,6 +2472,7 @@ class Cycling extends Workout {
     super(coords, duration, distance);
     this.elevationGain = elevationGain;
     this.calSpeed();
+    this._setDescription(); 
   }
   calSpeed() {
     this.speed = this.distance / (this.duration / 60);
@@ -2466,20 +2486,6 @@ const cycling1 = new Cycling([37, -13], 24, 32, 232);
 console.log(run1);
 console.log(cycling1);
 
-const months = [
-  'january',
-  'february',
-  'march',
-  'april',
-  'may',
-  'june',
-  'july',
-  'august',
-  'september,',
-  'october',
-  'november',
-  'december',
-];
 const form = document.querySelector('.form');
 const containerWorkouts = document.querySelector('.workouts');
 const inputType = document.querySelector('.form__input--type');
@@ -2628,10 +2634,10 @@ class App {
   }
   _renderWorkout(workout) {
     const html = `
-          <li class="workout workout--${workout.name}" data-id="${workout.id}">
-            <h2 class="workout__title">Running on April 14</h2>
+          <li class="workout workout--${workout.type}" data-id="${workout.id}">
+            <h2 class="workout__title">${workout.description}</h2>
             <div class="workout__details">
-              <span class="workout__icon">${workout.name === 'running' ? '🏃‍♂️' : '🚴‍♀️'}</span>
+              <span class="workout__icon">${workout.type === 'running' ? '🏃‍♂️' : '🚴‍♀️'}</span>
               <span class="workout__value">${workout.distance}</span>
               <span class="workout__unit">km</span>
             </div>
@@ -2640,6 +2646,7 @@ class App {
               <span class="workout__value">${workout.duration}</span>
               <span class="workout__unit">min</span>
             </div>
+            
             `;
   }
 }
