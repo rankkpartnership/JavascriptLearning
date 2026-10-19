@@ -2424,29 +2424,6 @@ console.log('motherfucking going to build rankk finally, you got this');
 //   );
 // }
 //
-const months = [
-  'january',
-  'february',
-  'march',
-  'april',
-  'may',
-  'june',
-  'july',
-  'august',
-  'september,',
-  'october',
-  'november',
-  'december',
-];
-const form = document.querySelector('.form');
-const containerWorkouts = document.querySelector('.workouts');
-const inputType = document.querySelector('.form__input--type');
-const inputDistance = document.querySelector('.form__input--distance');
-const inputDuration = document.querySelector('.form__input--duration');
-const inputCadence = document.querySelector('.form__input--cadence');
-const inputElevation = document.querySelector('.form__input--elevation');
-let map;
-let mapEvent;
 
 class Workout {
   date = new Date();
@@ -2486,6 +2463,30 @@ const cycling1 = new Cycling([37, -13], 24, 32, 232);
 
 console.log(run1);
 console.log(cycling1);
+
+const months = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september,',
+  'october',
+  'november',
+  'december',
+];
+const form = document.querySelector('.form');
+const containerWorkouts = document.querySelector('.workouts');
+const inputType = document.querySelector('.form__input--type');
+const inputDistance = document.querySelector('.form__input--distance');
+const inputDuration = document.querySelector('.form__input--duration');
+const inputCadence = document.querySelector('.form__input--cadence');
+const inputElevation = document.querySelector('.form__input--elevation');
+let map;
+let mapEvent;
 
 class App {
   // setting up global variables as properties of the App Class
@@ -2546,14 +2547,35 @@ class App {
   }
   _newWorkout(e) {
     e.preventDefault();
-    console.log(this);
-    inputCadence.value =
-      inputDistance.value =
-      inputDuration.value =
-      inputElevation.value =
-        '';
-    console.log(mapEvent);
     const { lat, lng } = this.#mapEvent.latlng;
+    console.log(this);
+    console.log(mapEvent);
+
+    // get data from form
+    const inputType = inputType.value;
+    const duration = +inputDuration.value;
+    const distance = +inputDistance.value;
+    // check id data entered is valid
+
+    // create a workout , check if running
+    if (inputType === 'running') {
+      const cadence = +inputCadence.value;
+      if (
+        !Number.isFinite(distance) ||
+        !Number.isFinite(duration) ||
+        !Number.isFinite(cadence)
+      )
+        return alert('Input numbers have to be Finite Numbers');
+    }
+
+    // create a workout, check if cycling
+    if (inputType === 'cycling') {
+      const elevationGain = +inputElevGain.value;
+    }
+
+    // display workout
+
+    // display marker
     L.marker([lat, lng])
       .addTo(this.#map)
       .bindPopup(
@@ -2568,6 +2590,13 @@ class App {
       )
       .setPopupContent('Workout')
       .openPopup();
+
+    // clear input feilds
+    inputCadence.value =
+      inputDistance.value =
+      inputDuration.value =
+      inputElevation.value =
+        '';
   }
 }
 
