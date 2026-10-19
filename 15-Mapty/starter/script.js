@@ -2450,7 +2450,7 @@ let mapEvent;
 
 class Workout {
   date = new Date();
-  id = new Date() + ''.slice(-10);
+  id = (Date.now() + '').slice(-10);
   constructor(coords, duration, distance) {
     this.coords = coords;
     this.duration = duration;
@@ -2480,6 +2480,12 @@ class Cycling extends Workout {
     return this.speed;
   }
 }
+
+const run1 = new Running([39, -12], 23, 32, 12);
+const cycling1 = new Cycling([37, -13], 24, 32, 232);
+
+console.log(run1);
+console.log(cycling1);
 
 class App {
   // setting up global variables as properties of the App Class
