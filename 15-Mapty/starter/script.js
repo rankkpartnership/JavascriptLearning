@@ -2436,6 +2436,7 @@ class Workout {
 }
 
 class Running extends Workout {
+  type = 'running';
   constructor(coords, duration, distance, cadence) {
     super(coords, duration, distance);
     this.cadence = cadence;
@@ -2447,6 +2448,7 @@ class Running extends Workout {
   }
 }
 class Cycling extends Workout {
+  type = 'cycling';
   constructor(coords, duration, distance, elevationGain) {
     super(coords, duration, distance);
     this.elevationGain = elevationGain;
@@ -2492,6 +2494,8 @@ class App {
   // setting up global variables as properties of the App Class
   #map;
   #mapEvent;
+  #workouts = [];
+
   constructor() {
     this._getPosition();
 
@@ -2521,7 +2525,7 @@ class App {
     console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
     console.log(playerFirstName);
     console.log(this);
-    this.#map = L.map('map').setView(coords, 11);
+    this.#map = L.map('map').setView(coords, 16);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution:
@@ -2548,9 +2552,11 @@ class App {
   _newWorkout(e) {
     const validInputs = (...inputs) =>
       inputs.every(inp => Number.isFinite(inp));
+    const allPositive = (...inputs) => inputs.every(inps => inps > 0);
 
     e.preventDefault();
     const { lat, lng } = this.#mapEvent.latlng;
+    let workout;
     console.log(this);
     console.log(mapEvent);
 
@@ -2568,22 +2574,44 @@ class App {
         // !Number.isFinite(distance) ||
         // !Number.isFinite(duration) ||
         // !Number.isFinite(cadence)
-        !validInputs(distance, duration, cadence)
+        !validInputs(distance, duration, cadence) ||
+        !allPositive(distance, duration, cadence)
       )
         return alert('Input numbers have to be Finite Numbers');
+
+      workout = new Running([lat, lng], distance, duration, cadence);
     }
 
     // create a workout, check if cycling
     if (type === 'cycling') {
       const elevationGain = +inputElevation.value;
-      if (!validInputs(distance, duration, elevationGain))
+      if (
+        !validInputs(distance, duration, elevationGain) ||
+        !allPositive(distance, duration)
+      )
         return alert('Input numbers have to be Finite Numbers');
+      workout = new Cycling([lat, lng], distance, duration, elevationGain);
     }
 
-    // display workout
+    // add new object to workouts array
+    this.#workouts.push(workout);
+    console.log(this.#workouts);
 
-    // display marker
-    L.marker([lat, lng])
+    // render workout marker
+    this._renderWorkoutMarker(workout);
+
+    // render workout
+    this._renderWorkout(workout);
+
+    // clear input feilds
+    inputCadence.value =
+      inputDistance.value =
+      inputDuration.value =
+      inputElevation.value =
+        '';
+  }
+  _renderWorkoutMarker(workout) {
+    L.marker(workout.coords)
       .addTo(this.#map)
       .bindPopup(
         L.popup({
@@ -2592,18 +2620,27 @@ class App {
           //maxheight: 20,
           autoClose: false,
           closeOnClick: false,
-          className: 'running-popup',
+          className: `${workout.type}-popup`,
         }),
       )
-      .setPopupContent('Workout')
+      .setPopupContent('workout.distance')
       .openPopup();
-
-    // clear input feilds
-    inputCadence.value =
-      inputDistance.value =
-      inputDuration.value =
-      inputElevation.value =
-        '';
+  }
+  _renderWorkout(workout) {
+    const html = `
+          <li class="workout workout--${workout.name}" data-id="${workout.id}">
+            <h2 class="workout__title">Running on April 14</h2>
+            <div class="workout__details">
+              <span class="workout__icon">${workout.name === 'running' ? '🏃‍♂️' : '🚴‍♀️'}</span>
+              <span class="workout__value">${workout.distance}</span>
+              <span class="workout__unit">km</span>
+            </div>
+            <div class="workout__details">
+              <span class="workout__icon">⏱</span>
+              <span class="workout__value">${workout.duration}</span>
+              <span class="workout__unit">min</span>
+            </div>
+            `;
   }
 }
 
