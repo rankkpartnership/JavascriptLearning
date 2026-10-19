@@ -2434,7 +2434,7 @@ class Workout {
     this.distance = distance;
   }
   _setDescription() {
-//    prettier - ignore;
+    //    prettier - ignore;
     const months = [
       'january',
       'february',
@@ -2449,7 +2449,7 @@ class Workout {
       'november',
       'december',
     ];
-    this._setDescription = `${this.workout.type[0].toUpperCase()} ${this.type.slice(1)} on ${months[{this.date.getMonth()}]} ${this.date.getDate()} `;
+    this.description = `${this.workout.type[0].toUpperCase()} ${this.type.slice(1)} on ${months[this.date.getMonth()]} ${this.date.getDate()} `;
   }
 }
 
@@ -2472,7 +2472,7 @@ class Cycling extends Workout {
     super(coords, duration, distance);
     this.elevationGain = elevationGain;
     this.calSpeed();
-    this._setDescription(); 
+    this._setDescription();
   }
   calSpeed() {
     this.speed = this.distance / (this.duration / 60);
