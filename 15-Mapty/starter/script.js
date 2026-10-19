@@ -2384,8 +2384,8 @@
 // lecture mapty restarting //
 // restarting on 18th october 2026, compound affect//
 //
-const abcdeghijk = 123;
-console.log(abcdeghijk);
+// const abcdeghijk = 123;
+// console.log(abcdeghijk);
 //
 console.log('motherfucking going to build rankk finally, you got this');
 //
@@ -2485,11 +2485,11 @@ class Cycling extends Workout {
   }
 }
 
-const run1 = new Running([39, -12], 23, 32, 12);
-const cycling1 = new Cycling([37, -13], 24, 32, 232);
+// const run1 = new Running([39, -12], 23, 32, 12);
+// const cycling1 = new Cycling([37, -13], 24, 32, 232);
 
-console.log(run1);
-console.log(cycling1);
+// console.log(run1);
+// console.log(cycling1);
 
 const form = document.querySelector('.form');
 const containerWorkouts = document.querySelector('.workouts');
@@ -2509,7 +2509,13 @@ class App {
   #workouts = [];
 
   constructor() {
+    //get users position
     this._getPosition();
+
+    //get data from local storage
+    this._getLocalStorage();
+
+    //attach event handlers
     form.addEventListener('submit', this._newWorkout.bind(this));
     inputType.addEventListener('change', this._toggleElevationFeild.bind(this));
     containerWorkouts.addEventListener('click', this._moveToPopup.bind(this));
@@ -2525,17 +2531,18 @@ class App {
   }
 
   _loadMap(position) {
-    console.log(position);
+    //  console.log(position);
     const { latitude } = position.coords;
     const { longitude } = position.coords;
     const coords = [latitude, longitude];
 
-    console.log(latitude);
-    console.log(longitude);
-    console.log(coords);
-    console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
-    console.log(playerFirstName);
-    console.log(this);
+    // console.log(latitude);
+    // console.log(longitude);
+    // console.log(coords);
+    // console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
+    // console.log(playerFirstName);
+    // console.log(this);
+
     this.#map = L.map('map').setView(coords, this.#mapZoomLevel);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -2544,6 +2551,10 @@ class App {
     }).addTo(this.#map);
 
     this.#map.on('click', this._showForm.bind(this));
+
+    this.#workouts.forEach(work => {
+      this._renderWorkoutMarker(work);
+    });
   }
   _showForm(mapE) {
     console.log(mapE);
@@ -2629,6 +2640,7 @@ class App {
     this._hideForm();
 
     // increasing click to use pblic interface
+    this._setLocalStorage();
   }
   _renderWorkoutMarker(workout) {
     L.marker(workout.coords)
@@ -2695,19 +2707,36 @@ class App {
   }
   _moveToPopup(e) {
     const workoutEl = e.target.closest('.workout');
-    console.log(workoutEl);
+    // console.log(workoutEl);
     if (!workoutEl) return;
     const workout = this.#workouts.find(
       work => work.id === workoutEl.dataset.id,
     );
-    console.log(workout);
+    // console.log(workout);
     this.#map.setView(workout.coords, this.#mapZoomLevel, {
       animate: true,
       pan: {
         duration: 5,
       },
     });
-    workout._click();
+    // workout._click();
+  }
+  _setLocalStorage() {
+    localStorage.setItem('workouts', JSON.stringify(this.#workouts));
+  }
+  _getLocalStorage() {
+    const data = JSON.parse(localStorage.getItem('workouts'));
+    console.log(data);
+    if (!data) return;
+    this.#workouts = data;
+    this.#workouts.forEach(work => {
+      this._renderWorkout(work);
+    });
+    //console.log(this.#workouts);
+  }
+  reset() {
+    localStorage.removeItem('workouts');
+    location.reload();
   }
 }
 
