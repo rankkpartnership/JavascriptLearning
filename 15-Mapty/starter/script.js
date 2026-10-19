@@ -2555,13 +2555,14 @@ class App {
     console.log(mapEvent);
 
     // get data from form
-    const inputType = inputType.value;
+    const type = inputType.value;
+    console.log(type);
     const duration = +inputDuration.value;
     const distance = +inputDistance.value;
     // check id data entered is valid
 
     // create a workout , check if running
-    if (inputType === 'running') {
+    if (type === 'running') {
       const cadence = +inputCadence.value;
       if (
         // !Number.isFinite(distance) ||
@@ -2573,14 +2574,9 @@ class App {
     }
 
     // create a workout, check if cycling
-    if (inputType === 'cycling') {
-      const elevationGain = +inputElevGain.value;
-      if (
-        // !Number.isFinite(distance) ||
-        // !Number.isFinite(duration) ||
-        // !Number.isFinite(cadence)
-        !validInputs(distance, duration, elevationGain)
-      )
+    if (type === 'cycling') {
+      const elevationGain = +inputElevation.value;
+      if (!validInputs(distance, duration, elevationGain))
         return alert('Input numbers have to be Finite Numbers');
     }
 
