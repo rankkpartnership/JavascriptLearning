@@ -2548,7 +2548,7 @@ class App {
     inputDistance.focus();
   }
 
-  _hideform() {
+  _hideForm() {
     inputCadence.value =
       inputDistance.value =
       inputDuration.value =
