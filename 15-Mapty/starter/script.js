@@ -2449,70 +2449,76 @@ let map;
 let mapEvent;
 
 class App {
-  constructor() {}
-  _getPosition() {}
-  _loadMap() {}
+  // setting up global variables as properties of the App Class
+  #map;
+  #mapEvent;
+  constructor() {
+    this._getPosition();
+  }
+  _getPosition() {
+    if (navigator.geolocation)
+      navigator.geolocation.getCurrentPosition(this._loadMap, function () {
+        alert('could not get your position');
+      });
+  }
+
+  _loadMap(position) {
+    console.log(position);
+    const { latitude } = position.coords;
+    const { longitude } = position.coords;
+    const coords = [latitude, longitude];
+
+    console.log(latitude);
+    console.log(longitude);
+    console.log(coords);
+    console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
+    console.log(playerFirstName);
+    this.#map = L.map('map').setView(coords, 11);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(this.#map);
+
+    this.#map.on('click', function (mapE) {
+      console.log(mapE);
+      this.#mapEvent = mapE;
+      form.classList.remove('hidden');
+      inputDistance.focus();
+    });
+  }
   _showForm() {}
   _toggleElevationFeild() {}
   _newWorkout() {}
 }
 
-if (navigator.geolocation) {
-  navigator.geolocation.getCurrentPosition(
-    function (position) {
-      console.log(position);
-      const { latitude } = position.coords;
-      const { longitude } = position.coords;
-      const coords = [latitude, longitude];
+const app = new App();
 
-      console.log(latitude);
-      console.log(longitude);
-      console.log(coords);
-      console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
-      console.log(playerFirstName);
-      map = L.map('map').setView(coords, 27);
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  inputCadence.value =
+    inputDistance.value =
+    inputDuration.value =
+    inputElevation.value =
+      '';
+  console.log(mapEvent);
+  const { lat, lng } = mapEvent.latlng;
+  L.marker([lat, lng])
+    .addTo(map)
+    .bindPopup(
+      L.popup({
+        maxWidth: 250,
+        miWidth: 10,
+        //maxheight: 20,
+        autoClose: false,
+        closeOnClick: false,
+        className: 'running-popup',
+      }),
+    )
+    .setPopupContent('Workout')
+    .openPopup();
+});
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      }).addTo(map);
-
-      map.on('click', function (mapE) {
-        console.log(mapE);
-        mapEvent = mapE;
-        form.classList.remove('hidden');
-        inputDistance.focus();
-      });
-    },
-    function () {
-      alert('could not get your position');
-    },
-  );
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    inputCadence.value =
-      inputDistance.value =
-      inputDuration.value =
-      inputElevation.value =
-        '';
-    console.log(mapEvent);
-    const { lat, lng } = mapEvent.latlng;
-    L.marker([lat, lng])
-      .addTo(map)
-      .bindPopup(
-        L.popup({
-          maxWidth: 250,
-          miWidth: 10,
-          //maxheight: 20,
-          autoClose: false,
-          closeOnClick: false,
-          className: 'running-popup',
-        }),
-      )
-      .setPopupContent('Workout')
-      .openPopup();
-  });
-}
 inputType.addEventListener('change', function () {
   inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
   inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
