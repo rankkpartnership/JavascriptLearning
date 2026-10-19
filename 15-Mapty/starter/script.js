@@ -2448,6 +2448,15 @@ const inputElevation = document.querySelector('.form__input--elevation');
 let map;
 let mapEvent;
 
+class App {
+  constructor() {}
+  _getPosition() {}
+  _loadMap() {}
+  _showForm() {}
+  _toggleElevationFeild() {}
+  _newWorkout() {}
+}
+
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
     function (position) {
@@ -2461,7 +2470,7 @@ if (navigator.geolocation) {
       console.log(coords);
       console.log(`https://www.google.com/maps/@${latitude},${longitude}`);
       console.log(playerFirstName);
-      const map = L.map('map').setView(coords, 27);
+      map = L.map('map').setView(coords, 27);
 
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution:
@@ -2481,9 +2490,14 @@ if (navigator.geolocation) {
   );
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    inputCadence.value =
+      inputDistance.value =
+      inputDuration.value =
+      inputElevation.value =
+        '';
     console.log(mapEvent);
     const { lat, lng } = mapEvent.latlng;
-    L.marker(lat, lng)
+    L.marker([lat, lng])
       .addTo(map)
       .bindPopup(
         L.popup({
@@ -2498,3 +2512,8 @@ if (navigator.geolocation) {
       .setPopupContent('Workout')
       .openPopup();
   });
+}
+inputType.addEventListener('change', function () {
+  inputElevation.closest('.form__row').classList.toggle('form__row--hidden');
+  inputCadence.closest('.form__row').classList.toggle('form__row--hidden');
+});
