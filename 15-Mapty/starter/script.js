@@ -2546,6 +2546,9 @@ class App {
     }
   }
   _newWorkout(e) {
+    const validInputs = (...inputs) =>
+      inputs.every(inp => Number.isFinite(inp));
+
     e.preventDefault();
     const { lat, lng } = this.#mapEvent.latlng;
     console.log(this);
@@ -2561,9 +2564,10 @@ class App {
     if (inputType === 'running') {
       const cadence = +inputCadence.value;
       if (
-        !Number.isFinite(distance) ||
-        !Number.isFinite(duration) ||
-        !Number.isFinite(cadence)
+        // !Number.isFinite(distance) ||
+        // !Number.isFinite(duration) ||
+        // !Number.isFinite(cadence)
+        !validInputs(distance, duration, cadence)
       )
         return alert('Input numbers have to be Finite Numbers');
     }
@@ -2571,6 +2575,13 @@ class App {
     // create a workout, check if cycling
     if (inputType === 'cycling') {
       const elevationGain = +inputElevGain.value;
+      if (
+        // !Number.isFinite(distance) ||
+        // !Number.isFinite(duration) ||
+        // !Number.isFinite(cadence)
+        !validInputs(distance, duration, elevationGain)
+      )
+        return alert('Input numbers have to be Finite Numbers');
     }
 
     // display workout
