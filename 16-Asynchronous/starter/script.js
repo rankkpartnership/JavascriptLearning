@@ -1350,18 +1350,36 @@ GOOD LUCK 😀
 // lecture 264
 //
 //
-('use strict');
-const request = FETCH('https://restcountries.com/v2/name/india');
-console.log(request);
+
+// const getCountryData = function (country) {
+//   fetch(`http://rest.countries.com/v2/name/${country}`).then(
+//     function (response) {
+//       console.log('test1');
+//       console.log(response);
+//       // remember that the ten call is a return on a promise, but then again almost every promise returns back to the first fetch function and the json call is a second request that is again a request sent and also has its own promise attached to it.
+//       return response.json();
+//       .then(function(data){
+//         console.log(data);
+//         console.log(test2);
+//         renderCountry(data[0]);
+
+//       })
+//     },
+//   );
+// };
+
+//
+// ('use strict');
+// const request = FETCH('https://restcountries.com/v2/name/india');
+// console.log(request);
+// remember that the ten call is a return on a promise, but then again almost every promise returns back to the first fetch function and the json call is a second request that is again a request sent and also has its own promise attached to it.
 
 const getCountryData = function (country) {
-  fetch(`http://rest.countries.com/v2/name/${country}`).then(
-    function (response) {
-      console.log('test1');
-      console.log(response);
-      // remember that the ten call is a return on a promise, but then again almost every promise returns back to the first fetch function and the json call is a second request that is again a request sent and also has its own promise attached to it.
-      return response.json();
-    },
-  );
+  fetch(`http://rest.countries.com/v2/name/${country}`)
+    .then(response => response.json())
+    .then(data => renderCountry(data[0]));
 };
 getCountryData('india');
+
+// lecture 265 started
+// keep going
