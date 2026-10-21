@@ -1460,3 +1460,14 @@ btn.addEventListener('click', function () {
 // getCountryData('chavanprash');
 // lecture 265 started
 // keep going
+// studied coding challege
+// did not write code but wanted to keep rhythem, had done it previously. want to learn new lecture like a kid
+//
+//
+//
+//
+//
+// lect 269
+//
+//
+//
