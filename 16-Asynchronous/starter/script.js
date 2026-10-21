@@ -1373,13 +1373,60 @@ GOOD LUCK 😀
 // const request = FETCH('https://restcountries.com/v2/name/india');
 // console.log(request);
 // remember that the ten call is a return on a promise, but then again almost every promise returns back to the first fetch function and the json call is a second request that is again a request sent and also has its own promise attached to it.
-
+//
+//
+const btn = document.querySelector('.btn-country');
+const countriesContainer = document.querySelector('.countries');
+// //
+// //
+const renderCountry = function (data, className = '') {
+  const html = `
+    <article class="country ${className}">
+            <img class="country__img" src="${data.flag} " />
+            <div class="country__data">
+              <h3 class="country__name">${data.name}</h3>
+              <h4 class="country__region">${data.region}</h4>
+              <p class="country__row"><span>👫</span>${(+data.population / 1000000).toFixed(1)}</p>
+              <p class="country__row"><span>🗣️</span>${data.language[0].name}</p>
+              <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
+            </div>
+          </article>
+  `;
+  //
+  countriesContainer.insertAdjacentHTML('beforeend', html);
+  countriesContainer.style.opacity = 1;
+};
+//
+//
+// error handling function
+const renderError = function (msg) {
+  countriesContainer.insertAdjacentText('beforeend', msg);
+  countriesContainer.style.opacity = 1;
+};
+//
+//
+//
 const getCountryData = function (country) {
+  // AJAX call for Country 1
   fetch(`http://rest.countries.com/v2/name/${country}`)
     .then(response => response.json())
-    .then(data => renderCountry(data[0]));
+    .then(data => {
+      renderCountry(data[0]);
+      const neighbour = data[0].borders?.[0];
+      //
+      // fetching country 2 details;
+      return fetch(`https://restcountries.com/v2/alpha/${neighbour}`);
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log(data);
+      renderCountry(data, 'neighbour');
+    })
+    .catch(err => console.log(`${err} error styling in imp`));
 };
-getCountryData('india');
+btn.addEventListener('click', function () {
+  getCountryData('india');
+});
 
 // lecture 265 started
 // keep going
