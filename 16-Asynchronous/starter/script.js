@@ -1394,39 +1394,69 @@ const renderCountry = function (data, className = '') {
   `;
   //
   countriesContainer.insertAdjacentHTML('beforeend', html);
-  countriesContainer.style.opacity = 1;
+  // countriesContainer.style.opacity = 1;
 };
 //
 //
 // error handling function
 const renderError = function (msg) {
   countriesContainer.insertAdjacentText('beforeend', msg);
-  countriesContainer.style.opacity = 1;
+  // countriesContainer.style.opacity = 1;
 };
 //
 //
 //
+//
+//
+const getJSON = function (url, errorMsg = 'OOPS') {
+  return fetch(url).then(response => {
+    if (!response.ok)
+      throw new Error(`THROWING ${response.status} errorMsg ${errorMsg}`);
+    return response.json();
+  });
+};
+//
+//
+//
+
+//
 const getCountryData = function (country) {
   // AJAX call for Country 1
-  fetch(`http://rest.countries.com/v2/name/${country}`)
-    .then(response => response.json())
+
+  getJSON(
+    `http://rest.countries.com/v2/name/${country}`,
+    'THROW ERRROR  WALLA HAI YEH${response.status',
+  )
     .then(data => {
       renderCountry(data[0]);
       const neighbour = data[0].borders?.[0];
       //
+      //no neighbour country ka error handling
+      if (!neighbour) throw new Error('no neighbour gandu error');
       // fetching country 2 details;
-      return fetch(`https://restcountries.com/v2/alpha/${neighbour}`);
+      return getJSON(
+        `https://restcountries.com/v2/alpha/${neighbour}`,
+        'neighbour throw error wala',
+      );
     })
     .then(response => response.json())
     .then(data => {
       console.log(data);
       renderCountry(data, 'neighbour');
     })
-    .catch(err => console.log(`${err} error styling in imp`));
+    .catch(err => {
+      console.error(`${err} error styling in imp`);
+      renderError(`${err} CATCHING PLAYER HAI YEH \n ${err.message} \n`);
+    })
+    .finally(() => {
+      console.log('always on clicking will show, gandu');
+      countriesContainer.style.opacity = 1;
+    });
 };
 btn.addEventListener('click', function () {
   getCountryData('india');
 });
 
+// getCountryData('chavanprash');
 // lecture 265 started
 // keep going
