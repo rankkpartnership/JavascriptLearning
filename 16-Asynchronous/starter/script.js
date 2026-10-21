@@ -1127,7 +1127,7 @@ const getCountryData = function (country) {
   // FETCHING country 1
   getJson(
     `https://countries-api-836d.onrender.com/countries/name/${country}`,
-    'This country doesnt exist lodu chand 🍅'
+    'This country doesnt exist lodu chand 🍅',
   )
     .then(function (data) {
       // REDNERING country1
@@ -1140,7 +1140,7 @@ const getCountryData = function (country) {
       // FETCHING neighbouring country
       return getJson(
         `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`,
-        'This country doesnt exist lodu chand 🍅'
+        'This country doesnt exist lodu chand 🍅',
       );
       // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
     })
@@ -1171,12 +1171,12 @@ btn.addEventListener('click', function () {
 //
 const whereAmI = function (latitude, longitude) {
   const test1 = fetch(
-    `http://maps.googleapis.com/maps/api/geocode/json?sensor=false&language=en&latlng=${latitude},${longitude}`
+    `http://maps.googleapis.com/maps/api/geocode/json?sensor=false&language=en&latlng=${latitude},${longitude}`,
   )
     .then(response => {
       if (!response.ok) {
         throw new Error(
-          `Some problem has occurred with Geocoding ${response.status}`
+          `Some problem has occurred with Geocoding ${response.status}`,
         );
       }
       console.log(response);
@@ -1184,10 +1184,10 @@ const whereAmI = function (latitude, longitude) {
     })
     .then(data => {
       console.log(
-        `you are currently in ${data} and in this chutiya city - ${data}`
+        `you are currently in ${data} and in this chutiya city - ${data}`,
       );
       return fetch(
-        `https://countries-api-836d.onrender.com/countries/name/${data}`
+        `https://countries-api-836d.onrender.com/countries/name/${data}`,
       );
     })
     .then(response => {
@@ -1249,5 +1249,11 @@ console.log('chuddy3');
 console.log('chuddy4');
 
 //
+//
+//
+//
+//
+//
+//       /// / / / / Lecture updated version 260, latest october attempt. restart.
 //
 //
