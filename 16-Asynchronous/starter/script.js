@@ -1471,3 +1471,13 @@ btn.addEventListener('click', function () {
 //
 //
 //
+// it was theory lecture, but had one important point
+// it said that promises have priority over the callback stack
+// but if you overuse this, this is choke your callback stack
+// remember if your promise returns another promise even that shit will be cutting the line
+// vo bhi sala callback stack ke pehle execution may jayega
+// this other que formed of all promises that are waiting is called MICROTASKS QUEUE
+//
+//
+// lec 270 prep for tomorrow morning
+//
