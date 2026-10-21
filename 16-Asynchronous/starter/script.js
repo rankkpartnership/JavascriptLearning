@@ -1085,168 +1085,168 @@ TEST COORDINATES 2: -33.933, 18.474
 GOOD LUCK 😀
 */
 
-const btn = document.querySelector('.btn-country');
-const countriesContainer = document.querySelector('.countries');
-//
-// REDNER COUNTRY FUNCTION
-const renderCountry = function (data, className = '') {
-  const html = `
-      <article class="country ${className}">
-        <img class="country__img" src="${data.flag}" />
-        <div class="country__data">
-        <h3 class="country__name">${data.name}</h3>
-        <h4 class="country__region">${data.region}</h4>
-        <p class="country__row"><span>👫</span>${(
-          Number(data.population) / 1000000
-        ).toFixed(2)} m people</p>
-        <p class="country__row"><span>🗣️</span>${data.languages[0].name}</p>
-        <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
-        </div>
-      </article>`;
-  countriesContainer.insertAdjacentHTML('beforeend', html);
-  //console.log(html);
-};
-//
-// RENDER ERRPR
-const renderError = function (msg) {
-  countriesContainer.insertAdjacentText('beforeend', msg);
-};
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
+// //
+// // REDNER COUNTRY FUNCTION
+// const renderCountry = function (data, className = '') {
+//   const html = `
+//       <article class="country ${className}">
+//         <img class="country__img" src="${data.flag}" />
+//         <div class="country__data">
+//         <h3 class="country__name">${data.name}</h3>
+//         <h4 class="country__region">${data.region}</h4>
+//         <p class="country__row"><span>👫</span>${(
+//           Number(data.population) / 1000000
+//         ).toFixed(2)} m people</p>
+//         <p class="country__row"><span>🗣️</span>${data.languages[0].name}</p>
+//         <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
+//         </div>
+//       </article>`;
+//   countriesContainer.insertAdjacentHTML('beforeend', html);
+//   //console.log(html);
+// };
+// //
+// // RENDER ERRPR
+// const renderError = function (msg) {
+//   countriesContainer.insertAdjacentText('beforeend', msg);
+// };
 
-// REFACTORING THE CODE - HELPER FUNCTION
-// this function, will fetch the COUNTRY DATA, THROW ERROR if necessary, and ALSO GET JSON
-const getJson = function (url, ErrorMessage = 'Something went wrong') {
-  return fetch(url).then(response => {
-    if (!response.ok) {
-      throw new Error(`${ErrorMessage} 🍅 ${response.status}`);
-    }
-    return response.json();
-  });
-};
+// // REFACTORING THE CODE - HELPER FUNCTION
+// // this function, will fetch the COUNTRY DATA, THROW ERROR if necessary, and ALSO GET JSON
+// const getJson = function (url, ErrorMessage = 'Something went wrong') {
+//   return fetch(url).then(response => {
+//     if (!response.ok) {
+//       throw new Error(`${ErrorMessage} 🍅 ${response.status}`);
+//     }
+//     return response.json();
+//   });
+// };
 
-const getCountryData = function (country) {
-  // FETCHING country 1
-  getJson(
-    `https://countries-api-836d.onrender.com/countries/name/${country}`,
-    'This country doesnt exist lodu chand 🍅',
-  )
-    .then(function (data) {
-      // REDNERING country1
-      renderCountry(data[0]);
-      //console.log(data);
-      const neighbour = data[0].borders?.[0];
-      if (!neighbour) {
-        throw new Error('Country has NO neighbours');
-      }
-      // FETCHING neighbouring country
-      return getJson(
-        `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`,
-        'This country doesnt exist lodu chand 🍅',
-      );
-      // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
-    })
-    .then(function (data2, clasList) {
-      // rendering NEIGHBOUR country
-      renderCountry(data2, 'neighbour');
-    })
-    // CATCHING ERRORS for whole PROMISE CHAIN
-    .catch(error => {
-      console.error(`Something went wrong --  ${error}`);
-      renderError(`Error - ${error.message}`);
-    })
-    .finally(() => {
-      countriesContainer.style.opacity = 1;
-    });
-};
-//
-btn.addEventListener('click', function () {
-  getCountryData('portugal');
-  //getCountryData('spain');
-  getCountryData('bharat');
-  //getCountryData('usa');
-  //getCountryData('croatia');
-});
-//
-//
+// const getCountryData = function (country) {
+//   // FETCHING country 1
+//   getJson(
+//     `https://countries-api-836d.onrender.com/countries/name/${country}`,
+//     'This country doesnt exist lodu chand 🍅',
+//   )
+//     .then(function (data) {
+//       // REDNERING country1
+//       renderCountry(data[0]);
+//       //console.log(data);
+//       const neighbour = data[0].borders?.[0];
+//       if (!neighbour) {
+//         throw new Error('Country has NO neighbours');
+//       }
+//       // FETCHING neighbouring country
+//       return getJson(
+//         `https://countries-api-836d.onrender.com/countries/alpha/${neighbour}`,
+//         'This country doesnt exist lodu chand 🍅',
+//       );
+//       // this way of doing stuff is called ------ FLAT CHAIN OF PROMISES
+//     })
+//     .then(function (data2, clasList) {
+//       // rendering NEIGHBOUR country
+//       renderCountry(data2, 'neighbour');
+//     })
+//     // CATCHING ERRORS for whole PROMISE CHAIN
+//     .catch(error => {
+//       console.error(`Something went wrong --  ${error}`);
+//       renderError(`Error - ${error.message}`);
+//     })
+//     .finally(() => {
+//       countriesContainer.style.opacity = 1;
+//     });
+// };
+// //
+// btn.addEventListener('click', function () {
+//   getCountryData('portugal');
+//   //getCountryData('spain');
+//   getCountryData('bharat');
+//   //getCountryData('usa');
+//   //getCountryData('croatia');
+// });
+// //
+// //
 
-//
-const whereAmI = function (latitude, longitude) {
-  const test1 = fetch(
-    `http://maps.googleapis.com/maps/api/geocode/json?sensor=false&language=en&latlng=${latitude},${longitude}`,
-  )
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(
-          `Some problem has occurred with Geocoding ${response.status}`,
-        );
-      }
-      console.log(response);
-      response.json();
-    })
-    .then(data => {
-      console.log(
-        `you are currently in ${data} and in this chutiya city - ${data}`,
-      );
-      return fetch(
-        `https://countries-api-836d.onrender.com/countries/name/${data}`,
-      );
-    })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Country not Found ${response.status}`);
-      }
-      return response.getJson();
-    })
-    .then(data => renderCountry(data[0]))
-    .catch(err => console.error(`${err.message}🦠`))
-    .finally((countriesContainer.style.opacity = 1));
-};
-whereAmI(52.508, 13.381);
-//whereAmI(52.508, 13.381);
-//whereAmI(52.508, 13.381);
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-///////////////////// Lecture 258 - ASYNCHRONOUS behind the scene - THE EVENT LOOP
-//
-//
-// MICRO TASKS - come from PROMISES
-// MICRO TASKS take priority oover REGULAR CALL BACKS
-// REGULAR CALL BACKS follow the CALL BACK QUEUE
-//
-// if i MICRO TASKS returns another MICRO TASK, even that will take priorty over CALL BACK QUEUE
-//
-// when you are loading and image, the LOADING takes place in the WEB API environment
-// then it is pushed to callBACK Queue
-//
-// the EVENT LOOP, sees if CALL STACK is empty, then it pushes from the CALLBACK QUEUE to GLOBAL EXECUTION ENVIRONTMENT (or the CALL STACK)
-//
-//
-// SO PROMISES ARE A SPECIAL KIND OF CALL BAKCS AND THEY EARN PRIORTY ----- CAUSE THEY GO TO MICRO TASKS QUEUE
-// samjha bhosidike
-//
-//
-//
-//
-/////////////////// lecture finish bsdk
-//
-//
-//
-//
-//
-//
-//
-//
-///////////////////// Lecture 259 // final starting/// laptop Setup ///
-//
-//
-console.log('chuddy');
-console.log('chuddy2');
-console.log('chuddy3');
-console.log('chuddy4');
+// //
+// const whereAmI = function (latitude, longitude) {
+//   const test1 = fetch(
+//     `http://maps.googleapis.com/maps/api/geocode/json?sensor=false&language=en&latlng=${latitude},${longitude}`,
+//   )
+//     .then(response => {
+//       if (!response.ok) {
+//         throw new Error(
+//           `Some problem has occurred with Geocoding ${response.status}`,
+//         );
+//       }
+//       console.log(response);
+//       response.json();
+//     })
+//     .then(data => {
+//       console.log(
+//         `you are currently in ${data} and in this chutiya city - ${data}`,
+//       );
+//       return fetch(
+//         `https://countries-api-836d.onrender.com/countries/name/${data}`,
+//       );
+//     })
+//     .then(response => {
+//       if (!response.ok) {
+//         throw new Error(`Country not Found ${response.status}`);
+//       }
+//       return response.getJson();
+//     })
+//     .then(data => renderCountry(data[0]))
+//     .catch(err => console.error(`${err.message}🦠`))
+//     .finally((countriesContainer.style.opacity = 1));
+// };
+// whereAmI(52.508, 13.381);
+// //whereAmI(52.508, 13.381);
+// //whereAmI(52.508, 13.381);
+// //
+// //
+// /////////////////// lecture finish bsdk
+// //
+// //
+// //
+// //
+// ///////////////////// Lecture 258 - ASYNCHRONOUS behind the scene - THE EVENT LOOP
+// //
+// //
+// // MICRO TASKS - come from PROMISES
+// // MICRO TASKS take priority oover REGULAR CALL BACKS
+// // REGULAR CALL BACKS follow the CALL BACK QUEUE
+// //
+// // if i MICRO TASKS returns another MICRO TASK, even that will take priorty over CALL BACK QUEUE
+// //
+// // when you are loading and image, the LOADING takes place in the WEB API environment
+// // then it is pushed to callBACK Queue
+// //
+// // the EVENT LOOP, sees if CALL STACK is empty, then it pushes from the CALLBACK QUEUE to GLOBAL EXECUTION ENVIRONTMENT (or the CALL STACK)
+// //
+// //
+// // SO PROMISES ARE A SPECIAL KIND OF CALL BAKCS AND THEY EARN PRIORTY ----- CAUSE THEY GO TO MICRO TASKS QUEUE
+// // samjha bhosidike
+// //
+// //
+// //
+// //
+// /////////////////// lecture finish bsdk
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// //
+// ///////////////////// Lecture 259 // final starting/// laptop Setup ///
+// //
+// //
+// console.log('chuddy');
+// console.log('chuddy2');
+// console.log('chuddy3');
+// console.log('chuddy4');
 
 //
 //
@@ -1257,3 +1257,111 @@ console.log('chuddy4');
 //       /// / / / / Lecture updated version 260, latest october attempt. restart.
 //
 //
+//
+//
+
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
+// //
+// //
+// //
+// const renderCountry = function (data, className = '') {
+//   const html = `
+//     <article class="country ${className}">
+//             <img class="country__img" src="${data.flag} " />
+//             <div class="country__data">
+//               <h3 class="country__name">${data.name}</h3>
+//               <h4 class="country__region">${data.region}</h4>
+//               <p class="country__row"><span>👫</span>${(+data.population / 1000000).toFixed(1)}</p>
+//               <p class="country__row"><span>🗣️</span>${data.language[0].name}</p>
+//               <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
+//             </div>
+//           </article>
+//   `;
+//   //
+//   countriesContainer.insertAdjacentHTML('beforeend', html);
+//   countriesContainer.style.opacity = 1;
+// };
+// //
+// const getCountryAndNeighbour = function (country) {
+//   //
+//   // AJAX call Country 1
+//   const request = new XMLHttpRequest();
+//   request.open('GET', `'https://restcountries.com/v2/name/${country}'`);
+//   request.send();
+//   // console.log(request.responseText);
+//   request.addEventListener('load', function () {
+//     console.log(this.responseText);
+
+//     const [data] = JSON.parse(this.responseText);
+//     console.log(data);
+
+//     // render Country
+//     renderCountry(data);
+
+//     //get NeighboutCountry (2)
+//     const [neighbour] = data.borders?.[0];
+//     if (!neighbour) return;
+//     //
+//     // AJAX call 2 for neighbour country
+//     const request2 = new XMLHttpRequest();
+//     request2.open('GET', `'https://restcountries.com/v2/alpha/${neighbour}'`);
+//     request2.send();
+//     request2.addEventListener('load', function () {
+//       console.log(this.responseText);
+//       const data2 = JSON.parse(this.responseText);
+//       console.log(data2);
+//       //
+//       // render country 2
+//       renderCountry(data2, 'neighbour');
+//     });
+//   });
+// };
+// getCountryAndNeighbour('portugal');
+// getCountryAndNeighbour('usa');
+// getCountryAndNeighbour('india');
+// //
+// //
+// //
+// setTimeout(() => {
+//   console.log('2 seconds have passed');
+//   setTimeout(() => {
+//     console.log('5 seconds have passed');
+//     setTimeout(() => {
+//       console.log('7 seconds have passed');
+//       setTimeout(() => {
+//         console.log('11 seconds have passed');
+//       }, 1000);
+//     }, 1000);
+//   }, 5000);
+// }, 1000);
+
+//
+
+//
+//
+//
+// understand nested AJAX call gives callback hell
+// there are multiple ways to avoid it. but your best friend is using promises
+// understanding life cycle of promises. you caan make promises too, but you have to learn how to handle and receeive promises
+// keep going
+//
+//
+// lecture 264
+//
+//
+('use strict');
+const request = FETCH('https://restcountries.com/v2/name/india');
+console.log(request);
+
+const getCountryData = function (country) {
+  fetch(`http://rest.countries.com/v2/name/${country}`).then(
+    function (response) {
+      console.log('test1');
+      console.log(response);
+      // remember that the ten call is a return on a promise, but then again almost every promise returns back to the first fetch function and the json call is a second request that is again a request sent and also has its own promise attached to it.
+      return response.json();
+    },
+  );
+};
+getCountryData('india');
