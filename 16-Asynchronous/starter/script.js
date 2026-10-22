@@ -1362,6 +1362,7 @@ GOOD LUCK 😀
 //         console.log(data);
 //         console.log(test2);
 //         renderCountry(data[0]);
+// countriesContainer.style.opacity = 1;
 
 //       })
 //     },
@@ -1375,214 +1376,357 @@ GOOD LUCK 😀
 // remember that the ten call is a return on a promise, but then again almost every promise returns back to the first fetch function and the json call is a second request that is again a request sent and also has its own promise attached to it.
 //
 //
-const btn = document.querySelector('.btn-country');
-const countriesContainer = document.querySelector('.countries');
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
+// // //
+// // //
+// const renderCountry = function (data, className = '') {
+//   const html = `
+//     <article class="country ${className}">
+//             <img class="country__img" src="${data.flag} " />
+//             <div class="country__data">
+//               <h3 class="country__name">${data.name}</h3>
+//               <h4 class="country__region">${data.region}</h4>
+//               <p class="country__row"><span>👫</span>${(+data.population / 1000000).toFixed(1)}</p>
+//               <p class="country__row"><span>🗣️</span>${data.language[0].name}</p>
+//               <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
+//             </div>
+//           </article>
+//   `;
+//   //
+//   countriesContainer.insertAdjacentHTML('beforeend', html);
+//   countriesContainer.style.opacity = 1;
+// };
 // //
 // //
-const renderCountry = function (data, className = '') {
-  const html = `
-    <article class="country ${className}">
-            <img class="country__img" src="${data.flag} " />
-            <div class="country__data">
-              <h3 class="country__name">${data.name}</h3>
-              <h4 class="country__region">${data.region}</h4>
-              <p class="country__row"><span>👫</span>${(+data.population / 1000000).toFixed(1)}</p>
-              <p class="country__row"><span>🗣️</span>${data.language[0].name}</p>
-              <p class="country__row"><span>💰</span>${data.currencies[0].name}</p>
-            </div>
-          </article>
-  `;
-  //
-  countriesContainer.insertAdjacentHTML('beforeend', html);
-  // countriesContainer.style.opacity = 1;
-};
-//
-//
-// error handling function
-const renderError = function (msg) {
-  countriesContainer.insertAdjacentText('beforeend', msg);
-  // countriesContainer.style.opacity = 1;
-};
-//
-//
-//
-//
-//
-const getJSON = function (url, errorMsg = 'OOPS') {
-  return fetch(url).then(response => {
-    if (!response.ok)
-      throw new Error(`THROWING ${response.status} errorMsg ${errorMsg}`);
-    return response.json();
-  });
-};
-//
-//
-//
+// // error handling function
+// const renderError = function (msg) {
+//   countriesContainer.insertAdjacentText('beforeend', msg);
+//   // countriesContainer.style.opacity = 1;
+// };
+// //
+// //
+// //
+// //
+// //
+// const getJSON = function (url, errorMsg = 'OOPS') {
+//   return fetch(url).then(response => {
+//     if (!response.ok)
+//       throw new Error(`THROWING ${response.status} errorMsg ${errorMsg}`);
+//     return response.json();
+//   });
+// };
+// //
+// //
+// //
 
-//
-const getCountryData = function (country) {
-  // AJAX call for Country 1
+// //
+// const getCountryData = function (country) {
+//   // AJAX call for Country 1
 
-  getJSON(
-    `http://rest.countries.com/v2/name/${country}`,
-    'THROW ERRROR  WALLA HAI YEH${response.status',
-  )
-    .then(data => {
-      renderCountry(data[0]);
-      const neighbour = data[0].borders?.[0];
-      //
-      //no neighbour country ka error handling
-      if (!neighbour) throw new Error('no neighbour gandu error');
-      // fetching country 2 details;
-      return getJSON(
-        `https://restcountries.com/v2/alpha/${neighbour}`,
-        'neighbour throw error wala',
-      );
-    })
-    .then(response => response.json())
-    .then(data => {
-      console.log(data);
-      renderCountry(data, 'neighbour');
-    })
-    .catch(err => {
-      console.error(`${err} error styling in imp`);
-      renderError(`${err} CATCHING PLAYER HAI YEH \n ${err.message} \n`);
-    })
-    .finally(() => {
-      console.log('always on clicking will show, gandu');
-      countriesContainer.style.opacity = 1;
-    });
-};
-btn.addEventListener('click', function () {
-  getCountryData('india');
-});
+//   getJSON(
+//     `http://rest.countries.com/v2/name/${country}`,
+//     'THROW ERRROR  WALLA HAI YEH${response.status',
+//   )
+//     .then(data => {
+//       renderCountry(data[0]);
+//       const neighbour = data[0].borders?.[0];
+//       //
+//       //no neighbour country ka error handling
+//       if (!neighbour) throw new Error('no neighbour gandu error');
+//       // fetching country 2 details;
+//       return getJSON(
+//         `https://restcountries.com/v2/alpha/${neighbour}`,
+//         'neighbour throw error wala',
+//       );
+//     })
+//     .then(response => response.json())
+//     .then(data => {
+//       console.log(data);
+//       renderCountry(data, 'neighbour');
+//     })
+//     .catch(err => {
+//       console.error(`${err} error styling in imp`);
+//       renderError(`${err} CATCHING PLAYER HAI YEH \n ${err.message} \n`);
+//     })
+//     .finally(() => {
+//       console.log('always on clicking will show, gandu');
+//       countriesContainer.style.opacity = 1;
+//     });
+// };
+// btn.addEventListener('click', function () {
+//   console.log('oldversion');
+//   //getCountryData('india');
+// });
 
-// getCountryData('chavanprash');
-// lecture 265 started
-// keep going
-// studied coding challege
-// did not write code but wanted to keep rhythem, had done it previously. want to learn new lecture like a kid
-//
-//
-//
-//
-//
-// lect 269
-//
-//
-//
-// it was theory lecture, but had one important point
-// it said that promises have priority over the callback stack
-// but if you overuse this, this is choke your callback stack
-// remember if your promise returns another promise even that shit will be cutting the line
-// vo bhi sala callback stack ke pehle execution may jayega
-// this other que formed of all promises that are waiting is called MICROTASKS QUEUE
-//
-//
-// lec 270 prep for tomorrow morning
-//
-// lect 270 starting
-//
-//
-console.log('Test start');
-setTimeout(() => console.log('0 seconds Timer'), 0);
-Promise.resolve('Promise 1 is resolved').then(res => console.log(res));
-console.log('test end');
-Promise.resolve('Promise 2 is resolved').then(res => {
-  for (let i = 0; i < 10000000; i++) {}
-  console.log(res);
-});
+// // getCountryData('chavanprash');
+// // lecture 265 started
+// // keep going
+// // studied coding challege
+// // did not write code but wanted to keep rhythem, had done it previously. want to learn new lecture like a kid
+// //
+// //
+// //
+// //
+// //
+// // lect 269
+// //
+// //
+// //
+// // it was theory lecture, but had one important point
+// // it said that promises have priority over the callback stack
+// // but if you overuse this, this is choke your callback stack
+// // remember if your promise returns another promise even that shit will be cutting the line
+// // vo bhi sala callback stack ke pehle execution may jayega
+// // this other que formed of all promises that are waiting is called MICROTASKS QUEUE
+// //
+// //
+// // lec 270 prep for tomorrow morning
+// //
+// // lect 270 starting
+// //
+// //
+// // console.log('Test start');
+// // setTimeout(() => console.log('0 seconds Timer'), 0);
+// // Promise.resolve('Promise 1 is resolved').then(res => console.log(res));
+// // console.log('test end');
+// // Promise.resolve('Promise 2 is resolved').then(res => {
+// //   for (let i = 0; i < 10000000; i++) {}
+// //   console.log(res);
+// // });
 
-const lotteryPromise = new Promise(function (resolve, reject) {
-  console.log('lottery is in process');
-  setTimeout(function () {
-    if (Math.random() >= 0.5) {
-      resolve('You won resolve se');
-    } else {
-      reject(new Error('You lost your money reject se'));
-    }
-  }, 3000);
-});
-lotteryPromise.then(res => console.log(res)).catch(err => console.log(err));
-//
-//
-//
-// now in real world we usually dont make promises, we mostly consume promises
-// but we use promises to promifiy call back methods
-// an example of this would be to promisify a setTimeout()
-//
-//
-const wait = function (seconds) {
-  console.log(seconds);
-  return new Promise(function (resolve) {
-    setTimeout(resolve, seconds * 3000);
-  });
-};
-wait(1)
-  .then(() => {
-    console.log('i waited 1 seconds');
-    return wait(1);
-  })
-  .then(() => {
-    console.log('i waited 2 seconds');
-    return wait(1);
-  })
-  .then(() => {
-    console.log('i waited 3 seconds');
-  });
+// // const lotteryPromise = new Promise(function (resolve, reject) {
+// //   console.log('lottery is in process');
+// //   setTimeout(function () {
+// //     if (Math.random() >= 0.5) {
+// //       resolve('You won resolve se');
+// //     } else {
+// //       reject(new Error('You lost your money reject se'));
+// //     }
+// //   }, 3000);
+// // });
+// // lotteryPromise.then(res => console.log(res)).catch(err => console.log(err));
+// //
+// //
+// //
+// // now in real world we usually dont make promises, we mostly consume promises
+// // but we use promises to promifiy call back methods
+// // an example of this would be to promisify a setTimeout()
+// //
+// //
+// // const wait = function (seconds) {
+// //   console.log(seconds);
+// //   return new Promise(function (resolve) {
+// //     setTimeout(resolve, seconds * 3000);
+// //   });
+// // };
+// // wait(1)
+// //   .then(() => {
+// //     console.log('i waited 1 seconds');
+// //     return wait(1);
+// //   })
+// //   .then(() => {
+// //     console.log('i waited 2 seconds');
+// //     return wait(1);
+// //   })
+// //   .then(() => {
+// //     console.log('i waited 3 seconds');
+// //   });
 
-//
-//
-// you can directly make promises also
-//
-//
-Promise.resolve('abc').then(x => console.log(x));
-Promise.reject(new Error('Problemo')).catch(err => {
-  console.error(`${err} error handler`);
-});
-//
-//
-//
-// lect 272 starting
-//
-//
-// yeah you could be the greatest, you can be the best, you can be the king long banging on your chest, you can beat the world, you could win the war, you can talk to God, go banging on his door, you can throw you hands up, you can beat the clock,
-//
-//
-//
-//
-// here we start trying to promisify geo location and next is coding challege too,
-// so you gotta be extra attentive to typing
-//
-// all the code, no shortcuts
-//
-//
-const test1 = navigator.geolocation.getCurrentPosition(
-  position => {
-    console.log(position);
-  },
-  err => console.error(`${err} also extra text)`),
-);
-console.log('getting geolocation');
-//
-//
+// // //
+// // //
+// // // you can directly make promises also
+// // //
+// // //
+// // Promise.resolve('abc').then(x => console.log(x));
+// // Promise.reject(new Error('Problemo')).catch(err => {
+// //   console.error(`${err} error handler`);
+// // });
+// //
+// //
+// //
+// // lect 272 starting
+// //
+// //
+// // yeah you could be the greatest, you can be the best, you can be the king long banging on your chest, you can beat the world, you could win the war, you can talk to God, go banging on his door, you can throw you hands up, you can beat the clock,
+// //
+// //
+// //
+// //
+// // here we start trying to promisify geo location and next is coding challege too,
+// // so you gotta be extra attentive to typing
+// //
+// // all the code, no shortcuts
+// //
+// //
+// // const test1 = navigator.geolocation.getCurrentPosition(
+// //   position => {
+// //     console.log(position);
+// //   },
+// //   err => console.error(`${err} also extra text)`),
+// // );
+// // console.log('getting geolocation');
+// //
+// //
+// // const getPosition = function () {
+// //   return new Promise(function (resolve, reject) {
+// //     navigator.geolocation.getPosition(
+// //       position => resolve(position),
+// //       err => {
+// //         console.error(`${err}, also extra text`);
+// //         reject(err);
+// //       },
+// //     );
+// //   });
+// // };
+
+// //
+// // now having understood that the call back is the result which we finally resolve, so you can just call resolve on the response so directly have access
+// // const getPosition = function () {
+// //   return new Promise(function (resolve, reject) {
+// //     navigator.geolocation.getCurrentPosition(resolve, reject);
+// //   });
+// // };
+// // getPosition().then(position => console.log(position));
+// //
+// //
+// // adding on previous coding challenge
+// //
+// //
+// const whereAmI = function () {
+//   getPosition()
+//     .then(position => {
+//       const { latitude: lat, longitude: lng } = position.coords;
+
+//       return fetch(`"https://api.3geonames.org/${lat},${lng}.json"`);
+//     })
+//     .then(res => {
+//       if (!res.ok) throw new Error(`Problem with geocoding ${res.status}`);
+//       return res.json();
+//     })
+//     .then(data => {
+//       console.log(data);
+//       console.log(`You are in ${data.city}, ${data.country}`);
+
+//       return fetch(
+//         `https://countries-api.davegarvey.workers.dev/${data.name}/random`,
+//       );
+//     })
+//     .then(res => {
+//       if (!res.ok) throw new Error(`Country not found (${res.status})`);
+
+//       return res.json();
+//     })
+//     .then(data => renderCountry(data[0]))
+//     .catch(err => console.error(`${err.message} 💥`));
+// };
+
+// btn.addEventListener('click', whereAmI);
+// // whereAmI(52.508, 13.381);
+// // whereAmI(19.037, 72.873);
+// // whereAmI(-33.933, 18.474);
+// //
+// //
+// //
+// // lect 273 coding challenge
+// //
+// //
+// ///////////////////////////////////////
+// // Coding Challenge #3
+
+// /*
+// PART 1
+// Write an async function 'loadNPause' that recreates Coding Challenge #2, this time using async/await (only the part where the promise is consumed). Compare the two versions, think about the big differences, and see which one you like more.
+// Don't forget to test the error handler, and to set the network speed to 'Fast 3G' in the dev tools Network tab.
+
+// PART 2
+// 1. Create an async function 'loadAll' that receives an array of image paths 'imgArr';
+// 2. Use .map to loop over the array, to load all the images with the 'createImage' function (call the resulting array 'imgs')
+// 3. Check out the 'imgs' array in the console! Is it like you expected?
+// 4. Use a promise combinator function to actually get the images from the array 😉
+// 5. Add the 'paralell' class to all the images (it has some CSS styles).
+
+// TEST DATA: ['img/img-1.jpg', 'img/img-2.jpg', 'img/img-3.jpg']. To test, turn off the 'loadNPause' function.
+
+// GOOD LUCK 😀
+// */
+
+// //
+// //
+// //
 // const getPosition = function () {
 //   return new Promise(function (resolve, reject) {
-//     navigator.geolocation.getPosition(
-//       position => resolve(position),
-//       err => {
-//         console.error(`${err}, also extra text`);
-//         reject(err);
-//       },
-//     );
+//     navigator.geolocation.getCurrentPosition(resolve, reject);
 //   });
 // };
 
+// getPosition().then(position => console.log(position));
+// //
+
+// const loadNPause = function () {
+//   return n((position) => {console.log(position);
+
+//   })
+//   .then(getPosition(res=>resolve(res));err=>console.error(`${err} is 1st then ka error`))
+//   .catch(function(resolve,reject){console.log(resolve);
+//     console.log('this is catch ka resolve');{reject(console.log(`'this is catch ka error ${err}'`));}
+//   })
+
 //
-// now having understood that the call back is the result which we finally resolve, so you can just call resolve on the response so directly have access
-const getPosition = function () {
-  return new Promise(function (resolve, reject) {
-    navigator.geolocation.getPosition(resolve, reject);
+// wait wala function
+const wait = function (seconds) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, seconds * 1000);
   });
 };
-postion.then(position =>console.log(position);)
+
+//
+const imgContainer = document.querySelector('.images');
+//
+const createImage = function (imgPath) {
+  return new Promise(function (resolve, reject) {
+    const img = document.createElement('img');
+    img.src = imgPath;
+    img.addEventListener('load', function () {
+      imgContainer.append(img);
+      resolve(img);
+      console.log('resolving image loading complete');
+    });
+    img.addEventListener('error', function () {
+      reject(new Error('image not found rejection handle'));
+    });
+  });
+};
+//
+//
+// global variable
+let currentImg;
+//
+
+createImage('img/img-1.jpg')
+  .then(img => {
+    currentImg = img;
+    console.log('img is loaded this jsut for console');
+    return wait(2);
+  })
+  .then(() => {
+    currentImg.style.display = 'none';
+    console.log('firsttttt image deleted');
+    return createImage('img/img-2.jpg');
+  })
+  .then(img => {
+    currentImg = img;
+    console.log('222222222 img is load this jsut for console');
+    return wait(2);
+  })
+  .then(img => {
+    currentImg.style.display = 'none';
+    console.log('second image deletedddddd');
+  })
+  .catch(err =>
+    console.error(`${err} sabb tatty hai error catch wala on image finding `),
+  );
+//
+//
+//
+// coding challenge 3 compelted
