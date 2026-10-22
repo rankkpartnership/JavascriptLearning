@@ -1546,3 +1546,43 @@ Promise.reject(new Error('Problemo')).catch(err => {
 // lect 272 starting
 //
 //
+// yeah you could be the greatest, you can be the best, you can be the king long banging on your chest, you can beat the world, you could win the war, you can talk to God, go banging on his door, you can throw you hands up, you can beat the clock,
+//
+//
+//
+//
+// here we start trying to promisify geo location and next is coding challege too,
+// so you gotta be extra attentive to typing
+//
+// all the code, no shortcuts
+//
+//
+const test1 = navigator.geolocation.getCurrentPosition(
+  position => {
+    console.log(position);
+  },
+  err => console.error(`${err} also extra text)`),
+);
+console.log('getting geolocation');
+//
+//
+// const getPosition = function () {
+//   return new Promise(function (resolve, reject) {
+//     navigator.geolocation.getPosition(
+//       position => resolve(position),
+//       err => {
+//         console.error(`${err}, also extra text`);
+//         reject(err);
+//       },
+//     );
+//   });
+// };
+
+//
+// now having understood that the call back is the result which we finally resolve, so you can just call resolve on the response so directly have access
+const getPosition = function () {
+  return new Promise(function (resolve, reject) {
+    navigator.geolocation.getPosition(resolve, reject);
+  });
+};
+postion.then(position =>console.log(position);)
