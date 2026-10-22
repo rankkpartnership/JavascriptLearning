@@ -1484,3 +1484,65 @@ btn.addEventListener('click', function () {
 // lect 270 starting
 //
 //
+console.log('Test start');
+setTimeout(() => console.log('0 seconds Timer'), 0);
+Promise.resolve('Promise 1 is resolved').then(res => console.log(res));
+console.log('test end');
+Promise.resolve('Promise 2 is resolved').then(res => {
+  for (let i = 0; i < 10000000; i++) {}
+  console.log(res);
+});
+
+const lotteryPromise = new Promise(function (resolve, reject) {
+  console.log('lottery is in process');
+  setTimeout(function () {
+    if (Math.random() >= 0.5) {
+      resolve('You won resolve se');
+    } else {
+      reject(new Error('You lost your money reject se'));
+    }
+  }, 3000);
+});
+lotteryPromise.then(res => console.log(res)).catch(err => console.log(err));
+//
+//
+//
+// now in real world we usually dont make promises, we mostly consume promises
+// but we use promises to promifiy call back methods
+// an example of this would be to promisify a setTimeout()
+//
+//
+const wait = function (seconds) {
+  console.log(seconds);
+  return new Promise(function (resolve) {
+    setTimeout(resolve, seconds * 3000);
+  });
+};
+wait(1)
+  .then(() => {
+    console.log('i waited 1 seconds');
+    return wait(1);
+  })
+  .then(() => {
+    console.log('i waited 2 seconds');
+    return wait(1);
+  })
+  .then(() => {
+    console.log('i waited 3 seconds');
+  });
+
+//
+//
+// you can directly make promises also
+//
+//
+Promise.resolve('abc').then(x => console.log(x));
+Promise.reject(new Error('Problemo')).catch(err => {
+  console.error(`${err} error handler`);
+});
+//
+//
+//
+// lect 272 starting
+//
+//
