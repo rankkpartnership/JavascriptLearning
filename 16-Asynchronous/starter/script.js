@@ -1481,3 +1481,6 @@ btn.addEventListener('click', function () {
 //
 // lec 270 prep for tomorrow morning
 //
+// lect 270 starting
+//
+//
