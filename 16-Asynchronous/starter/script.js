@@ -1730,3 +1730,10 @@ createImage('img/img-1.jpg')
 //
 //
 // coding challenge 3 compelted
+//
+// lecture 274 starting async awaits
+// important for API CAlls
+// you will fetch everything from so many paid apis, but ensuring that you can run them and scale them should be multiply into 1 million thatst it keep going
+//
+//
+//
