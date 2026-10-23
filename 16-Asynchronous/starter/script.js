@@ -2004,3 +2004,8 @@ get3Countries('martini', 'beer', 'margarita');
 // break again
 // hall of fame baby
 // lect 277 complete
+//
+//
+// prepared for lecture 278, penultimate
+//
+// lect 278 starting
