@@ -1932,137 +1932,230 @@ GOOD LUCK 😀
 // you can be the greatest
 //
 //
-// lect 277 starting
-//
-//
-// selectors
-const btn = document.querySelector('.btn-country');
-const countriesContainer = document.querySelector('.countries');
-//
-//
-// get3countries function
-const get3Countries = async function (c1, c2, c3) {
-  try {
-    // const data1 = await getJSON(
-    //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c1}`,
-    // );
-    // console.log(data1.drinks[1].strDrink);
-    // const data2 = await getJSON(
-    //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c2}`,
-    // );
-    // console.log(data2.drinks[1].strGlass);
-    // const data3 = await getJSON(
-    //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c3}`,
-    // );
-    // console.log(data3.drinks[1].strIngredient1);
-    //
-    //
-    // now you have. so many promises above so we run them in parallel using promise combinator
-    // there are 3 types of combinators one if PromiseALL
-    //
-    const data = await Promise.all([
-      getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c1}`),
-      getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c2}`),
-      getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c3}`),
-    ]);
-    console.log(data);
-    console.log(data.map(d => console.log(d)));
-  } catch (err) {
-    console.error(`${err.message} catch block error`);
-  }
-};
+// // lect 277 starting
+// //
+// //
+// // selectors
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
+// //
+// //
+// // get3countries function
+// const get3Countries = async function (c1, c2, c3) {
+//   try {
+//     // const data1 = await getJSON(
+//     //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c1}`,
+//     // );
+//     // console.log(data1.drinks[1].strDrink);
+//     // const data2 = await getJSON(
+//     //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c2}`,
+//     // );
+//     // console.log(data2.drinks[1].strGlass);
+//     // const data3 = await getJSON(
+//     //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c3}`,
+//     // );
+//     // console.log(data3.drinks[1].strIngredient1);
+//     //
+//     //
+//     // now you have. so many promises above so we run them in parallel using promise combinator
+//     // there are 3 types of combinators one if PromiseALL
+//     //
+//     const data = await Promise.all([
+//       getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c1}`),
+//       getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c2}`),
+//       getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c3}`),
+//     ]);
+//     console.log(data);
+//     console.log(data.map(d => console.log(d)));
+//   } catch (err) {
+//     console.error(`${err.message} catch block error`);
+//   }
+// };
 
-//
-// get position function
-const getPosition = function () {
-  return new Promise(function (resolve, reject) {
-    navigator.geolocation.getCurrentPosition(resolve, reject);
-  });
-};
-getPosition().then(pos => console.log(pos));
-//
-btn.addEventListener('click', get3Countries);
-//
-//
+// //
+// // get position function
+// const getPosition = function () {
+//   return new Promise(function (resolve, reject) {
+//     navigator.geolocation.getCurrentPosition(resolve, reject);
+//   });
+// };
+// getPosition().then(pos => console.log(pos));
+// //
+// btn.addEventListener('click', get3Countries);
+// //
+// //
 
-// get JSON encapsulates fetching a url and saving response and doing json method on response
-const getJSON = function (url, errorMsg = 'Something went wrong') {
-  return fetch(url).then(response => {
-    if (!response.ok) throw new Error(`${errorMsg} (${response.status})`);
+// // get JSON encapsulates fetching a url and saving response and doing json method on response
+// const getJSON = function (url, errorMsg = 'Something went wrong') {
+//   return fetch(url).then(response => {
+//     if (!response.ok) throw new Error(`${errorMsg} (${response.status})`);
 
-    return response.json();
-  });
-};
-//
-// testing running it
-get3Countries('martini', 'beer', 'margarita');
-//
-//
-//
-// put together a test api to play around with getting and sending data
-// letc 277 fully complete, worth the hardwork
-// break again
-// hall of fame baby
-// lect 277 complete
-//
-//
-// prepared for lecture 278, penultimate
-//
-// lect 278 starting
-//
-(async function () {
-  const res = await Promise.race([
-    getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=martini`),
-    getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=beer`),
-    getJSON(
-      `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita`,
-    ),
-  ]);
-  console.log(res[0]);
-})();
+//     return response.json();
+//   });
+// };
+// //
+// // testing running it
+// get3Countries('martini', 'beer', 'margarita');
+// //
+// //
+// //
+// // put together a test api to play around with getting and sending data
+// // letc 277 fully complete, worth the hardwork
+// // break again
+// // hall of fame baby
+// // lect 277 complete
+// //
+// //
+// // prepared for lecture 278, penultimate
+// //
+// // lect 278 starting
+// //
+// (async function () {
+//   const res = await Promise.race([
+//     getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=martini`),
+//     getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=beer`),
+//     getJSON(
+//       `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita`,
+//     ),
+//   ]);
+//   console.log(res[0]);
+// })();
 
-const timeout = function (sec) {
-  return new Promise(function (_, reject) {
-    setTimeout(function () {
-      reject(new Error(`Request took too long ${Error.message}`));
-    }, sec * 5000);
-  });
-};
-Promise.race([
-  getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=martini`),
-  timeout(1),
-])
-  .then(res => console.log(res[0]))
-  .catch(err => console.error(`${err}`));
-//
-//
-// there are combinators, we can use a combinator like allsettled which returns all promises
-// in an array
-//
-//allsettledpromise
-Promise.allSettled([
-  Promise.resolve('success'),
-  Promise.reject('error aa gaya re'),
-  Promise.resolve('anothda secsess ho gya re pandu'),
-]).then(res => console.log(res));
-//
-//
-//
-//
-// promise.any
-// a lot like race but it returns the first succuess, and ignores all the rejections
-// latest shizz
-Promise.any([
-  Promise.resolve('success'),
-  Promise.reject('error aa gaya re'),
-  Promise.resolve('anothda secsess ho gya re pandu'),
-]).then(res => console.log(res));
-//
-//
+// const timeout = function (sec) {
+//   return new Promise(function (_, reject) {
+//     setTimeout(function () {
+//       reject(new Error(`Request took too long ${Error.message}`));
+//     }, sec * 5000);
+//   });
+// };
+// Promise.race([
+//   getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=martini`),
+//   timeout(1),
+// ])
+//   .then(res => console.log(res[0]))
+//   .catch(err => console.error(`${err}`));
+// //
+// //
+// // there are combinators, we can use a combinator like allsettled which returns all promises
+// // in an array
+// //
+// //allsettledpromise
+// Promise.allSettled([
+//   Promise.resolve('success'),
+//   Promise.reject('error aa gaya re'),
+//   Promise.resolve('anothda secsess ho gya re pandu'),
+// ]).then(res => console.log(res));
+// //
+// //
+// //
+// //
+// // promise.any
+// // a lot like race but it returns the first succuess, and ignores all the rejections
+// // latest shizz
+// Promise.any([
+//   Promise.resolve('success'),
+//   Promise.reject('error aa gaya re'),
+//   Promise.resolve('anothda secsess ho gya re pandu'),
+// ]).then(res => console.log(res));
+// //
+// //
 // let 278 completed
 // keep going baby
 // all you can do, one step at a time
 //
 // lect 279 starting is coding challenge 3
 // learning concepts clearly but no api bakchodi cause of hotel internet
+//
+//
+// coding challenge 3
+//
+// copy pasted below from coding challenge 2 final
+//
+const wait = function (seconds) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, seconds * 1000);
+  });
+};
+
+const imgContainer = document.querySelector('.images');
+
+const createImage = function (imgPath) {
+  return new Promise(function (resolve, reject) {
+    const img = document.createElement('img');
+    img.src = imgPath;
+
+    img.addEventListener('load', function () {
+      imgContainer.append(img);
+      resolve(img);
+    });
+
+    img.addEventListener('error', function () {
+      reject(new Error('Image not found'));
+    });
+  });
+};
+
+let currentImg;
+
+// createImage('img/img-1.jpg')
+//   .then(img => {
+//     currentImg = img;
+//     console.log('Image 1 loaded');
+//     return wait(2);
+//   })
+//   .then(() => {
+//     currentImg.style.display = 'none';
+//     return createImage('img/img-2.jpg');
+//   })
+//   .then(img => {
+//     currentImg = img;
+//     console.log('Image 2 loaded');
+//     return wait(2);
+//   })
+//   .then(() => {
+//     currentImg.style.display = 'none';
+//   })
+//   .catch(err => console.error(err));
+//
+//
+//
+const loadNPause = async function () {
+  try {
+    //
+    //Load Image1
+    let img = await createImage('img/img-1.jpg');
+    console.log('Image 1 loaded');
+    await wait(2);
+    img.style.display = 'none';
+    //
+    //Load Image2
+    img = await createImage('img/img-2.jpg');
+    console.log('Image 2 loaded');
+    await wait(2);
+    img.style.display = 'none';
+  } catch (err) {
+    err => console.error(`${err}`);
+  }
+};
+loadNPause();
+//
+// part 2
+const loadAll = async function (imgArr) {
+  try {
+    const imgs = imgArr.map(async img => await createImage(img));
+    console.log(imgs);
+    const imgEl = await Promise.all(imgs);
+    console.log(imgEl);
+    imgEl.forEach(img => img.classList.add('.parallel'));
+  } catch (err) {
+    console.error(`${err}`);
+  }
+};
+loadAll(['img/img-1.jpg', 'img/img-2.jpg', 'img/img-3.jpg']);
+//
+//
+// you did it, section completed
+// moving fast towards completion
+//
+// letc 279 completed
 //
