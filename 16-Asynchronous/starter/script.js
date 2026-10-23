@@ -1674,58 +1674,58 @@ GOOD LUCK 😀
 
 //
 // wait wala function
-const wait = function (seconds) {
-  return new Promise(function (resolve) {
-    setTimeout(resolve, seconds * 1000);
-  });
-};
+// const wait = function (seconds) {
+//   return new Promise(function (resolve) {
+//     setTimeout(resolve, seconds * 1000);
+//   });
+// };
 
-//
-const imgContainer = document.querySelector('.images');
-//
-const createImage = function (imgPath) {
-  return new Promise(function (resolve, reject) {
-    const img = document.createElement('img');
-    img.src = imgPath;
-    img.addEventListener('load', function () {
-      imgContainer.append(img);
-      resolve(img);
-      console.log('resolving image loading complete');
-    });
-    img.addEventListener('error', function () {
-      reject(new Error('image not found rejection handle'));
-    });
-  });
-};
-//
-//
-// global variable
-let currentImg;
-//
+// //
+// const imgContainer = document.querySelector('.images');
+// //
+// const createImage = function (imgPath) {
+//   return new Promise(function (resolve, reject) {
+//     const img = document.createElement('img');
+//     img.src = imgPath;
+//     img.addEventListener('load', function () {
+//       imgContainer.append(img);
+//       resolve(img);
+//       console.log('resolving image loading complete');
+//     });
+//     img.addEventListener('error', function () {
+//       reject(new Error('image not found rejection handle'));
+//     });
+//   });
+// };
+// //
+// //
+// // global variable
+// let currentImg;
+// //
 
-createImage('img/img-1.jpg')
-  .then(img => {
-    currentImg = img;
-    console.log('img is loaded this jsut for console');
-    return wait(2);
-  })
-  .then(() => {
-    currentImg.style.display = 'none';
-    console.log('firsttttt image deleted');
-    return createImage('img/img-2.jpg');
-  })
-  .then(img => {
-    currentImg = img;
-    console.log('222222222 img is load this jsut for console');
-    return wait(2);
-  })
-  .then(img => {
-    currentImg.style.display = 'none';
-    console.log('second image deletedddddd');
-  })
-  .catch(err =>
-    console.error(`${err} sabb tatty hai error catch wala on image finding `),
-  );
+// createImage('img/img-1.jpg')
+//   .then(img => {
+//     currentImg = img;
+//     console.log('img is loaded this jsut for console');
+//     return wait(2);
+//   })
+//   .then(() => {
+//     currentImg.style.display = 'none';
+//     console.log('firsttttt image deleted');
+//     return createImage('img/img-2.jpg');
+//   })
+//   .then(img => {
+//     currentImg = img;
+//     console.log('222222222 img is load this jsut for console');
+//     return wait(2);
+//   })
+//   .then(img => {
+//     currentImg.style.display = 'none';
+//     console.log('second image deletedddddd');
+//   })
+//   .catch(err =>
+//     console.error(`${err} sabb tatty hai error catch wala on image finding `),
+//   );
 //
 //
 //
@@ -1736,4 +1736,138 @@ createImage('img/img-1.jpg')
 // you will fetch everything from so many paid apis, but ensuring that you can run them and scale them should be multiply into 1 million thatst it keep going
 //
 //
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
+
+// const getPosition = function () {
+//   return new Promise(function (resolve, reject) {
+//     navigator.geolocation.getCurrentPosition(resolve, reject);
+//   });
+// };
+// getPosition().then(pos => console.log(pos));
+// //
+// //
+// const whereAmI = async function () {
+//   //
+//   //geo location
+//   const pos = await getPosition();
+//   const { latitude: lat, longitude: lng } = pos.coords;
+
+//   // geo coding
+//   const resGeo = await fetch(
+//     `https//:api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
+//   );
+//   const dataGeo = await resGeo.json();
+//   console.log(dataGeo);
+//   //
+//   //
+//   // country data
+//   const res = await fetch(
+//     `https://restcountries.com/rest/v2/name/${dataGeo.countryCode}`,
+//   );
+//   const data = await res.json();
+//   console.log(data);
+//   renderCountry(data[0]);
+// };
+// whereAmI();
+// console.log('FIRST');
+
+///
 //
+
+//
+// const getPosition = function () {
+//   return new Promise(function (resolve, reject) {
+//     navigator.geolocation.getPosition(
+//       position => resolve(position),
+//       err => {
+//         console.error(`${err}, also extra text`);
+//         reject(err);
+//       },
+//     );
+//   });
+// };
+
+//now having understood that the call back is the result which we finally resolve,
+// so you can just call resolve on the response so directly have access
+//
+//
+//
+
+//
+//
+// adding on previous coding challenge
+//
+//
+// const whereAmI = function () {
+//   getPosition()
+//     .then(position => {
+//       const { latitude: lat, longitude: lng } = position.coords;
+
+//       return fetch(`"https://api.3geonames.org/${lat},${lng}.json"`);
+//     })
+//     .then(res => {
+//       if (!res.ok) throw new Error(`Problem with geocoding ${res.status}`);
+//       return res.json();
+//     })
+//     .then(data => {
+//       console.log(data);
+//       console.log(`You are in ${data.city}, ${data.country}`);
+
+//       return fetch(
+//         `https://countries-api.davegarvey.workers.dev/${data.name}/random`,
+//       );
+//     })
+//     .then(res => {
+//       if (!res.ok) throw new Error(`Country not found (${res.status})`);
+
+//       return res.json();
+//     })
+//     .then(data => renderCountry(data[0]))
+//     .catch(err => console.error(`${err.message} 💥`));
+// };
+
+//
+//
+//
+// lecture 275 starting
+//
+//
+const btn = document.querySelector('.btn-country');
+const countriesContainer = document.querySelector('.countries');
+
+const getPosition = function () {
+  return new Promise(function (resolve, reject) {
+    navigator.geolocation.getCurrentPosition(resolve, reject);
+  });
+};
+getPosition().then(pos => console.log(pos));
+//
+//
+const whereAmI = async function () {
+  //
+  //geo location
+  const pos = await getPosition();
+  const { latitude: lat, longitude: lng } = pos.coords;
+
+  // geo coding
+  const resGeo = await fetch(
+    `https//:api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
+  );
+  const dataGeo = await resGeo.json();
+  console.log(dataGeo);
+  //
+  //
+  // country data
+  const res = await fetch(
+    `https://restcountries.com/rest/v2/name/${dataGeo.countryCode}`,
+  );
+  const data = await res.json();
+  console.log(data);
+  renderCountry(data[0]);
+};
+whereAmI();
+console.log('FIRST');
+
+btn.addEventListener('click', whereAmI);
+// whereAmI(52.508, 13.381);
