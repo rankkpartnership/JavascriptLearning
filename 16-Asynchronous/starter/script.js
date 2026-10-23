@@ -1833,65 +1833,64 @@ GOOD LUCK 😀
 // lecture 276  starting
 //
 //
-const btn = document.querySelector('.btn-country');
-const countriesContainer = document.querySelector('.countries');
+// const btn = document.querySelector('.btn-country');
+// const countriesContainer = document.querySelector('.countries');
 
-const getPosition = function () {
-  return new Promise(function (resolve, reject) {
-    navigator.geolocation.getCurrentPosition(resolve, reject);
-  });
-};
-getPosition().then(pos => console.log(pos));
+// const getPosition = function () {
+//   return new Promise(function (resolve, reject) {
+//     navigator.geolocation.getCurrentPosition(resolve, reject);
+//   });
+// };
+// getPosition().then(pos => console.log(pos));
 //
 //
-const whereAmI = async function () {
-  //
-  //
-  try {
-    //geo location
-    const pos = await getPosition();
-    const { latitude: lat, longitude: lng } = pos.coords;
-    console.log(lat, lng);
-    if (!pos.coords) throw new Error('Problem getting position data');
+// const whereAmI = async function () {
+//   //
+//   //
+//   try {
+//     //geo location
+//     const pos = await getPosition();
+//     const { latitude: lat, longitude: lng } = pos.coords;
+//     console.log(lat, lng);
+//     if (!pos.coords) throw new Error('Problem getting position data');
 
-    // geo coding
-    const resGeo = await fetch(
-      `https//:api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
-    );
-    if (!resGeo.ok) throw new Error('Problem getting GeoLocation data');
+//     // geo coding
+//     const resGeo = await fetch(
+//       `https//:api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
+//     );
+//     if (!resGeo.ok) throw new Error('Problem getting GeoLocation data');
 
-    const dataGeo = await resGeo.json();
-    //console.log(dataGeo);
-    //
-    //
-    // country data
-    const res = await fetch(
-      `https://restcountries.com/rest/v2/name/${dataGeo.countryCode}`,
-    );
-    if (!res.ok) throw new Error('Problem getting COUNTRY REST COUNTRIES data');
-    const data = await res.json();
-    // console.log(data);
-    renderCountry(data[0]);
+//     const dataGeo = await resGeo.json();
+//     //console.log(dataGeo);
+//     //
+//     //
+//     // country data
+//     const res = await fetch(
+//       `https://restcountries.com/rest/v2/name/${dataGeo.countryCode}`,
+//     );
+//     if (!res.ok) throw new Error('Problem getting COUNTRY REST COUNTRIES data');
+//     const data = await res.json();
+//     // console.log(data);
+//     renderCountry(data[0]);
 
-    return `You are in ${dataGeo.city} nahi ho load nahi kiya ${dataGeo.countryCode}`;
-    //
-  } catch (err) {
-    console.error(`${err.message} yello patti bc`);
-    renderError(`country data wala loop wala may fuck up error ${err.message}`);
-    //
-    // reject promise returned from async function
-    throw err;
-  }
-};
-//
-//
-
-btn.addEventListener('click', whereAmI);
-//
+//     return `You are in ${dataGeo.city} nahi ho load nahi kiya ${dataGeo.countryCode}`;
+//     //
+//   } catch (err) {
+//     console.error(`${err.message} yello patti bc`);
+//     renderError(`country data wala loop wala may fuck up error ${err.message}`);
+//     //
+//     // reject promise returned from async function
+//     throw err;
+//   }
+// };
 //
 //
 
-console.log('1: Will get location');
+//
+//
+//
+
+// console.log('1: Will get location');
 // const city = whereAmI();
 // console.log(city);
 //
@@ -1903,15 +1902,15 @@ console.log('1: Will get location');
 //   )
 //   .finally(() => console.log('3:Finished getting location'));
 
-(async function () {
-  try {
-    const city = await whereAmI();
-    console.log(city);
-  } catch (err) {
-    console.error(`${err.message} iffy function error`);
-  }
-  console.log('3:Finished getting location');
-})();
+// (async function () {
+//   try {
+//     const city = await whereAmI();
+//     console.log(city);
+//   } catch (err) {
+//     console.error(`${err.message} iffy function error`);
+//   }
+//   console.log('3:Finished getting location');
+// })();
 // whereAmI(52.508, 13.381);
 //
 //
@@ -1935,3 +1934,73 @@ console.log('1: Will get location');
 //
 // lect 277 starting
 //
+//
+// selectors
+const btn = document.querySelector('.btn-country');
+const countriesContainer = document.querySelector('.countries');
+//
+//
+// get3countries function
+const get3Countries = async function (c1, c2, c3) {
+  try {
+    // const data1 = await getJSON(
+    //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c1}`,
+    // );
+    // console.log(data1.drinks[1].strDrink);
+    // const data2 = await getJSON(
+    //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c2}`,
+    // );
+    // console.log(data2.drinks[1].strGlass);
+    // const data3 = await getJSON(
+    //   `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c3}`,
+    // );
+    // console.log(data3.drinks[1].strIngredient1);
+    //
+    //
+    // now you have. so many promises above so we run them in parallel using promise combinator
+    // there are 3 types of combinators one if PromiseALL
+    //
+    const data = await Promise.all([
+      getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c1}`),
+      getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c2}`),
+      getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${c3}`),
+    ]);
+    console.log(data);
+    console.log(data.map(d => console.log(d)));
+  } catch (err) {
+    console.error(`${err.message} catch block error`);
+  }
+};
+
+//
+// get position function
+const getPosition = function () {
+  return new Promise(function (resolve, reject) {
+    navigator.geolocation.getCurrentPosition(resolve, reject);
+  });
+};
+getPosition().then(pos => console.log(pos));
+//
+btn.addEventListener('click', get3Countries);
+//
+//
+
+// get JSON encapsulates fetching a url and saving response and doing json method on response
+const getJSON = function (url, errorMsg = 'Something went wrong') {
+  return fetch(url).then(response => {
+    if (!response.ok) throw new Error(`${errorMsg} (${response.status})`);
+
+    return response.json();
+  });
+};
+//
+// testing running it
+get3Countries('martini', 'beer', 'margarita');
+//
+//
+//
+// put together a test api to play around with getting and sending data
+// letc 277 fully complete, worth the hardwork
+// break again
+// hall of fame baby
+// lect 277 complete
