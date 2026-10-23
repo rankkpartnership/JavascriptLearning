@@ -1830,7 +1830,7 @@ GOOD LUCK 😀
 //
 //
 //
-// lecture 275 starting
+// lecture 276  starting
 //
 //
 const btn = document.querySelector('.btn-country');
@@ -1846,28 +1846,49 @@ getPosition().then(pos => console.log(pos));
 //
 const whereAmI = async function () {
   //
-  //geo location
-  const pos = await getPosition();
-  const { latitude: lat, longitude: lng } = pos.coords;
+  //
+  try {
+    //geo location
+    const pos = await getPosition();
+    const { latitude: lat, longitude: lng } = pos.coords;
+    console.log(lat, lng);
+    if (!pos.ok) throw new Error('Problem getting position data');
 
-  // geo coding
-  const resGeo = await fetch(
-    `https//:api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
-  );
-  const dataGeo = await resGeo.json();
-  console.log(dataGeo);
-  //
-  //
-  // country data
-  const res = await fetch(
-    `https://restcountries.com/rest/v2/name/${dataGeo.countryCode}`,
-  );
-  const data = await res.json();
-  console.log(data);
-  renderCountry(data[0]);
+    // geo coding
+    const resGeo = await fetch(
+      `https//:api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
+    );
+    if (!resGeo.ok) throw new Error('Problem getting GeoLocation data');
+
+    const dataGeo = await resGeo.json();
+    console.log(dataGeo);
+    //
+    //
+    // country data
+    const res = await fetch(
+      `https://restcountries.com/rest/v2/name/${dataGeo.countryCode}`,
+    );
+    if (!res.ok) throw new Error('Problem getting COUNTRY REST COUNTRIES data');
+    const data = await res.json();
+    console.log(data);
+    renderCountry(data[0]);
+    //
+  } catch (err) {
+    console.error(`${err.message} yello patti bc`);
+    renderError(`country data wala loop wala may fuck up error ${err.message}`);
+  }
 };
 whereAmI();
 console.log('FIRST');
 
 btn.addEventListener('click', whereAmI);
 // whereAmI(52.508, 13.381);
+//
+//
+// try {
+//   let y = 1;
+//   const x = 2;
+//   x = 3;
+// } catch (err) {
+//   console.error(`${err.message} error pakta yellow texxt`);
+// }
