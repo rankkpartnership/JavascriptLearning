@@ -1852,7 +1852,7 @@ const whereAmI = async function () {
     const pos = await getPosition();
     const { latitude: lat, longitude: lng } = pos.coords;
     console.log(lat, lng);
-    if (!pos.ok) throw new Error('Problem getting position data');
+    if (!pos.coords) throw new Error('Problem getting position data');
 
     // geo coding
     const resGeo = await fetch(
@@ -1861,7 +1861,7 @@ const whereAmI = async function () {
     if (!resGeo.ok) throw new Error('Problem getting GeoLocation data');
 
     const dataGeo = await resGeo.json();
-    console.log(dataGeo);
+    //console.log(dataGeo);
     //
     //
     // country data
@@ -1870,18 +1870,48 @@ const whereAmI = async function () {
     );
     if (!res.ok) throw new Error('Problem getting COUNTRY REST COUNTRIES data');
     const data = await res.json();
-    console.log(data);
+    // console.log(data);
     renderCountry(data[0]);
+
+    return `You are in ${dataGeo.city} nahi ho load nahi kiya ${dataGeo.countryCode}`;
     //
   } catch (err) {
     console.error(`${err.message} yello patti bc`);
     renderError(`country data wala loop wala may fuck up error ${err.message}`);
+    //
+    // reject promise returned from async function
+    throw err;
   }
 };
-whereAmI();
-console.log('FIRST');
+//
+//
 
 btn.addEventListener('click', whereAmI);
+//
+//
+//
+
+console.log('1: Will get location');
+// const city = whereAmI();
+// console.log(city);
+//
+// whereAmI()
+//   .then(city => console.log(`2: ${city})`))
+//   .catch(
+//     err =>
+//       `2 : ${err.message} city level extration may error with error message`,
+//   )
+//   .finally(() => console.log('3:Finished getting location'));
+
+(async function () {
+  try {
+    const city = await whereAmI();
+    console.log(city);
+  } catch (err) {
+    console.error(`${err.message} iffy function error`);
+  }
+  console.log('3:Finished getting location');
+})();
 // whereAmI(52.508, 13.381);
 //
 //
@@ -1892,3 +1922,13 @@ btn.addEventListener('click', whereAmI);
 // } catch (err) {
 //   console.error(`${err.message} error pakta yellow texxt`);
 // }
+//
+//
+// lect 276 coding copying for lack of internet and api search, cause hotel internet is not allowing api to work cause i think it is sending a masked ip
+// so learning to type the code, and
+//
+// lect 276 coding part completed also, learning how to use only try catch and await efficiently to ensure receiving data and catching it in the correct format, therefore need to understand destructuring of elements classes and objects
+// pay attention
+// keep going bro
+// you can be the greatest
+//
