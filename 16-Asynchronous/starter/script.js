@@ -2009,3 +2009,57 @@ get3Countries('martini', 'beer', 'margarita');
 // prepared for lecture 278, penultimate
 //
 // lect 278 starting
+//
+(async function () {
+  const res = await Promise.race([
+    getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=martini`),
+    getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=beer`),
+    getJSON(
+      `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita`,
+    ),
+  ]);
+  console.log(res[0]);
+})();
+
+const timeout = function (sec) {
+  return new Promise(function (_, reject) {
+    setTimeout(function () {
+      reject(new Error(`Request took too long ${Error.message}`));
+    }, sec * 5000);
+  });
+};
+Promise.race([
+  getJSON(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=martini`),
+  timeout(1),
+])
+  .then(res => console.log(res[0]))
+  .catch(err => console.error(`${err}`));
+//
+//
+// there are combinators, we can use a combinator like allsettled which returns all promises
+// in an array
+//
+//allsettledpromise
+Promise.allSettled([
+  Promise.resolve('success'),
+  Promise.reject('error aa gaya re'),
+  Promise.resolve('anothda secsess ho gya re pandu'),
+]).then(res => console.log(res));
+//
+//
+//
+//
+// promise.any
+// a lot like race but it returns the first succuess, and ignores all the rejections
+// latest shizz
+Promise.any([
+  Promise.resolve('success'),
+  Promise.reject('error aa gaya re'),
+  Promise.resolve('anothda secsess ho gya re pandu'),
+]).then(res => console.log(res));
+//
+//
+// let 278 completed
+// keep going baby
+// all you can do, one step at a time
+//
