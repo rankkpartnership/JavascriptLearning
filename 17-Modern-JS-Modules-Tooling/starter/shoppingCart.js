@@ -30,3 +30,8 @@ export default function (product, quantity) {
     `${quantity} quantitttttty & ${product} prooooduuuuuuct added to cart `,
   );
 }
+//
+//
+//
+// lecture 286 starting
+//
