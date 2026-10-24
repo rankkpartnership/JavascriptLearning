@@ -32,3 +32,7 @@ console.log(getLast);
 
 const getLast2 = await getLastPost();
 console.log(getLast2);
+//
+//
+// lect 286 completed
+//
