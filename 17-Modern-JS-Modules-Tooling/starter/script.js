@@ -80,9 +80,28 @@ console.log(shoppingCart2);
 //
 // keep going lect 287 coming up
 //
-// learning common JS is super pimp
-// so export is a keyword which returns an object in commonJS
 //
 // keep going bro
 //
+//
+// learning common JS is super pimp
+// so export is a keyword which returns an object in commonJS
+//
+// EXPORT
+export.addtoCart = function(product, quantity) {
+    cart.push({ product, quantity });
+    console.log(
+      `${quantity} quantitttttty & ${product} prooooduuuuuuct added to cart, but also we want to see more of the data access that has been downloaded  `,
+    );
+  };
+//
+// IMPORT uses .require() function uska use karne ko
+//
+// IMPORT
+const {addToCart} = require('./shoppingCart.js');
+// 
+// lect 287 completed
+// keep going buddy one step at a time
+//
+// lect 288 starting
 //
