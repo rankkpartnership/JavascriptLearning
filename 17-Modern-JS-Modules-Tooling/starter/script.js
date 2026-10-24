@@ -80,3 +80,9 @@ console.log(shoppingCart2);
 //
 // keep going lect 287 coming up
 //
+// learning common JS is super pimp
+// so export is a keyword which returns an object in commonJS
+//
+// keep going bro
+//
+//
