@@ -105,3 +105,46 @@ console.log(shoppingCart2);
 //
 // lect 288 starting
 //
+// The default interactive shell is now zsh.
+// To update your account to use zsh, please run `chsh -s /bin/zsh`.
+// For more details, please visit https://support.apple.com/kb/HT208050.
+// Abhisheks-MacBook-Pro:JavaScript-Course abhishek$ ls
+// 01-Fundamentals-Part-1          08-Behind-the-Scenes            15-Mapty
+// 02-Fundamentals-Part-2          09-Data-Structures-Operators    16-Asynchronous
+// 03-Developer-Skills             10-Functions                    17-Modern-JS-Modules-Tooling
+// 04-HTML-CSS                     11-Arrays-Bankist               18-forkify
+// 05-Guess-My-Number              12-Numbers-Dates-Timers-Bankist CHEM HTML
+// 06-Modal                        13-Advanced-DOM-Bankist         README.md
+// 07-Pig-Game                     14-OOP                          course-material-v2
+// Abhisheks-MacBook-Pro:JavaScript-Course abhishek$ cd 17-Modern-JS-Modules-Tooling/
+// Abhisheks-MacBook-Pro:17-Modern-JS-Modules-Tooling abhishek$ ls
+// final   starter
+// Abhisheks-MacBook-Pro:17-Modern-JS-Modules-Tooling abhishek$ cd starter
+// Abhisheks-MacBook-Pro:starter abhishek$ ls
+// TEST1           clean.js        index.html      script.js       shoppingCart.js
+// Abhisheks-MacBook-Pro:starter abhishek$ cd TEST1/
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ ls
+// index.html      script.js
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ touch mapTy.js Bankist.js
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ ls
+// Bankist.js      index.html      mapTy.js        script.js
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ rm Bankist.js
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ ls
+// index.html      mapTy.js        script.js
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ mv mapTy.js ../
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ ls
+// index.html      script.js
+// Abhisheks-MacBook-Pro:TEST1 abhishek$ cd ..
+// Abhisheks-MacBook-Pro:starter abhishek$ ls
+// TEST1           clean.js        index.html      mapTy.js        script.js       shoppingCart.js
+// Abhisheks-MacBook-Pro:starter abhishek$ rmdi
+
+// key words for commonJS - cd , cd .. , ls , rm , touch , mkdir , mv , rmdir, - flat , using terminal
+//
+// good learning bro
+// keep going
+// first NPM lesson
+// you got this
+// bigMO
+//
+// lect 289 starting
