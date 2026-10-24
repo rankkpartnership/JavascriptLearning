@@ -36,3 +36,47 @@ console.log(getLast2);
 //
 // lect 286 completed
 //
+//
+// iffy function gandu again
+// now declaring this as a functional declration
+//
+
+// const shoppingcart3 = function(position){
+//     await fetch(`https://jsonplaceholder.typicode.com/posts[s://]`)
+
+// }
+const shoppingCart2 = (function () {
+  const cart = [];
+  const shippingCost = 10;
+  const totalPrice = 273;
+  const totalQuantity = 23;
+
+  const addToCart = function (product, quantity) {
+    cart.push({ product, quantity });
+    console.log(
+      `${quantity} quantitttttty & ${product} prooooduuuuuuct added to cart, but also we want to see more of the data access that has been downloaded  `,
+    );
+  };
+  const orderStock = function (product, quantity) {
+    cart.push({ product, quantity });
+    console.log(
+      `${quantity}  ${product} ordered from supplier yeh bhi dekho bc `,
+    );
+  };
+  return {
+    addToCart,
+    cart,
+    totalPrice,
+    totalQuantity,
+  };
+})();
+shoppingCart2.addToCart('apple', 2);
+//
+shoppingCart2.addToCart('banana', 7);
+console.log(shoppingCart2);
+//
+//
+// lect 286 completed
+//
+// keep going lect 287 coming up
+//
