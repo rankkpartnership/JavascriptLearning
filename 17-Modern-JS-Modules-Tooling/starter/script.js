@@ -151,7 +151,8 @@ console.log(shoppingCart2);
 //
 // lect 289 starting
 //
-import cloneDeep from './node_modules/lodash-es/cloneDeep.js';
+// import cloneDeep from './node_modules/lodash-es/cloneDeep.js';
+import cloneDeep from 'lodash-es';
 const state = {
   cart: [
     { product: pizza, quantity: 11 },
@@ -192,3 +193,10 @@ console.log(stateDeepClone);
 //
 //
 // lect 290 fucking parcels
+//
+//
+console.log('behendchod live server bana diya');
+//
+if (module.hot) {
+  module.hot.accept('module hot accepted ka string');
+}
