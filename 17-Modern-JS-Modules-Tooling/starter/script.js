@@ -22,18 +22,18 @@ console.log(cart);
 // console.log('something here execution blocking');
 //
 //
-const getLastPost = async function () {
-  const res = await fetch('https://jsonplaceholder.typicode.com/posts');
-  const data = await res.json();
-  console.log(data);
-  //
-  return { title: data.at(-1).title, text: data.at(-1).body };
-};
-const getLast = getLastPost();
-console.log(getLast);
+// const getLastPost = async function () {
+//   const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+//   const data = await res.json();
+//   console.log(data);
+//   //
+//   return { title: data.at(-1).title, text: data.at(-1).body };
+// };
+// const getLast = getLastPost();
+// console.log(getLast);
 
-const getLast2 = await getLastPost();
-console.log(getLast2);
+// const getLast2 = await getLastPost();
+// console.log(getLast2);
 //
 //
 // lect 286 completed
