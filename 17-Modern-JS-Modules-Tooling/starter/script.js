@@ -150,3 +150,25 @@ console.log(shoppingCart2);
 // bigMO
 //
 // lect 289 starting
+//
+import cloneDeep from './node_modules/lodash-es/cloneDeep.js';
+const state = {
+  cart: [
+    { product: pizza, quantity: 11 },
+    { product: bread, quantity: 9 },
+  ],
+  user: { loggedIn: true },
+};
+const stateClone = Object.assign({}, state);
+const stateDeepClone = cloneDeep(state);
+state.user.loggedIn = false;
+console.log(stateClone);
+//
+console.log(stateDeepClone);
+//
+// we understood how to use npm to make json file and get node modules but we should
+// NEVER include it in our file library cause we can always download it from anywhere
+// samaj ja launde
+// but you got to make sure you got working file on board
+//
+// lect 290 startubg
