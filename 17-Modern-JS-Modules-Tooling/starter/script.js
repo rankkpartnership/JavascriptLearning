@@ -172,3 +172,23 @@ console.log(stateDeepClone);
 // but you got to make sure you got working file on board
 //
 // lect 290 startubg
+//
+// aur behenchod abb more lode lagge cause,
+// now we are downloading developper dependencies and then we use npm to manage it
+// and the way we manage it is using a bit of javascript but also learning basics of command line
+// so now since using npm we downloaded parcel but only locally and not globally
+// there are two opetions for us to use pracel npx or npm scripts
+// understand both bhosidike, gana bajana hai toh tongue twister seekhna padta hai,
+// shayar bane ke liya kayar banna chodna padta hai
+// keep going bro
+// learning parcel to load scripts together to share live states in different files is pimp
+// cause thats how users retain data and we dont let our code break
+// also new chutiyap called hot, which is like an await of a return and we can have it refresh like
+// a mini js block on the page
+// like keeping a user logged in while refresh
+// naya gand masti but you got to learn the language to become the shakespeare of creating rankk
+// just you man,
+// one last fight
+//
+//
+// lect 290 fucking parcels
