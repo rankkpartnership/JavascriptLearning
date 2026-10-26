@@ -10,9 +10,9 @@ console.log('importing module');
 // console.log(shoppingCart.totalPrice);
 
 import addToCart, { cart } from './shoppingCart.js';
-// addToCart('pizza', 2);
-addToCart('salmon', 5);
-addToCart('eggs', 7);
+addToCart('pizza', 11);
+// addToCart('salmon', 5);
+addToCart('bread', 9);
 console.log(cart);
 //
 //
@@ -72,9 +72,9 @@ const shoppingCart2 = (function () {
     totalQuantity,
   };
 })();
-shoppingCart2.addToCart('apple', 2);
+shoppingCart2.addToCart('pizza', 11);
 //
-shoppingCart2.addToCart('banana', 7);
+shoppingCart2.addToCart('bread', 9);
 console.log(shoppingCart2);
 //
 //
@@ -155,14 +155,14 @@ console.log(shoppingCart2);
 import cloneDeep from 'lodash-es';
 const state = {
   cart: [
-    { product: pizza, quantity: 11 },
-    { product: bread, quantity: 9 },
+    { product: 'pizza', quantity: 11 },
+    { product: 'bread', quantity: 9 },
   ],
   user: { loggedIn: true },
 };
 const stateClone = Object.assign({}, state);
 const stateDeepClone = cloneDeep(state);
-state.user.loggedIn = false;
+state.user.loggedIn = true;
 console.log(stateClone);
 //
 console.log(stateDeepClone);

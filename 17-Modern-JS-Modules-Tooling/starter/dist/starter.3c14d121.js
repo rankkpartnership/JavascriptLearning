@@ -803,9 +803,9 @@ var _lodashEsDefault = parcelHelpers.interopDefault(_lodashEs);
 //
 // importing module
 console.log('importing module');
-// addToCart('pizza', 2);
-(0, _shoppingCartJsDefault.default)('salmon', 5);
-(0, _shoppingCartJsDefault.default)('eggs', 7);
+(0, _shoppingCartJsDefault.default)('pizza', 11);
+// addToCart('salmon', 5);
+(0, _shoppingCartJsDefault.default)('bread', 9);
 console.log((0, _shoppingCartJs.cart));
 //
 //
@@ -863,18 +863,18 @@ const shoppingCart2 = function() {
         totalQuantity
     };
 }();
-shoppingCart2.addToCart('apple', 2);
+shoppingCart2.addToCart('pizza', 11);
 //
-shoppingCart2.addToCart('banana', 7);
+shoppingCart2.addToCart('bread', 9);
 console.log(shoppingCart2);
 const state = {
     cart: [
         {
-            product: pizza,
+            product: 'pizza',
             quantity: 11
         },
         {
-            product: bread,
+            product: 'bread',
             quantity: 9
         }
     ],
@@ -884,7 +884,7 @@ const state = {
 };
 const stateClone = Object.assign({}, state);
 const stateDeepClone = (0, _lodashEsDefault.default)(state);
-state.user.loggedIn = false;
+state.user.loggedIn = true;
 console.log(stateClone);
 //
 console.log(stateDeepClone);
