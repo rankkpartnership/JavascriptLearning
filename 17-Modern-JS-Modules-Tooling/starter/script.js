@@ -9,10 +9,10 @@ console.log('importing module');
 // shoppingCart.addToCart('bread', 5);
 // console.log(shoppingCart.totalPrice);
 
-import add, { cart } from './shoppingCart.js';
-add('pizza', 2);
-add('salmon', 5);
-add('eggs', 7);
+import addToCart, { cart } from './shoppingCart.js';
+// addToCart('pizza', 2);
+addToCart('salmon', 5);
+addToCart('eggs', 7);
 console.log(cart);
 //
 //
