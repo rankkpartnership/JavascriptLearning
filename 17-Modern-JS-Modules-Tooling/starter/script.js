@@ -200,3 +200,12 @@ console.log('behendchod live server bana diya');
 if (module.hot) {
   module.hot.accept('module hot accepted ka string');
 }
+//
+//
+//
+console.log('behenchod live build kar liya parcel ko');
+//
+//
+//
+// lect 290 completed fully with module hot and module hot accept
+//
