@@ -209,3 +209,25 @@ console.log('behenchod live build kar liya parcel ko');
 //
 // lect 290 completed fully with module hot and module hot accept
 //
+//
+// lect 291 coding copying
+// learning two things
+// it transpiles our code
+// parcel uses babel and does a lot of transpiling for us
+// but we need to be able to add lot of broad overview is that babel changes syntax to get it for old javascript syntax
+// but we have babel which uses modules and different level of changes
+// like experimental
+// or how classes works
+// but array ka full list or should we just import only that we need
+// or should we import the full shizz
+// toh remember babel does the converting but still there are some mid level problems
+// syntax change karta hai but kuch naya implementation nahi karta hoga
+// jaise promises
+// ya array ka find function
+// that is why we have to keep updating our import list so that our code does not break
+// remember what market share you are taking into account for handling all this shizz
+// but we use different additions to add these important things to enable us to transpile our entire code
+// so shit like this ..
+//
+//
+//
