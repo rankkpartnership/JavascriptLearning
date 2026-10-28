@@ -1,4 +1,4 @@
-'use strict';
+// 'use strict';
 //
 
 //
@@ -228,6 +228,42 @@ console.log('behenchod live build kar liya parcel ko');
 // remember what market share you are taking into account for handling all this shizz
 // but we use different additions to add these important things to enable us to transpile our entire code
 // so shit like this ..
+//
+//
+//
+class Person {
+  greeting = 'Hey';
+  construction(name) {
+    this.name = name;
+    console.log(`${this.name} and greeting bhi benchod ${this.greeting}`);
+  }
+}
+const prasad = new Person('Prasad');
+//
+console.log('Prasad' ?? Null);
+//
+console.log(cart.find(el => el.quantity >= 2));
+// even promise is not transpiled by babel therfore we have to import another library
+Promise.resolve('Test').then(x => console.log(x));
+//
+// import 'core-js/stable/array/find';
+// import 'core-js/stable/promise'
+import 'core-js/stable';
+//
+//
+//
+//
+// but to really conver it backto  old shizz you call it polifilling
+// so we import this shizz to do polifilling
+// and remember shit like this will keep updating
+import 'regenerator-runtime/runtime';
+//
+// lect 291 completed understood babel and polifilling and transpiling
+// it is a repeat mechanism
+// muscle memory keep going buddy
+// you can be the greatest
+// you can be the best
+// lect 292 starting
 //
 //
 //
