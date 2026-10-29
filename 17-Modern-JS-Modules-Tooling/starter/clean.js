@@ -87,3 +87,8 @@ logBigExpenses(50);
 //
 // declarative coding
 // no if else
+
+//
+//
+// lect 294 starting
+//
