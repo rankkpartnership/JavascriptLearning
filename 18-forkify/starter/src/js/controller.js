@@ -11,4 +11,5 @@ const timeout = function (s) {
 // https://forkify-api.herokuapp.com/v2
 
 ///////////////////////////////////////
+console.log('lecture 300 starting with live server');
 // lect 300 starting
