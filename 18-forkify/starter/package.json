@@ -17,7 +17,8 @@
     "@parcel/watcher@2.6.0": true,
     "@swc/core@1.16.20": true,
     "lmdb@2.8.5": true,
-    "msgpackr-extract@3.0.4": true
+    "msgpackr-extract@3.0.4": true,
+    "fsevents@2.3.3": true
   },
   "devDependencies": {
     "@parcel/transformer-sass": "^2.16.4"
