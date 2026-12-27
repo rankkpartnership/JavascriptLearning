@@ -1,14 +1,14 @@
-'use strict';
+"use strict";
 //
 const budget = Object.freeze([
-  { value: 250, description: 'Sold old TV 📺', user: 'jonas' },
-  { value: -45, description: 'Groceries 🥑', user: 'jonas' },
-  { value: 3500, description: 'Monthly salary 👩‍💻', user: 'jonas' },
-  { value: 300, description: 'Freelancing 👩‍💻', user: 'jonas' },
-  { value: -1100, description: 'New iPhone 📱', user: 'jonas' },
-  { value: -20, description: 'Candy 🍭', user: 'matilda' },
-  { value: -125, description: 'Toys 🚂', user: 'matilda' },
-  { value: -1800, description: 'New Laptop 💻', user: 'jonas' },
+  { value: 250, description: "Sold old TV 📺", user: "jonas" },
+  { value: -45, description: "Groceries 🥑", user: "jonas" },
+  { value: 3500, description: "Monthly salary 👩‍💻", user: "jonas" },
+  { value: 300, description: "Freelancing 👩‍💻", user: "jonas" },
+  { value: -1100, description: "New iPhone 📱", user: "jonas" },
+  { value: -20, description: "Candy 🍭", user: "matilda" },
+  { value: -125, description: "Toys 🚂", user: "matilda" },
+  { value: -1800, description: "New Laptop 💻", user: "jonas" },
 ]);
 
 const spendingLimits = Object.freeze({
@@ -27,7 +27,7 @@ const addExpense = function (
   limits,
   value,
   description,
-  user = 'jonas',
+  user = "jonas",
 ) {
   // if (!user) user = 'jonas';
   // cause you can add a default parameter in the parameter ka jagah only
@@ -55,22 +55,22 @@ const addExpense = function (
 
 //
 //
-const addNewBudget1 = addExpense(budget, spendingLimits, 10, 'Pizza 🍕');
+const addNewBudget1 = addExpense(budget, spendingLimits, 10, "Pizza 🍕");
 console.log(addNewBudget1);
 const addNewBudget2 = addExpense(
   addNewBudget1,
   spendingLimits,
   100,
-  'Going to movies 🍿',
-  'Matilda',
+  "Going to movies 🍿",
+  "Matilda",
 );
 console.log(addNewBudget2);
 const addNewBudget3 = addExpense(
   addNewBudget2,
   spendingLimits,
   200,
-  'Stuff',
-  'Jay',
+  "Stuff",
+  "Jay",
 );
 // console.log(budget);
 //
@@ -81,9 +81,9 @@ const addNewBudget3 = addExpense(
 //
 // pure function below
 const checkExpenses = (state, limits) =>
-  state.map(entry =>
+  state.map((entry) =>
     entry.value < -getLimit(limits, entry.user)
-      ? { ...entry, flag: 'limit' }
+      ? { ...entry, flag: "limit" }
       : entry,
   );
 
@@ -103,9 +103,9 @@ console.log(finalBudget);
 
 const logBigExpenses = function (state, bigLimit) {
   const bigExpenses = state
-    .filter(entry => entry.value <= bigLimit)
-    .map(entry => entry.description.slice(-2))
-    .join(' / ');
+    .filter((entry) => entry.value <= bigLimit)
+    .map((entry) => entry.description.slice(-2))
+    .join(" / ");
   // .reduce((str, cur) => `${str} / ${cur.description.slice(-2)} , `, '');
   console.log(bigExpenses);
   // let output = '';
@@ -142,8 +142,11 @@ logBigExpenses(finalBudget, 500);
 // cleaned code remembered arrays
 // completed section
 // just for kicks
-console.log('lecture 295 completed');
+console.log("lecture 295 completed");
 //
 // RANKK Github claude AI login all compeleted
 // Start setting up AI Power and integrating it all together
 // All the best budy
+// removed old prasad repositary too
+// fuck it is all about to start now
+//
