@@ -1,24 +1,19 @@
 import { async } from 'regenerator-runtime';
-
+import { API_URL } from './config';
+import { getJSON } from './helpers';
+//
 //
 export const state = {
   recipe: {},
+  search: {
+    query: '',
+    results: [],
+  },
 };
 export const loadRecipe = async function (id) {
   try {
-    const res = await fetch(
-      `https://forkify-api.jonas.io/api/v2/recipes/${id}`,
-      // 'https://forkify-api.jonas.io/api/v2/recipes/664c8f193e7aa067e94e8476',
-      // 'https://forkify-api.jonas.io/api/v2/recipes/:"664c8f193e7aa067e94e8476"',
+    const data = await getJSON(`${API_URL}${id}`);
 
-      // 'https://forkify-api.jonas.io/api/v2/recipes?search=pizza',
-      // - 664c8f193e7aa067e94e8906 664c8f193e7aa067e94e8673 664c8f193e7aa067e94e8476
-    );
-    const data = await res.json();
-    console.log(res, data);
-    //
-    // if (!res.okay) {
-    //   throw new Error(`${data.message} throwing error in try${res.status}`);
     // }
     //
     const { recipe } = data.data;
@@ -32,9 +27,31 @@ export const loadRecipe = async function (id) {
       cookingTime: recipe.cooking_time,
       ingredients: recipe.ingredients,
     };
-    console.log(state.recipe);
+    // console.log(state.recipe);
     //
   } catch (err) {
-    alert(err);
+    console.error(`${err} catching error catch wala `);
+    throw err;
   }
 };
+//
+//
+export const loadSearchResults = async function (query) {
+  try {
+    state.search.query = query;
+    const data = await getJSON(`${API_URL}?search=${query}'`);
+    console.log(data);
+    state.search.results = data.data.recipes.map(rec => {
+      return {
+        id: rec.id,
+        title: rec.title,
+        publisher: rec.publisher,
+        image: rec.image_url,
+      };
+    });
+  } catch (err) {
+    console.error(`${err} catching error catch wala `);
+    throw err;
+  }
+};
+// loadSearchResults();
