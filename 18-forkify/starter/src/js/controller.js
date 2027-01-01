@@ -1,9 +1,9 @@
 // all imports
 // importing model file ka sab kuch cause import and export ka live connection hota hai
 import * as model from "./model.js";
-import RecipeView from "./views/recipeView.js";
-import SearchView from "./views/searchView.js";
-import ResultsView from "/views/resultsView.js";
+import recipeView from "./views/recipeView.js";
+import searchView from "./views/searchView.js";
+import resultsView from "/views/resultsView.js";
 //
 import "core-js/stable";
 import "regenerator-runtime/runtime";
@@ -20,17 +20,17 @@ const controlRecipes = async function () {
     //
     // guard clause if id doesnt exist to return
     if (!id) return;
-    RecipeView.renderSpinner();
+    recipeView.renderSpinner();
     // 1) STEP 1 - loading recipe
     await model.loadRecipe(id);
     //const { recipe } = model.state;
     //
     // STEP 2 - Rendering Recipe
-    RecipeView.render(model.state.recipe);
+    recipeView.render(model.state.recipe);
     // const recipeView = new RecipeView(model.state.recipe);
     //
   } catch (err) {
-    RecipeView.renderError();
+    recipeView.renderError();
   }
 };
 // controlRecipes();
@@ -40,9 +40,9 @@ const controllerSearchResults = async function () {
     //
     // 1) Render the spinner
     console.log(ResultsView);
-    ResultsView.renderSpinner();
+    resultsView.renderSpinner();
     // 1- get search query
-    const query = SearchView.getQuery();
+    const query = searchView.getQuery();
     if (!query) return;
     //
     // 2 - load search results
@@ -50,7 +50,7 @@ const controllerSearchResults = async function () {
     //
     // render results
     console.log(model.state.search.results);
-    ResultsView.render(model.state.search.results);
+    resultsView.render(model.state.search.results);
   } catch (err) {
     console.error(err);
   }
@@ -58,8 +58,8 @@ const controllerSearchResults = async function () {
 controllerSearchResults();
 //
 const init = function () {
-  RecipeView.addHandlerRender(controlRecipes);
-  SearchView.addHandlerSearch(controllerSearchResults);
+  recipeViewecipeView.addHandlerRender(controlRecipes);
+  searchView.addHandlerSearch(controllerSearchResults);
 };
 init();
 //

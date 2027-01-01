@@ -1,5 +1,5 @@
 import View from "./View.js";
-class ResultsView extends View {
+class resultsView extends View {
   _parentElement = document.querySelector(".results");
   //console.log(_parentElement);
   _generateMarkup() {
@@ -22,5 +22,5 @@ class ResultsView extends View {
           </li>`;
   }
 }
-export default new ResultsView();
+export default new resultsView();
 // testing
