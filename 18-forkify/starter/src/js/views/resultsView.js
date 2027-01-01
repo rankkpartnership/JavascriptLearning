@@ -1,8 +1,7 @@
 import View from "./View.js";
-class resultsView extends View {
-
+class ResultsView extends View {
   _parentElement = document.querySelector(".results");
-  console.log(_parentElement);
+  //console.log(_parentElement);
 }
-export default new resultsView();
+export default new ResultsView();
 // testing

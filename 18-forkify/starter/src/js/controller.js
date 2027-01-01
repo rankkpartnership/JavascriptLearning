@@ -2,8 +2,8 @@
 // importing model file ka sab kuch cause import and export ka live connection hota hai
 import * as model from "./model.js";
 import RecipeView from "./views/recipeView.js";
-import searchView from "./views/searchView.js";
-import resultsView from "/views/resultsView.js";
+import SearchView from "./views/searchView.js";
+import ResultsView from "/views/resultsView.js";
 //
 import "core-js/stable";
 import "regenerator-runtime/runtime";
@@ -39,7 +39,7 @@ const controllerSearchResults = async function () {
   try {
     //
     // 1) Render the spinner
-    resultsView.renderSpinner();
+    ResultsView.renderSpinner();
     // 1- get search query
     const query = SearchView.getQuery();
     if (!query) return;
