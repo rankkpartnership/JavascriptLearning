@@ -1,4 +1,4 @@
-class SearchView extends View {
+class searchView extends View {
   _parentElement = document.querySelector(".search");
 
   getQuery() {
@@ -17,4 +17,4 @@ class SearchView extends View {
   }
 }
 
-export default new SearchView();
+export default new searchView();
