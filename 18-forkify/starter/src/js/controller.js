@@ -39,6 +39,7 @@ const controllerSearchResults = async function () {
   try {
     //
     // 1) Render the spinner
+    console.log(ResultsView);
     ResultsView.renderSpinner();
     // 1- get search query
     const query = SearchView.getQuery();
@@ -49,6 +50,7 @@ const controllerSearchResults = async function () {
     //
     // render results
     console.log(model.state.search.results);
+    ResultsView.render(model.state.search.results);
   } catch (err) {
     console.error(err);
   }

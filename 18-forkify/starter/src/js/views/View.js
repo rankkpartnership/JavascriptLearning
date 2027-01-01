@@ -6,7 +6,7 @@ export default class View {
   render(data) {
     this._data = data;
     const markup = this._generateMarkUp();
-    this._parentElement.innerHTML = " ";
+    this._clear();
     this._parentElement.insertAdjacentHTML("afterbegin", markup);
   }
 
