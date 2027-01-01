@@ -9,7 +9,7 @@ import "core-js/stable";
 import "regenerator-runtime/runtime";
 import { async } from "regenerator-runtime";
 //
-console.log("lecture 300 starting with live server");
+// console.log("lecture 300 starting with live server");
 // new api at - https://forkify-api.jonas.io/
 //
 //
