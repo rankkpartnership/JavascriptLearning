@@ -1,14 +1,15 @@
 // all imports
 // importing model file ka sab kuch cause import and export ka live connection hota hai
-import * as model from './model.js';
-import RecipeView from './views/recipeView.js';
-import SearchView from './views/searchView.js';
+import * as model from "./model.js";
+import RecipeView from "./views/recipeView.js";
+import SearchView from "./views/searchView.js";
+import resultsView from "/views/resultsView.js";
 //
-import 'core-js/stable';
-import 'regenerator-runtime/runtime';
-import { async } from 'regenerator-runtime';
+import "core-js/stable";
+import "regenerator-runtime/runtime";
+import { async } from "regenerator-runtime";
 //
-console.log('lecture 300 starting with live server');
+console.log("lecture 300 starting with live server");
 // new api at - https://forkify-api.jonas.io/
 //
 //
@@ -36,6 +37,9 @@ const controlRecipes = async function () {
 //
 const controllerSearchResults = async function () {
   try {
+    //
+    // 1) Render the spinner
+    resultsView.renderSpinner();
     // 1- get search query
     const query = SearchView.getQuery();
     if (!query) return;
