@@ -1,3 +1,5 @@
+import View from "./View.js";
+
 class searchView extends View {
   _parentElement = document.querySelector(".search");
 
