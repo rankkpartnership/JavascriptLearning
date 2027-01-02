@@ -4,7 +4,8 @@ import View from "./View.js";
 
 class ResultsView extends View {
   _parentElement = document.querySelector(".results");
-  //console.log(_parentElement);
+  // console.log(this._parentElement);
+  //
   _generateMarkUp() {
     console.log(this._data);
     const markup = ` <li class="preview">
