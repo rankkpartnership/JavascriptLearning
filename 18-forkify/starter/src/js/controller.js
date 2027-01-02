@@ -34,6 +34,10 @@ const controlRecipes = async function () {
     await model.loadRecipe(id);
     //const { recipe } = model.state;
     //
+    // updating results view to mark selected search result
+    ResultsView.update(model.getSearchResultPage());
+
+    //
     // STEP 2 - Rendering Recipe
     RecipeView.render(model.state.recipe);
     console.log("dekho yeh potty chal raha hai");
@@ -104,7 +108,10 @@ const controlServings = function (newServings) {
   //
   //
   // update recipe view
-  RecipeView.render(model.state.recipe);
+  // RecipeView.render(model.state.recipe);
+  // we will write a method in view to make sure just text is updated and not all html elements are re rendered everything we fucking update the servings so here goes
+  //
+  RecipeView.update(model.state.recipe);
   //
 };
 //

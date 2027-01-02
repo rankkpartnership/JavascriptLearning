@@ -14,6 +14,41 @@ export default class View {
     this._clear();
     this._parentElement.insertAdjacentHTML("afterbegin", markup);
   }
+  update(data) {
+    this._data = data;
+    // if (!data || (Array.isArray(data) && data.length === 0))
+    //   return this.renderError();
+    // guard clause, that if data is bull shit we ask to render error and the method render error already has access to the error message in resultsView
+
+    //
+    const newMarkup = this._generateMarkUp();
+    // now above we get newmarkup but its a string so neechay we create a dom tree which will live in browser and compare it to the dom tree somewhere so we can tell the difference and update only that shit, new document functions understand concept of creating a DOMTREE
+    const domTree = document.createRange().createContextualFragment(newMarkup);
+    //
+    const newElements = Array.from(domTree.querySelectorAll("*"));
+    const curElements = Array.from(this._parentElement.querySelectorAll("*"));
+    //
+    newElements.forEach((newEl, i) => {
+      const curEl = curElements[i];
+      console.log(curEl, newEl.isEqualNode(curEl));
+      //
+      // updates changed text
+      if (
+        !newEl.isEqualNode(curEl) &&
+        newEl.firstChild?.nodeValue.trim() !== ""
+      ) {
+        curEl.textContent = newEl.textContent;
+      }
+      //
+      // updates changed attributes
+      if (!newEl.isEqualNode(curEl)) {
+        Array.from(newEl.attributes).forEach((attr) =>
+          curEl.setAttribute(attr.name, attr.value),
+        );
+      }
+      //
+    });
+  }
 
   _clear() {
     console.log(this._parentElement);
