@@ -30,7 +30,7 @@ export const loadRecipe = async function (id) {
     // console.log(state.recipe);
     //
   } catch (err) {
-    console.error(`${err} catching error catch wala `);
+    console.error(`${err} catching error catch wala🐶 `);
     throw err;
   }
 };
@@ -50,7 +50,7 @@ export const loadSearchResults = async function (query) {
       };
     });
   } catch (err) {
-    console.error(`${err} catching error catch wala `);
+    console.error(`${err} catching error catch wala🐱 `);
     throw err;
   }
 };
