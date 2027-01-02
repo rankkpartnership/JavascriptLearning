@@ -43,11 +43,11 @@ const controllerSearchResults = async function () {
     // 1) Render the spinner
     //console.log(resultsView);
     ResultsView.renderSpinner();
+    console.log(resultsView);
     // 1- get search query
     const query = SearchView.getQuery();
     if (!query) return;
     console.log(query);
-    console.log(resultsView);
     //
     // 2 - load search results
     await model.loadSearchResults(query);

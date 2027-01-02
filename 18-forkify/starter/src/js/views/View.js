@@ -14,6 +14,8 @@ export default class View {
 
   _clear() {
     console.log(this._parentElement);
+    // main learning for npm rub build
+    // and then after that npm start
     this._parentElement.innerHTML = "";
   }
   // render spinner loading function
