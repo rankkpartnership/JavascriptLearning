@@ -6,6 +6,7 @@
   "author": "abhishek prasad",
   "type": "commonjs",
   "scripts": {
+    "clean:output": "rimraf dist",
     "start": "parcel index.html",
     "build": "parcel build index.html"
   },

@@ -2,11 +2,9 @@ import icons from "url:../../img/icons.svg"; // parcel - 2
 
 export default class View {
   _data;
-  //console.log(_data);
 
   render(data) {
     this._data = data;
-    console.log(this._data);
     const markup = this._generateMarkUp();
     this._clear();
     this._parentElement.insertAdjacentHTML("afterbegin", markup);
