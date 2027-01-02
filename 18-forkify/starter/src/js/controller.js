@@ -58,7 +58,7 @@ const controllerSearchResults = async function () {
 controllerSearchResults();
 //
 const init = function () {
-  recipeViewecipeView.addHandlerRender(controlRecipes);
+  recipeView.addHandlerRender(controlRecipes);
   searchView.addHandlerSearch(controllerSearchResults);
 };
 init();
