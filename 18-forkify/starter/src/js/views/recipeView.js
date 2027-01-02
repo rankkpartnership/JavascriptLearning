@@ -1,7 +1,7 @@
 // import icons from '../img/icons.svg'; // parcel - 1
 import icons from "url:../../img/icons.svg"; // parcel - 2
 // importing the parent view class which will them make all these other babies of it and inherit its methods
-import View from "/View.js";
+import View from "./View.js";
 // import { Fraction } from 'fractional';
 import fracty from "fracty";
 //
