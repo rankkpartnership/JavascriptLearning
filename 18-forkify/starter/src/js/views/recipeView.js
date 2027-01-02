@@ -5,7 +5,7 @@ import View from "./View.js";
 // import { Fraction } from 'fractional';
 import fracty from "fracty";
 //
-class recipeView extends View {
+class RecipeView extends View {
   _parentElement = document.querySelector(".recipe");
   _errorMessage = "RecipeViewCLASS ka PROPERTY DIRECT";
   _message = "RecipeViewCLASS ka meszage property";
@@ -110,4 +110,4 @@ class recipeView extends View {
   }
 }
 
-export default new recipeView();
+export default new RecipeView();

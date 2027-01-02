@@ -1,6 +1,6 @@
 import View from "./View.js";
 
-class searchView extends View {
+class SearchView extends View {
   _parentElement = document.querySelector(".search");
 
   getQuery() {
@@ -19,4 +19,4 @@ class searchView extends View {
   }
 }
 
-export default new searchView();
+export default new SearchView();
