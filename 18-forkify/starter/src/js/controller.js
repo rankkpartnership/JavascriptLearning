@@ -43,7 +43,11 @@ const controllerSearchResults = async function () {
     // 1) Render the spinner
     //console.log(resultsView);
     ResultsView.renderSpinner();
-    console.log(resultsView);
+    console.log(ResultsView);
+    // so here we can be that controller is dam aalcee so he just wants to control and inherit shit
+    // so if you see resultsView, you will see it inherited spinner from view class
+    // thats the whole point, understand how promise is thrown and extends class allows you to initiate and put event handlers in view but control from from controller only
+    // samaj mai aaya bhosidike
     // 1- get search query
     const query = SearchView.getQuery();
     if (!query) return;

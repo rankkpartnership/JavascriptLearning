@@ -7,8 +7,10 @@ class ResultsView extends View {
   // console.log(this._parentElement);
   //
   _generateMarkUp() {
-    console.log(this._data);
-    const markup = ` <li class="preview">
+    return this._data.map(this._generateMarkUpPreview).join();
+  }
+  _generateMarkUpPreview() {
+    return ` <li class="preview">
             <a class="preview__link preview__link--active" href="#23456">
               <figure class="preview__fig">
                 <img src="src/img/test-1.jpg" alt="Test" />
@@ -24,7 +26,6 @@ class ResultsView extends View {
               </div>
             </a>
           </li>`;
-    return markup;
   }
 }
 export default new ResultsView();
