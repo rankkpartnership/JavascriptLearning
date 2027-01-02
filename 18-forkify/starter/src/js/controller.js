@@ -95,12 +95,23 @@ const controllerPagination = function (goToPage) {
   PaginationView.render(model.state.search);
   console.log("ControllerPAGINATION");
 };
-
 //
+//
+const controlServings = function (newServings) {
+  // update the recipe servings in (STATE)
+  //
+  model.updateServings(newServings);
+  //
+  //
+  // update recipe view
+  RecipeView.render(model.state.recipe);
+  //
+};
 //
 //
 const init = function () {
   RecipeView.addHandlerRender(controlRecipes);
+  RecipeView.addHandlerUpdateServings(controlServings);
   SearchView.addHandlerSearch(controllerSearchResults);
   PaginationView.addHandlerClick(controllerPagination);
 };
