@@ -23,6 +23,7 @@ class resultsView extends View {
               </div>
             </a>
           </li>`;
+    return markup;
   }
 }
 export default new resultsView();
