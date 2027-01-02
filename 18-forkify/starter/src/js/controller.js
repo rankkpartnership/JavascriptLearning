@@ -21,6 +21,7 @@ const controlRecipes = async function () {
     // guard clause if id doesnt exist to return
     if (!id) return;
     RecipeView.renderSpinner();
+    // render spinner ma ki naka na ki naka
     // 1) STEP 1 - loading recipe
     await model.loadRecipe(id);
     //const { recipe } = model.state;
