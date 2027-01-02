@@ -27,6 +27,7 @@ const controlRecipes = async function () {
     //
     // STEP 2 - Rendering Recipe
     RecipeView.render(model.state.recipe);
+    console.log("dekho yeh potty chal raha hai");
     // const recipeView = new RecipeView(model.state.recipe);
     //
   } catch (err) {
