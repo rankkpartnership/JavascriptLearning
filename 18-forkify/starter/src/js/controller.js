@@ -56,7 +56,7 @@ const controllerSearchResults = async function () {
     console.error(err);
   }
 };
-controllerSearchResults();
+//controllerSearchResults();
 //
 const init = function () {
   recipeView.addHandlerRender(controlRecipes);
