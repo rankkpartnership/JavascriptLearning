@@ -5,6 +5,11 @@ export default class View {
 
   render(data) {
     this._data = data;
+    if (!data || (Array.isArray(data) && data.length === 0))
+      return this.renderError();
+    // guard claude, that if data is bull shit we ask to render error and the method render error already has access to the error message in resultsView
+
+    //
     const markup = this._generateMarkUp();
     this._clear();
     this._parentElement.insertAdjacentHTML("afterbegin", markup);

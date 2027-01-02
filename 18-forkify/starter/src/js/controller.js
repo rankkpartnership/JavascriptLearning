@@ -4,6 +4,8 @@ import * as model from "./model.js";
 import RecipeView from "./views/recipeView.js";
 import SearchView from "./views/searchView.js";
 import ResultsView from "./views/resultsView.js";
+import PaginationView from "./views/paginationView.js";
+
 //
 import "core-js/stable";
 import "regenerator-runtime/runtime";
@@ -12,6 +14,12 @@ import { async } from "regenerator-runtime";
 // console.log("lecture 300 starting with live server");
 // new api at - https://forkify-api.jonas.io/
 //
+//
+// now we adding some parcel code to enable it to be hot module concept
+if (module.hot) {
+  module.hot.accept();
+}
+
 //
 //
 const controlRecipes = async function () {
@@ -57,17 +65,44 @@ const controllerSearchResults = async function () {
     await model.loadSearchResults(query);
     //
     // render results
-    console.log(model.state.search.results);
-    ResultsView.render(model.state.search.results);
+    // console.log(model.state.search.results);
+    // so the above console log would reload the page
+    // but now the state is mentained keep in mind that console logg could be cleared but state is maintained
+    // psycho cbull shit behenchod
+    //
+    // ResultsView.render(model.state.search.results); - this was old now below is with pagination
+    // now to do pagination this gandu has given kaam to another function that renders per page kind of way
+    // rendering search results ka work SCOPE
+    ResultsView.render(model.getSearchResultPage());
+    //
+    //
+    // 4 - render initial pagination buttons
+    PaginationView.render(model.state.search);
   } catch (err) {
     console.error(err);
   }
 };
 //controllerSearchResults();
 //
+//
+// we need to make a controller for PAGINATION
+// so here is uska chooju function
+const controllerPagination = function (goToPage) {
+  // rendering NEW PAGE results ka work SCOPE
+  ResultsView.render(model.getSearchResultPage(goToPage));
+  //
+  // 4 - render NEW pagination buttons
+  PaginationView.render(model.state.search);
+  console.log("ControllerPAGINATION");
+};
+
+//
+//
+//
 const init = function () {
   RecipeView.addHandlerRender(controlRecipes);
   SearchView.addHandlerSearch(controllerSearchResults);
+  PaginationView.addHandlerClick(controllerPagination);
 };
 init();
 //

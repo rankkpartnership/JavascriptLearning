@@ -1,5 +1,5 @@
 import { async } from "regenerator-runtime";
-import { API_URL } from "./config";
+import { API_URL, RES_PER_PAGE } from "./config";
 import { getJSON } from "./helpers";
 //
 //
@@ -8,6 +8,8 @@ export const state = {
   search: {
     query: "",
     results: [],
+    page: 1,
+    resultsPerPage: RES_PER_PAGE,
   },
 };
 export const loadRecipe = async function (id) {
@@ -57,3 +59,14 @@ export const loadSearchResults = async function (query) {
 // loadSearchResults();
 // RANKK PArtnership Github Debut
 //
+// now making a function for pagination // imagine so we get al the results but demo mai it has only 10 pages for 1st page. so we can plan that we pass only ten there na chutiye
+// so kaat kaat ke bhejega ye chomu
+// keep in mind its a function which needs to be exported so can be used as a concept
+// this is not an ASYNC functino because at the stage below we already have the data in the state and this function just needs to get that data
+export const getSearchResultPage = function (page = state.search.page) {
+  state.search.page = page;
+
+  const start = (page - 1) * state.search.resultsPerPage;
+  const end = page * state.search.resultsPerPage;
+  return state.search.results.slice(startTransition, end);
+};
