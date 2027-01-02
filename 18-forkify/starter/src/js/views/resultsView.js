@@ -5,7 +5,7 @@ import View from "./View.js";
 class resultsView extends View {
   _parentElement = document.querySelector(".results");
   //console.log(_parentElement);
-  _generateMarkup() {
+  _generateMarkUp() {
     console.log(this._data);
     const markup = ` <li class="preview">
             <a class="preview__link preview__link--active" href="#23456">

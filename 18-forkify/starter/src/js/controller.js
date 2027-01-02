@@ -1,7 +1,6 @@
 // all imports
 // importing model file ka sab kuch cause import and export ka live connection hota hai
 import * as model from "./model.js";
-import View from "./View.js";
 import recipeView from "./views/recipeView.js";
 import searchView from "./views/searchView.js";
 import resultsView from "./views/resultsView.js";
